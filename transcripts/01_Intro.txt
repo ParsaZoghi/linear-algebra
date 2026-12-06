@@ -1,0 +1,12 @@
+Hey there, welcome to the course.
+I'm Simon.
+You might know me from my YouTube channel, Simon Dev, where I do a lot of game development,
+math, and general programming related topics, or maybe you just got here randomly.
+In either case, I'm happy you're here.
+I just want to take a moment to say thank you for enrolling in the course, and I hope
+to live up to any expectations that you have here.
+Before we get started, I'll mention that I have both a YouTube channel and a Twitter
+account.
+So be sure to follow me there if you want to hear any other news from me, both related
+to this course, new courses coming out, or just my videos in general.
+Alright, let's get started.

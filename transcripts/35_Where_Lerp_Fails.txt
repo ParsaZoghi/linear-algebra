@@ -1,0 +1,144 @@
+We've covered linear interpolation now, so you should have a decent understanding of not only how it works, but what it enables you to do.
+It's a really interesting and powerful little function.
+We also covered how shaping functions really help to enhance that functionality, there are what give you the flexibility and power.
+You can customize a lurk with a smooth step to smoothly animate.
+But it's not without its downsides.
+It's something that works almost all the time, but occasionally breaks down.
+Sometimes that breakdown is small enough that you can get away with it because nobody cares,
+or sometimes it's bigger and some people will notice.
+In games that often isn't the end of the world, and some values, the breakdown is unacceptable
+and you just can't interpolate those values.
+what kind of values fall into each category. Let's walk through a few from each and discuss
+things that you may need to keep in mind before you reach for the LIRP function. So to start,
+we'll look at things that are reasonably safe to use with LIRP. And luckily for you,
+this is actually most things. Remember that LIRP basically assumes a linear relationship between
+the points that it's interpolating between. So in any situation where the relationship between
+the points is linear, then you're all set, you can use it safely. The first example is obviously
+positions. The relationship between points and spaces is completely linear. Cartesian space is
+linear. It's a coordinate system that specifies each point in space by a set of numerical coordinates
+that are just distances along each axis. This is linear, and completely safe to use with LIR.
+So given two points in space, A equals zero, zero, zero, and B equals 10, 20, 30, you can always calculate some intermediate value.
+So P equals LIRP of ABNT, and that's fine. There will be no issues there whatsoever.
+Size is another property that you can safely interpolate without issues.
+So say you want an object to grow or shrink over a set period of time.
+set period of time. You can lurk between scaling values without issues. If I have a scaling factor
+or a size associated with an object, I can use lurk on it. So if I have two scaling factors,
+let's say a equals one and b equals two, then the lurk of a, b, and t works fine for scales.
+So colors work fine when you use lurk on them. If you consider RGB values as instead points
+in RGB space, then interpolation between them is identical
+to interpolating positions.
+So given A equals 111 for white and B equals 100 for red,
+then you can sort of imagine this in your head as interpolating
+between two positions in color space and RGB space.
+So you interpolate P equals LIRP of AB and T,
+and you get an interpolated color just fine.
+So given the color works fine, it sort of follows that alpha or transparency should work fine as well.
+So you can interpolate the alpha values from an object to make it fade in or fade out in a smooth way, as gameplay dictates.
+Another color-related value might be the brightness, so this could be something in a post effect or a light's brightness,
+and this can be controlled directly by a lerp.
+Audio volume is another good one. In that case, you can interpolate values there and get good results.
+So if you want to fade sounds in and out, you can lerp the volume from one level to another, or cross fade between songs, that sort of thing.
+And speed, you know, that's another example if you could accelerate or decelerate moving objects by lerping their speed.
+And then finally, a lot of meta properties should be fine.
+So sort of in-game types of values like health, damage, experience, these are generally fine.
+So now let's move on to the types of values that you may run into issues with when using
+LIRP.
+Now to reiterate, LIRP assumes a linear relationship between points in order to do the interpolation.
+If that assumption isn't valid, the results may end up subtly or not subtly breaking.
+To start, let's talk about some things that are absolutely fine with LIRP but could also
+be greatly improved on if you decide that normal LIRP results aren't good enough.
+I said that color values can be interpolated just fine and they can be, but you can improve
+on the results by first transforming the colors into something other than RGB.
+There are other color spaces in the same way that you can represent points in 2D in
+Cartesian coordinates, or you can represent them with polar coordinates.
+You can transform colors into other spaces, do your LIRP there, and then transform back
+for potentially better results.
+Look at the results of these two LIRPs.
+So the top one is a LIRP in standard RGB color space, while the bottom one uses a color space
+called OKLab.
+Notice how the RGB color space goes through a slightly reddish-lipped purplish near the
+middle, which is kind of weird.
+The OK Lab gradient doesn't suffer from that.
+We'll be covering color interpolation in the later section.
+But in the same vein, brightness can be better dealt with for perceptually better results
+by potentially using another color space.
+Scale and zoom, as we mentioned, these can be used with LIRP directly, but for perceptually
+better results you may consider transforming the points into Logspace. We'll be covering
+this again in a later section. And along with the zoom things like velocity and volume
+are again possibly better done in Logspace. This helps to create a more natural, smoother
+transition. Now let's get into the values that just outright break and shouldn't ever
+be used, or at the very least be used with extreme caution.
+start with unit vectors. They're easy to see why they can't be interpolated easily.
+If you have two unit vectors and they're reasonably close to each other in direction,
+you can sort of interpolate between them and the results can range from decent to kind of broken,
+but possibly still okay. When you interpolate between two vectors, the result can be kind of
+stunted or shorter, so you lose that unit vector property. If you renormalize after the interpolation,
+You can bring things back to mostly okay, but this can still break under the right circumstances.
+If you have two vectors at 180 degrees from each other, there is literally no way to
+lurk these and get the right answer.
+In fact, you end up with 103 possibilities.
+You get the first vector, it is zero vector, or you get the second vector.
+But that's it.
+So in some cases, interpolating vectors can completely break.
+This is an example of use with extreme caution.
+It's still used, and quite a bit, actually, in fact, shaders interpolate normals across
+the triangles using this exact method.
+With the understanding that this can break, and so you should test-late your geometry accordingly.
+Rotations, specifically Euler angles and rotation matrices, they can't be lirped.
+This will just end up being a mess.
+In fact, in these section on rotations, you can watch the interpolation of the Euler
+ankles and rotation matrices and see that even with attempts to renormalize the basis
+factors of the matrix, you still get a broken rotation.
+You might, with extremely small changes, be able to interpolate between Euler ankles
+or matrices, but these circumstances would have to be very right in order for this to
+work.
+As I said, you can still get away with interpolating these types of values, even if it's not strictly
+correct to do so.
+Sometimes the error on interpolation is small enough that it's still good enough to use.
+A lot of times in games, it's about whether or not it makes an impact on the end user.
+Regardless of whether or not it's technically correct.
+And if they don't notice because the error is so small, then it may be totally fine to
+go ahead and lerp it.
+Basically, sometimes it's a problem and sometimes it isn't.
+What I want you to be is aware of what you're trying to interpolate
+and to be able to reason about the nature of that value,
+about whether or not that value can be safely interpolated,
+and if it can't, whether or not the error is small enough to ignore or not.
+So as a recap, let's talk about what we went over in this section.
+In general, this section was less of a math-y section than others,
+and more of a how to think about things type of section.
+In general, LIRP is an immensely useful tool,
+but sometimes you just need to take a step back
+and think a bit more deeply about the types of values
+that you're planning to feed in.
+Now with linear data,
+just about anything that has a linear relationship
+between points will be fine to use in LIRP.
+And this covers a lot.
+Position, scales, color, fade values,
+and various in-game values like volume
+or even character values, experience, health, et cetera.
+These are usually just fine to use with LIRP
+and you probably won't run into issues.
+Then there are a class of values
+that you can use LIRP on, but it could be improved.
+Some values, although they can be LIRP just fine,
+would be greatly improved if you do the extra work
+to transform them before doing the LIRP.
+There are two common types, colors,
+and kind of scale sorts of values.
+Colors and things related to color
+like brightness might benefit from transformation
+to another color space.
+While volume, size, scale, these type of things
+could benefit from log space.
+Again, these are guidelines, not rules.
+You may want to try it out and see.
+The whole point is to give you tools
+that you can fall back on and experiment with.
+And then there are some types of values
+that you really shouldn't try to lurb.
+Or at least if you do, be sure that you know
+you're doing and you're pretty sure that the air is within an acceptable range.
+Rotations of most kinds and vectors are often in this category. There are ways to
+interpolate them better, so if you choose to lower them directly, well it can work, but you've been warned.

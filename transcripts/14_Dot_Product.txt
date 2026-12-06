@@ -1,0 +1,161 @@
+So, next up on the slate is the dot product, and the dot product is definitely something
+you want to get a handle on.
+This shows up in just about every possible situation in game development, from doing things like
+player and enemy movement to lighting calculations.
+It's literally everywhere.
+So, it's important to get a decent base here.
+I know I keep saying that about just about everything we're doing, but in general we're
+covering really fundamental stuff here.
+So the dot product between two vectors, also sometimes called the scalar product or the
+scalar projection, although realistically I haven't actually heard people refer to it
+like that.
+Usually I just hear the dot product.
+Anyway, the dot product takes two vectors and produces a scalar value.
+And that scalar value basically measures the similarity of those two vectors of how closely
+the two align interaction.
+Let's start off by showing you how to compute the dot product.
+So in essence, it's a function that takes two vectors and returns a single floating point
+value.
+So the dot product of A and B is equal to some value.
+And it's extremely easy to compute.
+of a and b, if a and b are 2d vectors, then the result is a dot x times b dot x plus a
+dot y times b dot y. So let's say that a is equal to 1, 2, and b is equal to 1, 3, then
+the dot product of 2 is 1 times 1 plus 2 times 3 is equal to 7.
+Fantasticly easy to compute, but a little harder to understand what exactly it's computing.
+So what does this number represent?
+So the dot product between two vectors, A and B, is actually related by this formula.
+A dot B is equal to the magnitude of A times the magnitude of B times the cos of theta,
+the angle between them.
+So that means that you can actually compute the dot product the second way.
+If you happen to have the angle between two vectors already, then you can compute the
+dot product is the magnitude of the two vectors multiplied by the cosine of the angle.
+Let's look at what this means though, what the dot product gives you. What this is saying
+is that the dot product is related to the cosine of the angle between two vectors scaled
+by the magnitude of both directors. So, again, not terribly transparent in this meeting.
+This is a little dry, so let's take a look at some drawings. We'll begin by drawing a
+unit circle, that being a circle with a radius of 1. Now, we have our circle, we'll draw a
+vector, and just to be super simple, I'm going to just put it right along the x-axis.
+Now let's say I draw a second vector. It doesn't matter where, I'll just draw a second
+vector nearby, and now let's show you what the dot product is actually computing. There's
+a reason why the dot product is also called the scalar projection, because what it actually
+computes is, imagine taking this second vector and drawing a line down so that it makes a right
+angle with the first vector. The dot product actually computes this distance here. This
+is the projection of B onto A, or basically kind of squishing or flattening out of B onto
+A. The dot product is giving you the distance down here, which tells you how closely these
+these two vectors are aligned. We can try out a different vector. Let's say the second
+vector is instead completely vertical, straight up the y-axis. In this case, since this is
+a normalized vector, the value would be 0, 1. The value of the first vector is 1, 0.
+So the dot product between the two of them is therefore 1 times 0, 0 times 1 is equal
+to zero, so the vectors aren't even slightly aligned. They're orthogonal. So a quick aside
+about orthogonality before we move on. Orthogonality refers to the property of vectors where they're
+perpendicular to each other, meaning that the angle between them is 90 degrees. When two
+vectors are orthogonal, their dot product will be zero, because as we saw with the definition
+of the dot product, a dot b is equal to the magnitude of a times the magnitude of b times
+cos of theta. Now when theta is 90 degrees, cos of theta is 0. Or another way to think
+about it is that the vectors have no components in the same direction. They have nothing in
+common. Let's take a quick look at an example. Now 1, 0, and 0, 1. This is unit vectors
+for the x and y axes respectively, and they're at 90 degrees to each other.
+They're orthogonal.
+Their dot product is zero.
+The one in zero, dot zero, and one, is equal to zero.
+Now we only have to modify this example slightly to get a non-zero value.
+One zero and a 45 degree angle vector, which would be 0.707, 0.707, and I'll leave the
+calculations to you, but the dot product is then 0.707. They actually do have a slight
+overlap in their direction. Now let's go back to our unit circle example. So we can kind
+of go around the circle a bit more. If you happen to work out the dot products at each
+of these other points, you'll see that you get a dot product back here of negative one
+and down here. You'll get zero again. And of course, if the vectors lie directly on top
+of each other, then the dot product will be 1. Now this interpretation still holds if
+one of the vectors isn't normalized, provided that you're projecting the unnormalized vector
+onto the normalized one. So V1 is 1, 0, and V2 is equal to 2, 1. Let's just draw that
+out. So you've got V1 here on the x-axis, and then you've got V2 here, which extends
+out to 2 and 1. That's 2 on the x and 1 on the y. Then the dot product is 2. Which is
+the projection of v2 onto v1. But if these vectors are normalized, like v1 and v2, neither
+of them are normalized, this interpretation no longer holds, and I'm actually not aware
+of any good way to visualize what the result of the dot product represents. Which is kind
+why we made the section on normalizing vectors earlier, why we did that first. In game development,
+we generally keep our direction vectors normalized, because it makes calculations simple and easy,
+like we're already beginning to see. But if these vectors weren't normalized,
+this starts to lose meaning. So the key takeaway here is that the dot product has a few kind of
+general uses provided that you kept your directions normalized. The first and absolutely most common
+is to see how aligned two vectors are, because remember that the dot product measures the similarity
+of two vectors of how closely they align in direction. And as you might be able to imagine,
+that kind of functionality can be really useful and be really used effectively in a game.
+Let's start with a simple scenario. You've got, say, an enemy, could be a turret or something like that,
+and it's down here.
+And that enemy has a field of view.
+They're looking in this direction, but they also have a field of view that they can see.
+And anything that enters that field of view will trigger them to attack.
+Now you've got your player here.
+I'll just draw this player out of the field of view for the time being.
+Now let's call the effect of the enemy, E-hat.
+That's the direction they're looking in, and it's a normalized vector.
+And then you can compute the vector from the enemy to the player, forming a second vector,
+we'll call it p hat. And that's of course done by subtracting the enemy's position from the player's
+position and normalizing that. So let's say that you want to give this enemy a field of view of
+60 degrees total. So that's 30 degrees each way, 30 on either side, kind of narrow, but whatever,
+It's just an example. So the cosine of 30 degrees is 0.866. So now you compute the dot product of the
+enemy's view direction and the direction from the enemy to the player and you end up with the value.
+And at this point you'd use some logic around it. So let's explore this a bit. If the player was
+dead center in view. That means that both vectors would be identical and that value the dot product
+would be 1 because the dot product of a vector with itself is 1. If the player was slightly off
+to the side, say here, that value would be more like 0.9. And if the player were outside of the
+field of view, say all the way over here, then the value of the dot product would be less than
+0.866. So you check now just involves checking the value of the dot product and if it's within
+the threshold you specify voila. The player is visible and your AI can choose to attack.
+So this kind of directional comparison is one area where the dot product can come in really
+handy as you saw with our example. The second way the dot product can be used is as a projection
+of how much, for example, how much force is being exerted in a specific direction.
+We can walk through a little example of how and why you might use the dot product this
+way.
+The easy example that comes to mind is gravity.
+Say that you've got an object sitting on a slope, and you've got gravity with a downward
+force acting in this direction.
+And so that of course translates into a certain amount of force in this direction along B.
+And so the question then becomes how much force is required to counteract this because this
+might be a player.
+So it might be some little player walking up a hill, or it might be a car and you need
+to figure out whether it's climbing the hill or sliding back down.
+And the dot product can tell you that.
+It also comes in really handy in situations where you might want to say describe the amount
+of force transferred from one object to another. If we take the easy example of an object traveling
+along some vector, let's say that it's traveling along some vector v and it strikes the ground
+here. And to simplify things, the ground has a normal that's straight up, so that would
+be a normal of 0,1. Now, depending on the angle of collision, you may have more or less
+force transferred. Basically, what you're doing here is you're projecting your velocity
+vector v onto the normal of the ground.
+So the amount of force is directly related to the angle of impact and the mass of the
+object.
+So if we were to touch at a grazing angle, then of course the dot product is going to
+be much closer to zero, multiplied by the mass of the object, and so everything is okay,
+no catastrophic problems.
+If the impact is dead on perpendicular, so your ship or whatever is traveling straight
+down, then of course the dot product is negative 1, which is unfortunate.
+Force is absolutely maximized and your ship probably blows up in a spectacular explosion,
+killing everybody.
+So fire and smoke and whatever, really big dramatic scene.
+So you get the idea.
+Basically this gives you a tool to project one vector onto another.
+In this case, it gives you a way to relate the amount of force transferred.
+So as a quick recap, the dot product, the scalar product, the scalar projection, this
+is an operation that takes two vectors and returns a single value, the scalar value.
+So a dot b is equal to a number.
+One and zero dot with 0.5, 0.5 is equal to 0.5.
+This value basically measures the similarities of those two vectors.
+How closely the two vectors are lying in direction.
+So if I have two normalized vectors going in the same direction, which is really just
+the same vector dotted against itself, the result will always be 1.
+1 0 dot 1 0 is equal to 1.
+If they're really close but not quite, let's say 1 0 dot 0.90, 0.435, you get 0.9.
+And if they're orthogonal, or in other words perpendicular to each other, the result would
+be 0.
+quick and easy to calculate, it's calculated by multiplying the corresponding components
+of the two vectors and then summing the results up.
+And there's various interpretations to the results, but the most common ones that you'll
+be running into in GameDev are in determining the angle between two vectors and in projecting
+one vector onto another.
+So again, another really, really important operation for GameDev, relatively simple to
+implement and conceptually pretty straightforward as well, given some practice and familiarity.
+It's another tool in your toolbox, and an important one when analyzing and manipulating
+factors, so make sure you've got a strong grasp on what it can do and what it can tell
+you.

@@ -1,0 +1,137 @@
+In the previous section, we introduced the concept of Normalize Direction Vectors, that
+is, Direction Vectors that have a length of 1.
+We also touched on how to normalize a vector, so given a vector v, we calculate the length,
+scale the vector by the inverse of the length, and voila, we have a Normalize Direction Vector.
+And as I've mentioned before, Normalize Vectors or Unit Vectors are widely used in game development
+per a variety of applications ranging from movement, collision detection to shader programming.
+Now in the process, we kind of glossed over a small detail while we did it.
+If you'll notice here with the normalization steps, we calculate the length, this is easy
+enough using the Pythagorean theorem, we scale the vector by the inverse of length, which
+we didn't really cover.
+So basically we kind of quietly introduced the scaling operation because we divided the
+vector by the length by a scalar value.
+Or we multiplied by the inverse of the length, however you want to look at it, I mean basically
+the same thing.
+So let's talk a bit about that.
+We'll start by talking about what we just did, multiplying a vector by a scalar value,
+resulting in a new vector with an adjusted magnitude.
+Now as with pretty much everything, this pops up a lot in game development.
+Vector scaling is a fundamental operation that finds a lot of use across various aspects
+of game design and programming.
+By scaling the direction vector of an object by a scalar value, the object's movement speed
+can be adjusted.
+For example, multiplying a normalized vector by a speed factor could allow you to have
+an object to move faster or slower while maintaining its original heading. This technique is commonly
+used in character movement, vehicle simulations, and object animations to achieve varying movement
+speeds and control gameplay dynamics. Additionally, vector scaling plays a pretty important role in
+game graphics and visual effects. Scaling vectors can be used to control the size or scale or dimensions
+of graphical elements, UI elements, sprites, 3D models,
+by applying a scalar factor to the vertices or coordinates of various UI elements,
+their size can be dynamically adjusted based on game conditions and player interactions.
+I mean, the list goes on and on, but you get the idea. This is something that's widely used.
+And this is a totally legit thing to do with vectors, and it's relatively easy to do.
+you just do an element-wise multiplication or division. So if you have a 2D vector V,
+and I want to scale it by 2, then the result becomes V dot x times 2 and V dot y times 2.
+But using real numbers, if V was equal to 3, 4, and we want to compute 2V, then the result is
+2 times 3, 2 times 4 is equal to 6, 8. Visually, let's take a look at a direction vector in
+2D here. So we have our axes and then we'll just draw in some random vector here. So,
+centered at the origin and goes off somewhere, doesn't matter where. Multiplying by a scalar
+value, in this case, we'll make it 2, simply doubles the length but preserves the direction.
+So you can think of scaling as literally scaling the length of the direction vector.
+Or in simpler terms, you're making the vector longer or shorter. And as I said, really important.
+So let's say that you've got a direction vector that your ship is traveling and you need to calculate
+how far it's moved this frame. So you'd multiply the direction by the frame time and the ship's
+speed to get a final displacement vector which you could apply to the position. Colors can also be
+represented as vectors. Instead of x, y, z, you could treat them as R, G, and B values. And in fact,
+this is actually what shaders do. And you can scale the colors. Multiplying a color by value
+between 0 and 1 will bring the color smoothly from the color to black. And of
+course we'll cover linear interpolation later in the course, but if you wanted to
+say find a point between two other points, then doing a plus b minus a times t, where
+t is a percentage value between 0 and 1, we'll yield a at t equals 0 and b at t
+equals 1, and smoothly go from a to b as t moves from 0 to 1. So that's all good for
+multiplying by a scalar value, but before we close out, you may be wondering what happens
+if we multiply a vector by another vector, like what does that mean? So we talked about
+multiplying by a scalar, and we talked about addition and subtraction element-wise. But
+What happens if we do element wise multiplication?
+What is that?
+This is a little different.
+It's called the Hadamard product, which is an element wise multiplication.
+And we're going to group this together with scaling.
+So that means that just like addition and subtraction, this operation takes two vectors,
+A and B, and multiplies each element to produce a new vector of exactly the same dimensions.
+In other words, if you had two devectors, a and b, the Hadamard product of these two
+would be a dot x times b dot x, a dot y times b dot y.
+And of course, if these were 3d vectors instead, so if they're a and b, the Hadamard product
+of these two vectors would be a dot x times b dot x, a dot y times b dot y, and a dot z
+times b dot z.
+And it's a slightly less common operation.
+I'm not going to say uncommon, but it might not be what you want to do.
+If we, for example, take a look at Unity's Vector3 class, you can see down here in their
+operator section, they list the common operators they've implemented.
+So what are we going to notice between these?
+You can see here the subtraction and addition operators, they both take a vector.
+So addition and subtraction are just kind of assumed to be what you want to happen between
+vectors.
+But the multiplication, that one is set to take a number, a scalar value, which is what
+we covered in the beginning of the section.
+There's a good reason for that.
+Usually, if you're thinking of scaling and game dev, you're mostly thinking of growing
+or shrinking the vector, but preserving the direction.
+The vector class does, in fact, have a multiply function awkwardly named scale, which does
+an element-wise multiplication. If you take a look at 3.js's library for the vector 3
+class, the docs here show that it also has multiply functions. Although they make it more
+explicit, which one you're using. So you've got multiply scalar here, which obviously
+multiplies this vector by a scalar value, and you've got multiply, which does an element-wise
+multiplication against another vector. So let's talk about some properties. So let's compare
+a multiplication with a scalar value to the Hadamard product, where the element-wise
+multiplication of two vectors.
+Now while scalar multiplication scales the vectors magnitude only, the direction of the
+vector is preserved, assuming of course that you don't scale with a negative number.
+If I were to normalize the vector and then also take a scaled version of that vector and
+normalize that, the normalized version would be exactly the same, barring floating point
+issues. But mathematically you should end up with exactly the same vector. So with a
+scalar value, for example, you could use this to scale a model size uniformly. Let's pretend
+our model is this cube here. We've got the four corners of the cube, and if you were to
+multiplies the positions of each vertex in the cube by some scalar value, let's say 2 for the sake of
+ease, then you'd end up with a cube that was doubled the size. Or for a color value, if I take a
+color and we'll just use an example of white, which in RGB would be 111. You're uniformly multiplying
+each color channel, so a scalar value of 1 gives you white, the scalar value of 0.5 gives you mid
+gray, and the scalar value of 0 would give you black. Now let's contrast that to the
+Hadamard product, and this does not guarantee that only the vector's magic
+attitude is scaled. The direction may be affected too. So for example, while the
+scalar value could scale a model uniformly, using the Hadamard product,
+you could scale a model non-uniformly. Going back to our cube here, and I can
+multiply every position in the cube by a non-uniform scaling vector. Let's say that I use 1,
+2. That's 1 on the x, 2 on the y. Then what will happen is that you'll get the same x
+value, because obviously those are getting multiplied by 1, so they're totally preserved.
+But the y values will all get doubled, and so the overall effect on the model is a stretching
+effect. We've made it taller using this method. Or for a color, if I take a color, let's go
+with white again, is that easy? So that's 111 in RGB. And by multiplying it by another
+vector, let's say 100, which is full red and no green or blue. So in essence, we're
+masking out the other channels. That's basically letting me tinted by red by reducing or dropping
+out the green and blue channel contributions entirely.
+You've done, say, in a vertex or fragment program like we're seeing here on my GLSL
+course site.
+Here in this example of a vertex shader, we're using a non-uniform scaling value to deform
+the box to perform a sort of deformation effect as it bounces.
+And in this example here, the image on the top right gets tinted red by applying this
+method by taking the Hadamard product of the current color and our tint color and you can
+change this color around to any color you want. See, watch what happens when I switch
+it to say, let's say green. And you can see that the final image gets tinted by that color.
+So there's a lot of really, really good applications for this. So just to recap, scaling
+vectors is a pretty fundamental operation because it allows you to adjust things like
+object sizes, do deformations, and perform things like movement calculations.
+And there's basically two ways you can go about this, scaling by magnitude and scaling
+by components.
+The first and simplest way is by scaling using a single number value, a scalar value.
+That allows you to scale the magnitude of the vector while preserving the direction
+of the vector.
+As a slight addendum to that statement, if you were to say a scale by negative 1, that
+would flip the direction of the vector.
+It would be going the exact opposite way after scaling.
+The second approach is by using element wise multiplication, scaling by the components
+of another vector.
+And what's cool here is that this allows basically a scaling value along each axis.
+Which of course means that this is a potentially non-uniform scaling, and neither the magnitude
+nor the direction may be preserved. Make sure you understand these concepts fully
+and let's do some homework to really drive home the point a bit.

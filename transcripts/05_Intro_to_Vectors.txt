@@ -1,0 +1,74 @@
+So, in this chapter, we'll explore points and vectors in the context of game development.
+Now, these are essential concepts that allow us to understand and navigate points and directions
+in virtual spaces.
+In the section, we'll kind of pick apart the distinction between points and vectors.
+We'll talk about their numerical representations, and we'll go into a little bit about how.
+Basically what their role is in game development in general.
+Talking about something like distance leads really naturally into the subject of direction.
+Let's start with a thermometer example this time.
+So, imagine that we've got our thermometer and the current temperature is 5 degrees.
+And I say to you that the temperature later in the day, well, it's going to be 2 degrees different.
+So, what's the temperature going to be?
+And unfortunately, that's not quite enough information, is it? That's almost enough information,
+but not quite, because the question that you should immediately be thinking is,
+which way is the temperature going? Is it going up or is it getting down? Is it getting warmer or
+is it getting cooler? Or in mathematical terms, is it positive or negative? And that leads us right
+into the next topic in that not only can points be represented but directions can also be represented.
+And that representation is called a vector. In game development,
+vectors play an important role. A vector encompasses both magnitude and direction,
+providing a way to describe movements and orientations within virtual environments.
+In our thermometer example, when I mention that the temperature is going to be 2 degrees
+warmer, I am essentially providing you with a vector, indicating the direction as positive,
+warmer, and the magnitude as 2.
+And that's an important thing to grasp.
+Vectors hold two pieces of information simultaneously.
+They specify the direction, but they also specify magnitude, kind of like the size or the scale.
+Let's draw a few more vectors to kind of bring this home.
+So if I draw another vector, see this one has a length of 4 and it's positive, meaning
+that this is a positive 4 degree change.
+Similarly I can draw a second vector and this one has a length of 3, but it's negative.
+It represents a negative change, or in the context of temperature it's 3 degrees cooler.
+One important distinction to make here is that we now have two concepts, positions or
+points and vectors.
+And they're largely represented by the exact same set of numbers, but they have totally
+different meanings.
+If I specify a point with coordinate 3, we tend to just write the name of the point
+with a letter or maybe a short name.
+Let's go with a letter.
+So, let's call this point A. On the other hand, if this were a vector and it represents
+is entered a direction and length, we'd write it slightly differently. Let's call it B.
+But, notice the little arrow I put on top of that? That tends to denote a vector when
+you're doing linear algebra. And this is an important distinction to make, and the only
+thing that distinguishes the two concepts of pointing a vector is the notation or the
+naming around them. Seriously, that's it. Numerically, they're represented by exactly
+the same thing. In our case, a single number. But what they mean is vastly different things.
+And you have to take that into account when doing operations with them. A point with coordinate
+three, let's just go back to that. If we have our number line here, that point is right
+here at coordinate three, easy peasy. A vector, again, this is a length and a direction. Typically
+you start it at the origin to draw it. And so a vector of length three and its direction
+is positive. So it looks something like this. I can draw a bunch more. So this one has
+maybe a length of like five and it's positive. And this one is negative three and et cetera,
+et cetera. And in reality, I don't have to draw them specifically at the origin. Like
+I can draw this one out here on the right and hopefully you can figure out, just by glancing
+at it, that this is a vector of length 2 and it's positive.
+The point specifies a position in space in the same way that your house address specifies
+a position in space, a position in the world.
+A vector specifies a direction.
+It specifies which way you're going and basically how fast you're going in that direction.
+In real world terms, if I look out the window and I have a thermometer set up on my porch
+and that reads 10, that's a point on the thermometer.
+If I hear on the news that it's going to be 5 degrees warmer this afternoon, that's a
+vector.
+That's a direction and magnitude.
+That direction is up or positive and the magnitude is 5 degrees.
+In games, you're going to run across these concepts the whole bunch.
+player's position in the world, the positions of enemies, all of these will be represented
+by points.
+Whereas the player's current velocity, or is the direction to the nearest power up, or
+whatever, will all be represented by vectors.
+So in general, points and vectors basically serve as the building blocks of spatial representation
+in game development, while points indicate positions in space, and that's why they're
+called position vectors.
+vectors encapsulate both magnitude and direction, providing a description of movement and orientation.
+And by understanding these concepts and their numerical representations, and more importantly,
+understanding how they differ, that will give you a solid framework to move forward with.

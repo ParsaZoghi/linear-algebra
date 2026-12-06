@@ -1,0 +1,94 @@
+Logical operators serve as fundamental tools in programming, and their usage is generally
+quite straightforward.
+In pretty much every programming language, you'll encounter a Boolean type which can hold
+either a true or a false value.
+For example, in C++ and game engines like Unreal, the Boolean type is called bool.
+Similarly in C-sharp, which is utilized by Unity, it's also a bool.
+In JavaScript, the Boolean type is referred to as Boolean.
+Well, in shader languages like TLSL, it retains the name bool.
+This is super common.
+These Boolean types are everywhere.
+So unless you're working with an unconventional or super obscure programming language, you
+almost certainly have access to booles of some sort.
+And these are the three most common operations that you can do with them, and, or, negation.
+Let's start by considering the AND operation.
+The AND operation is represented by the double ampersand in pretty much every programming
+language.
+And it requires that both operands be true for the result to be true.
+So it takes two operands and then if they're both true, the result is true.
+In practical terms, let's consider a scenario where you want to make a purchase only if you
+received your paycheck recently and the item that you want to buy is currently in stock.
+So you have bool result equals just got paid and PS5 in stock.
+If the result is true, head to best buy.
+In this code snippet, the and operator ensures that both conditions just got paid and PS5 in stock
+must evaluate the true for the subsequent execution to proceed,
+which is the call to head to best buy.
+Next up, let's take a quick look at the OR operation.
+So while the AND operation dealt with requiring
+both conditions to be true, this one is a bit different.
+The OR operation is denoted by the double pipe symbol,
+and it enables you to set up multiple prerequisites
+and execute some luck of code
+if any of those conditions are met.
+Consider a situation where you want to decide
+whether to call in sick to work based on either feeling sick
+or really just not feeling like working.
+So if feeling sick or just don't feel like working,
+call in sick.
+Here we have an OR, so we can queue up multiple prerequisites.
+And if any of them are true, then we can go ahead
+and do the logic inside.
+In our case, the code checks if either feeling sick
+or just don't feel like working evaluate the true.
+And if either of those do, then execution can proceed
+and we'll call the function call in sick.
+Lastly, there's the negation operation.
+The negation operator reverses the Boolean value
+of an operand.
+It transforms a true value to false and a false value to true.
+Let's assume that we have a variable worked out today,
+which stores whether or not we exercised.
+So if not worked out today, work out.
+In this example, the code executes the workout function
+only if they worked out today variable as false. By using the negation operator, we perform
+the logic based on the opposite state of the variable. And lastly, though it's not technically
+a new operator, it's a new usage of one, flipping or toggling values as a commonly used
+operation. It allows you to easily switch a variable between two states. For example,
+say that you have the checkbox and you want to toggle its value. So checked equals not checked.
+By applying the negation operator to the checked variable, we invert its current value. If it was
+true, it becomes false. And if it was false, it becomes true. This simple line of code just gives
+you a super easy way to toggle a value within your program. So as a quick recap of everything we
+We covered here, logical operators are pretty important tools and programming in general.
+You kind of need them for flow control and to perform logical operations on Boolean values.
+There are three basic logical operators that we covered, those being the end operator,
+the or operator, and the negation operator.
+The end operator, often denoted using double ampersons, requires both operands to be true
+for the result to be true.
+You'll use this anywhere where multiple conditions all have to be satisfied in order for the result
+to pass.
+And here's a variation on our previous example.
+This one having three conditions, all of which have to be true.
+So bool result equals bracket just got paid and ps5 in stock and then and my car is working.
+And if the result, head to vespy.
+I need to have money, the PS5 needs to be in stock, and my car needs to be working so
+that I can head the best by to purchase it.
+The OR operator often denoted using double pipes only requires one of the operands to be true
+in order for the result to be true.
+So while the AND required everything to be true, the OR only requires one thing to be
+true.
+So bool result equals feeling sick or just don't feel like working or have times with
+spouse.
+If the result, call in sick.
+And this is a little variation on our previous example.
+In this case, it has three conditions, any of which can be true in order for the result
+to be true.
+I can be feeling sick, I can just not feel like working or I can have times with my
+spouse.
+negation operator often denoted with an exclamation mark negates the value of a boolean, flipping it.
+So if not worked out today, work out. Looking at our previous example, the negation operator
+really just provides a shorthand way of doing this exact same thing, this second set of code here,
+if worked out today equals equals false, work out. We can compare the value directly to false
+and get the same answer. The negation operator just gives you a quicker and easier way to do it.
+Understanding these fundamental logical operators gives you a way to control the flow of your program
+based on different conditions. These shouldn't be too much of a surprise to anybody who's done
+much programming before. Alright, so let's do some homework.

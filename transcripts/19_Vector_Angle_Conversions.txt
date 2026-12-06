@@ -1,0 +1,186 @@
+Let's move on to talking about how to relate angles, which are scalar values, with the vector representation of an angle.
+And we'll learn how to go back and forth between that vector representation and that scalar angle value.
+Now recall what vectors are. They're a set of values. Say in 2D they'd be two values, and in 3D they'd be three values.
+and they can represent positions, velocities, orientations, force, etc.
+They have a wide range of applications within game development.
+The numerical values of, say, a position vector and a direction vector,
+they're the same, they're just sets of numbers.
+It's how you treat them, it is really the only differentiating vector.
+And also recall that a vector consists of two components,
+a magnitude, which is the vector size or length.
+So if I have a vector B, then the length or magnitude
+of the vector is written with these double bars.
+And the direction, which indicates its orientation or angle,
+basically which way it's headed.
+Currently, the way that we're looking at vectors
+as Cartesian coordinates, the magnitude and direction
+of the vector are intrinsically connected.
+neither of them is explicitly stated via, let's say, a number.
+So what would happen if, say, I wanted to represent a vector a bit differently?
+Instead, let's say that I want to represent it with the magnitude and the angle as two
+separate values, R and theta.
+This is a totally legit way to do things, and it has a name, and they're called polar coordinates.
+There's simply a different way to represent points in space.
+Up until now, we've been representing points using Cartesian coordinates.
+This point here, as we know, this is quite simple to represent in Cartesian coordinates.
+This is 0, too.
+That's 0 along x and 2 along y.
+But we could also represent it using polar coordinates.
+So these are our theta, where r is the radial coordinate, or distance, and theta is the angle.
+So if I were to draw a circle that goes to the point at 0,2, say we would go around like
+this, and it goes to that point, and it has a radius of 2.
+And we already know that the full circle is two pi radians around.
+So this angle here is only one quarter of that.
+That means it's one half pi radians.
+And that would mean that the coordinates of this point in polar coordinates are 2 and
+1 half i radians.
+And what might be the point of using this representation versus another, like say just
+using the plain Cartesian coordinate representation?
+Well, for one, sometimes it's just simpler to work in another space in another coordinate
+system.
+Let's take a super simple example of a character controller and we're going to be looking from
+above.
+Let's say that the player is facing this direction.
+It doesn't matter what direction and you have the controls hooked up and the player needs
+to turn left by some fixed amount.
+Now if the player's direction is represented as polar coordinates, so their direction is
+just an angle, let's say that we're storing speed and angle together.
+So to turn the player left or right, relative to the directions the player is looking, is
+an incredibly simple operation.
+You simply add or subtract from the angle.
+Adding to the angle will turn the player smoothly to the left.
+While subtracting from the angle will turn the player smoothly to the right.
+It really doesn't get much easier than that.
+As a small thought experiment, given what we already know about vectors scaling, addition,
+subtraction and all of that, how would you do the exact same thing, but using just exclusively
+Cartesian coordinates?
+It gets a little hairy here.
+You'd have to somehow add an appropriate vector together with the direction, renormalize,
+get your new direction.
+But even then, how do you do that smoothly?
+It's quite difficult, given the tools that we have at this point in the course.
+But quite simple, if you simply work in another coordinate space.
+So now the question becomes, how do we convert from that vector representation to polar coordinates
+and get that scalar value for the angle?
+Well luckily, at this point with both trig and linear algebra, you've got a couple ways
+to get most of the way to an angle.
+Let's draw a unit circle again.
+the unit circle is always a great visualization tool. So using this, we can draw our vector
+here and we'll label this angle theta. I really hate Greek notation, but it's the standard.
+So how do we figure out what theta is in radians? And how do we do this? Well, from the near
+algebra, we know that the dot product relates to the angle between the vectors. So you could
+just take e dot product of our vector and the x-axis.
+So assuming that we have actual values here, let's assign an actual value to the vector
+and we'll go easy.
+We'll go with 0.707, 0.707, which is 45 degrees.
+So that's dot between a vector with 0.707, 0.707 and another vector of 1 and 0.
+the result is 0.707. And recall that the dot product is a dot b is equal to the magnitude
+of a times the magnitude of b times cos theta. And since we're working with unit length
+stuff here, i.e. length one, that means that the dot product between a and b is equal to
+to coast data. And so of course, that means that coast data is equal to 0.707. Let's do
+this with trig now. So we've got our right angle triangle. It's just brought out to make
+it much more explicit where it is in this angle of theta in the corner. And we've got
+our labels that's adjacent to the side going along the horizontal. And that's opposite
+to decide going along the vertical, dy axis,
+then you have the hypotenuse,
+which is the sloped line here.
+And of course, cos theta is equal to adjacent over hypotenuse,
+adjacent being the x value of the point on the unit circle.
+So cos theta is equal to 0.707 divided by one
+is equal to 0.707.
+The same answer, two different ways.
+But we're not quite there yet.
+We have the cosine of theta.
+We don't have theta itself.
+We don't have the angle yet.
+We have to invert the cosine calculation to get the original angle.
+In other words, what value of theta gives cos theta equals 0.707?
+And luckily, there's a few functions that can do that.
+exist A cos A sine and A tan, or arc cosine, arc sine and arc tan. And they do exactly
+what you expect. They do the inverse calculation. So given x equals cos theta, then A cos of
+x will give you back the original angle in theory. So we can try that out. And A cos
+of 0.707 equals 0.785549163 radians, which when converted to degrees gives you about
+45 degrees or close enough, some rounding and we'll ignore that. That does seem to work,
+but there's always a button. There's a problem here. A coase just takes the X component. And
+If you were to fiddle around and generate more angles, you can clearly see that there are
+two angles that have the same X component for different Y components.
+We can verify that just by plugging these into a calculator.
+Coase of pi over 4 and you get 0.707.
+If I go ahead and plug into i minus pi over 4 and surprise, you get the exact same value.
+0.707, and that should demonstrate to you that it's not possible for A-coast to give
+you back the angle properly, because A-coast of 0.707 can only give you back 0.785, whatever
+radiance.
+It can never give you the right answer for anything on this half of the circle.
+Which isn't great.
+That's a pretty big chunk of the circle to be wrong on.
+The problem is that A coals only functions on the top half of the circle, as we've just
+seen.
+And although I'm not going to show it, it shouldn't be a surprise that the same thing
+happens per sine and the y axis.
+Now they realize this issue in programming about 60 years ago and introduced a new function
+called A tan 2, which as you can see it takes two arguments, y and x, and that allows it
+to split the unit circle into four quadrants and then map the result of an A-10 call to
+the appropriate section, giving you the angle theta without the restrictions of A-cos and
+similar functions.
+So let's quickly just plug this into A-10 too.
+So if here I'm just using the A-10 too function built into JavaScript, it's available on the
+console, very low tech here.
+So math.A tantu of 0.707 and 0.707. Remember that the first parameter is y and the second
+is x. They're kind of backwards. The result is 0.7853 whatever you can read it. As degrees,
+we can just redo the same calculation but multiply by 180 and divide by pi. And we get 45 degrees,
+expected. Now let's invert the Y component, which gave incorrect results for A-coasts.
+But you can see here that when I do it, you get negative 0.7853, etc. of radiance. Or
+as degrees, it ends up being negative 45 degrees. Now honestly, I think most of the time you're
+You're just going to be using sine coals in A10 too for like 99% of your trig needs
+and games.
+As I said, I wouldn't say that it's common to do trig directly, but at least you have
+some tools and a basis of understanding here.
+So now that you have your angle, how would you go back the other way?
+Or said another way, let's say that we have some polar coordinates, R and theta.
+How do we convert those back to a Cartesian coordinates?
+simplify the situation first and say that you have some polar coordinates 1 and theta.
+How would we convert those back to coordinates?
+Well, the first thing that pops up is that the radius is 1, meaning the d coordinates
+absolutely have to be on the unit circle.
+So we've got our unit circle and the coordinates are obviously somewhere on this circle.
+We just need to use the angle theta to figure it out.
+Now, if you have some angle theta,
+what does the cosine of theta give you?
+We covered this quite a bit at this point.
+Remember the right angle triangle
+and what sine and cosine mean in terms of that triangle.
+The cosine of theta gives you this x value here.
+And of course, the sine of theta gives you
+this value here on the y-axis.
+So converting an angle theta back to xy coordinates
+is as simple as x equals cos theta,
+y equals sine theta, and then you have it.
+You have your Cartesian coordinates.
+So now if we reintroduced the radial distance
+or the radius parameter, so we have a polar coordinate
+of r theta, well, we already know that we can derive xy
+based on theta, we just did that.
+We can then scale that vector by r
+to give us the final coordinate in Cartesian space.
+So, we get r of theta is equal to r cos theta r sine theta.
+So, we want to move from r theta to Cartesian coordinates, that's r cos theta and r sine
+theta.
+And then we're done, we're all good.
+Converting back is super simple.
+In this chapter, we explored the relationship between scalar angle values and vector representations
+of angles and went into some depth on how to convert between them.
+We talked about polar coordinates as an alternative coordinate system to Cartesian coordinates,
+and how to convert from Cartesian coordinates to polar coordinates.
+Given a point xy expressed as Cartesian coordinates, we can convert to polar by magnitude of
+v and a tan 2 y and x.
+Now the advantage is, sometimes transforming to a new coordinate system can be beneficial,
+since it makes calculations easier.
+We explored how a character controller might be easier to implement if you worked in polar
+coordinates instead of Cartesian coordinates.
+Converting vectors to angles.
+To convert a direction vector to its corresponding angle, we walked through that using linear
+algebra or trigonometry to arrive at the same solution.
+Unconverting angles to vectors.
+Well, to convert from an angle to a vector, we walked through how to use sine and cosine
+to do this.
+So given r theta, then the Cartesian coordinate is our coast theta and our sine theta.

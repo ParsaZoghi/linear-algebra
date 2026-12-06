@@ -1,0 +1,44 @@
+So by now, the whole idea of possibly transforming the values by some sort of non-linear transform
+should be somewhat familiar to you.
+We use that trick with colors when we talked about transforming colors to another space,
+such as linear RGB, HSL, or OK lab, doing the interpolation there, and then transforming
+the result back.
+And we also talked about interpolating across the surface of a sphere, in the case of unit
+direction vectors using spherical linear interpolation. Here's another neat
+transform to add to your bag of tricks. Interpolating scale, for the most part,
+works pretty well, but occasionally you need something a bit better. Take for
+example the scale effect on this box. It starts small and will just scale it up by
+about 20 times larger than the starting size. And we can watch this loop a few
+times and maybe what you'll catch out of it is that the box almost looks like it's
+exploding out quickly, before slowing down its expansion and eventually settling into the final size.
+Except that this is a straight linear lerp. Not a smooth step or anything on the size of the box.
+I'm not intentionally making it look like that, but it just doesn't feel quite right perceptually.
+And this is going to be another one of those cases where, just because the math is technically
+correct, doesn't mean that it results in an aesthetically pleasing or perceptually smooth
+experience. An option then is to note that the area of the object is actually proportional
+to the length of the side, squared. So maybe when you're transforming the size, if we were
+to take into account the squared property, maybe that would fix it. So instead, we take
+the square root of each parameter that's fed into the size of the box, and then we
+square the result of the lerp. When you do that, what happens is that you get a slightly
+different rate of growth, and one that doesn't look quite as, I don't know,
+explodey as the first version. So the takeaway here is that you again may need to think about what
+it is that you're interpolating. In this case, maybe you want the area to scale linearly instead
+of the length of the sides. This kind of leads to a more general transform. Instead, we can use
+something called log-lirp, which is simply perform a logarithmic transform of the inputs.
+Do the LIRP like we normally do and then run the result through the exponential function
+to bring it back to the original space.
+So here's the code here.
+It's quite simple.
+So you've got log A is equal to log of A, log B is equal to log of B and the result
+is equal to LIRP of log A log B and T and then you pass that through the X function.
+So result equals X over result.
+And if you do that, the scaling works better at this point.
+a bit smoother and seemingly doesn't give so much weight at the start or the end. It's
+perceptually more linear than before. It's not perfect, and may not fit every situation,
+but it adds another trick into your toolbox. And it makes you stop and think a bit about
+the nature of the values that you're interpolating.
+As I mentioned in the beginning, none of the original examples where you just do a straight
+blurb on the original value is wrong, but there are subtle or not so subtle ways for
+improving the look and feel.
+Transforming to a new space via some sort of nonlinear transformation can work really
+well to improve those subtle details.

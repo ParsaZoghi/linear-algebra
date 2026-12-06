@@ -1,0 +1,263 @@
+We covered how LIRP, Inverse LIRP, and Remap work, and what kind of situations they might
+be useful in.
+Now take a look at this.
+I've got this animation of a ball moving from one side to the other, and this is just
+being done with LIRP.
+So what I'm doing here is I perform a LIRP between the start and end position using
+the time, and update the position of the ball accordingly.
+Watch the ball.
+Specifically, watch how it moves.
+There's no acceleration or deceleration.
+The velocity of the ball is absolutely constant.
+As it reaches one end or the other, there's no slow down, nor is there any speed up.
+This will be an important point when we look at a second ball moving along the same path.
+Now we've added a second one underneath and watched the movement of the second ball really
+closely.
+It's a bit smoother.
+Specifically, watch it near these start and end points.
+There's a bit of a slowdown at the start and then another slowdown near the end that
+looks just a tiny bit more natural.
+And yet this is being done with a simpler function, same as above.
+If you watch closely, the animation length is exactly the same.
+They're both being called with the exact same time, nothing there is being done differently,
+nothing is being changed, I'm not doing anything shady.
+It begins and ends the animation at exactly the same time as the first one, but it just
+feels a bit different.
+And we can change the animation even more without much trouble.
+I can have the ball bounce now, so it'll seemingly bounce off the end before coming to a stop.
+I find this really cool, and it can be used not only for a quickie movement animation,
+but you can use similar things to fade in elements in and out in an interesting way, move UI
+elements into position, etc.
+And again, this is just using a LIRP function.
+So how are we doing this?
+The answer is we're using something called shaping functions.
+And when you combine those with LIRP, you get something really special.
+Let's take a look at a graph.
+This is the easiest way to visualize what's happening.
+If I take a simple graph of y equals x, it's a straight line.
+The way to read and understand this is the x-axis is time.
+the y-axis to the t value at that time. So at time 0, the value is 0. At time 0.5, the
+value is 0.5, and at time 1, the value t is equal to 1. It's a 1-to-1 ratio right now.
+In this specific example, t is the same as time all the time. I'll animate a little ball
+moving to illustrate that point. So over a period of a couple of seconds, the ball moves
+linearly between point A and point B. We've seen this before, the velocity is totally constant
+here, like it was in the very first example from this section. Now, if we change the graph
+slightly, but if we were to kind of squish it down near 0, and then ramp up as we get closer
+to 1. The way to interpret that is, as the time here on the x axis moves forward, the
+value of y, which is the t value, it doesn't really move that much. Until eventually as
+we move far enough along x, and the y value suddenly starts to accelerate towards 1.
+Notice the movement of the ball changes a bit now, instead of moving with a fixed velocity,
+like we're seeing it seemingly follow a similar path to graph. It kind of starts slow, but
+then accelerates before stopping at the end point. And as I mentioned, this is all being
+done with LIRP with a very small difference in how we do it. The first example, we're
+taking the time and we're doing a LIRP between two points using that time directly. So here's
+the actual code that I'm using. So we got float time is equal to the current time mod
+four, float T is equal to the inverse LIRP of one and three in the time. And then the
+the involved position is equal to lurp of A, B, and T.
+So let's step through the code a bit, line by line to be sure we understand everything
+that's going on exactly.
+On the very first line, the float time equals current time mod 4.
+What we're doing is we're doing a modulo of the time by 4, meaning we're breaking the
+current time into chunks of 4 seconds.
+The modulo basically divides and then returns the remainder.
+So if you're not familiar with modulo, here's a quick example.
+One mod 4 is equal to 1.
+Two mod 4 is equal to 2.
+Three point nine mod 4 is equal to 3.9.
+Four mod 4 is equal to 0.
+Four point one mod 4 is equal to 0.1.
+So you can kind of see how modulo returns the remainder or what's left after you do a division
+by four.
+see how they kind of wrapped around there, so the values can range from zero to not quite
+four, and then they wrap around.
+And this is great for creating a repeating range.
+Then we're using inverse lerp to generate a T value that goes between zero and one, between
+one second and three seconds into the four second chunk of time.
+That leaves one second at the start and at the end, just so that it can sit there idly,
+and we can see it without it moving constantly.
+After that, it's a simple matter of using LIRP to calculate a new position, so we feed
+that t-valued directly into LIRP to generate a ball position.
+But to get the accelerating ball, we can do something a little interesting.
+I've added this single line of code to the example code, so now we have t equals t times
+t.
+So now the value being used for LIRP is in fact t-squared.
+It's this graph right here, meaning the ball will now follow a slightly different path.
+And this is super neat because what this means is you can shape that y equals x graph
+into any shape you want, mathematically, and the ball will move differently.
+This gives you incredible power and flexibility for so little effort.
+Because there's so many easing and shaping functions out there, you don't have to go
+and memorize them all.
+You can just find entire sites full of them.
+If I take this new function here, so that's t equals 3t squared minus 2t cubed, this is
+function called smooth step, and the graph looks like this. Notice the slow start and
+stop near the endpoints. Intuitively, what you should get of that is that the ball will
+accelerate a bit slowly at the beginning of the animation, and it will also decelerate
+smoothly near the end. So seeing this in action then, the ball does exactly that. It smoothly
+starts and stops, versus the abruptness of the straight linear interpolation that we saw
+earlier. And in fact, SmoothStep is built into many environments. Shaders have SmoothStep
+functionality built in, and Unity also comes with a SmoothStep function. Just a quick look at the
+parameters, and you can see that the first two values define the range, and the last value is
+the value of your smoothing. And this is exactly the same thing that InverseLirp did,
+except that after it figures out where in the range you are, it applies the 3t squared minus 2t
+cube function. This is why I said that inverse lerp is sometimes referred to as linear step,
+which makes more sense because it goes along with smooth step. If you were to implement
+smooth step, it's actually pretty trivial. And in fact, I'll leave that as something
+to try it on your own time. Now that we have the basic idea of shaping functions, let's
+take a look at some really common ones. Now, I already showed you t squared. And in fact,
+generalizes to just raising t to any power since t is a value from 0 to 1. Let's confirm
+that's true. So 0 raised to, well, pretty much any power is going to remain 0. And 1 raised
+to any power. Again, it's just 1. And this is the great thing about working in this range
+of 0 to 1 because you have properties like this. It'll always say in that range regardless
+of what power you raise it to. So as I raise the power, so power of t and 3, and the graph
+gets more and more compressed. If we go a bit more, so power of t and 4, and again,
+the graph gets way more compressed. Raising to a power of less than 1 will start doing
+the opposite. You'll get a fast start and a gradual slow down near the end. Let's take
+a look at power of t and 0.5. So you can see the graph of this is a bit different than
+the others. We get a much faster start and then they slow down at the end and they're
+lower you bring the power so power of t and 0.25 accelerates much faster but the slow down
+is even more apparent. In general the ones with a slow start are called ease in functions
+and the ones with a slow finish are ease out functions and that's not formal or anything
+that's just a general guideline. I'll put up a whole bunch here so you can reference them
+So we've got a huge side of all these different easing functions,
+but I'll also have them in the references at the end.
+On the left, there's the ease in versions.
+And on the right, we've got the ease out versions, depending on what you need.
+And you can, of course, combine them into both ease in and ease out functions, like smooth step.
+And there's numerous examples of functions that do similar things like smooth step,
+like ease in outside, ease in out quad, etc.
+The key thing here isn't to memorize the list, but to understand that these options
+exist and how to reference them and slot them in when you need them.
+I'll make sure to include a link to some great references in the notes at the end of
+this section.
+So let's continue playing with this idea of shaping a function a bit.
+What happens if I invert the x value?
+That is 1 minus x.
+The graph looks like this.
+Once the y-axis is the t value that you end up with, it starts at t equals 1, right at
+the beginning, and then it drops to t equals 0 as time passes, effectively playing things
+backwards.
+And this is interesting because it means that you can, as time progresses, make the t value
+go all the way up to 1, and then back down again.
+It doesn't have to end at 1.
+It can end wherever you want it to.
+an important point because it means that we can conceivably build any crazy function we
+want.
+Along the x-axis, these are the values ranging from 0 to 1.
+But we can map those to whatever values we want on y.
+They don't have to start and end at 0 and 1 on y.
+We can start at 0, do whatever we want, and end wherever we want.
+It doesn't matter.
+So if I say a crap to function by hand, so let's say that I take the absolute value
+of x. That gives me this triangle here. Then if I subtract 0.5, that moves the bottom of
+the triangle to 0.5. I multiply the whole thing by 2 and then I subtract that from 1.
+And I end up with a triangle. That starts at 0, goes to 1 in the middle, and then goes
+back to 0. And this is kind of interesting. Now, if I pass this into mix, and the ball
+goes now from A to B to A. So in reality, I was able to build a function that instead
+of starting at A and ending at B, it starts at A goes to B and then goes back to A. And
+more interestingly, doing this by hand, it was a bit of a waste. I could have just use
+remap as well. So T equals remap of zero and 0.5. We'll remap that to zero one and we'll
+pass in t, and then we'll multiply that whole thing by another remap of 0.5 and 1, and we'll
+remap to the range 1 and 0, and we'll pass in t. So this version uses remaps instead of
+hand crafting a function. I've got two separate calls to remap, and I just multiply them together,
+because the first remap will be 1 after the range 0 and 0.5, and the second will be 1
+for the range 0.5 or 1.
+So when you multiply with them together,
+you basically get a triangle function,
+like we got before.
+It's not optimized, obviously,
+but in my opinion, a bit easier to work with
+as in read and tweak.
+And not everything has to be optimized heavily.
+Or another way that you can think of it
+is that it's optimized for readability.
+And in fact, there are many shaping functions,
+like this parabola function,
+that do a similar effect for you.
+This parabola function generates a parabola shape that you can then pass into LIRP.
+Neat, huh?
+Before we end this, I want to show one last thing.
+What happens now if you feed a value that is outside of the range 0 to 1 into LIRP?
+This is interesting because we're reminded of the graph Y equals X, and we have mostly
+focused on the range 0 to 1.
+And what happens if you're outside of this range?
+Inside of the range, you get interpolation.
+linearly interpolating between two values. Outside the range, you are extrapolating.
+You are continuing in the direction that those two points made. Viewing this through the
+lens of linear algebra again, these two points are position vectors. And this vector here
+formed between them as a direction and a magnitude. If you continue past these two points, you'll
+continue in the same direction as these points. So in two dimensions, if you're interpolating
+between two points here and you pass a value of t greater than one, you're going to start
+generating values that lie on this line. Similarly, if you pass a value of t is less than zero,
+you're going to start generating values along this line. The reason this is interesting is
+because some shaving functions will actually go outside of this range temporarily. For example,
+This elastic function here, I've got the graph showing, and you can see that as the
+time progresses along the x-axis, EY value can actually go outside of the range 0 to
+1.
+When visualized as animating the position of the ball, what ends up happening is an
+elastic bounce, where the ball temporarily overshoots the final position, comes back,
+and bounces in and out a bit before finally settling into the final position.
+Similarly, for this ease in out back function, this one backs up a tiny bit in the beginning
+and then overshoots a tiny bit in the end.
+So let's talk about what we can lurk then.
+We've mostly covered position in our examples because to me that's the easiest thing to visualize.
+But in reality, many properties are okay to be linearly interpolated.
+A few of my favorites are position, rotation, size, color, fade, or alpha, volume.
+These are all great candidates for LIRP, or at least LIRP related functions.
+Position is somewhat obvious.
+Since we've covered this quite a bit in this chapter, you can certainly feed positions into
+LIRP.
+This is great for generating intermediate positions based on time.
+You can have UI elements move and animate into place using LIRP, for example.
+It's great for generating sort of temporary offsets and that kind of thing that could
+be conceivably used as an effect on top of things.
+Rotation, this is also a great candidate for LIRP because you can use it to smooth out movement
+and take away jerkiness by lirping the rotation.
+Now you won't be able to lirp it directly and we'll find out why later, but it is a good
+candidate for sort of LIRP related functions.
+Now size.
+If you need to animate the size of something, say the size of a particle in a particle
+system, or an effect that temporarily increases and decreases the size of objects, something
+that animates, the look is great for that.
+Colors of course, smoothly transitioning between colors, especially in shaders, is really easy
+with lerp.
+Similarly, if you want to blend something like faded in or out, smoothly blending something
+in or out is a great use case.
+In my videos, I often fade UI elements in and out using LIRP and SmoothStep.
+And Volume.
+Like you can LIRP here to cross fade between tracks for example, or you can fade volume
+based on distance, or just use simple time-based fade in and out of audio effects for music.
+Or just use simple time-based fade in and fade out of audio effects for music.
+So as a recap, let's go over some of the things that we covered in this section.
+that were shaping functions.
+We covered the basic idea of a shaping function,
+basically given an alert of A, B, and T,
+you don't have to use T as is.
+You can shape it or modify it with a shaping function
+and then use it in the alert function
+to achieve, in essence, nonlinear transformations.
+This way you can get all sorts of effects
+like acceleration, deceleration, bouncing, et cetera.
+Common shaping functions, we talked about
+some of the basic shaping functions
+that you can find.
+The most basic approach might be to raise the parameter t
+to a power.
+So as you raise the power greater than one,
+it gives a slow start and then acceleration effect.
+While using a value of less than one,
+but greater than zero gives a fast start
+with a slow down effect.
+And as you saw, we have,
+there are sites that have numerous shaping functions
+available, so we can check them out.
+Smooth step is probably one of these single most important
+functions to play with, it's just so versatile and gives overall great results.
+The general idea is that it gives a smooth start and stops to an animation.
+So, the formula for reference, it's 3t squared minus 2t cubed, although you'll probably be
+able to find it in libraries already implemented.
+We talked a bit about how you can craft your own functions, and we even built one that
+goes from 0 to 1 and then back to 0.
+As an overall comment, shaping functions are super interesting because they can create
+a wide variety of animations, just using simpler functions and some creativity.
+This gives us insane power and flexibility for virtually no effort, which is really the
+best kind of trade.

@@ -1,0 +1,103 @@
+So we just covered logical operators, which aren't all that complex in themselves.
+Often in game development though, you'll run across more complex versions of these though, using something called bit flags.
+So let's dive deeper into the concept of bit flags and how they relate to numbers represented in different bases.
+So starting with a crash course on numbers. If I show you this number, it's obvious what I mean.
+is a 9. And I can write another number, 29. And we actually have two digits there now.
+The two representing the 10s column, because we, and most people, use something called base 10 in our everyday lives.
+Each additional column in the number represents 10 times more. So the number 4, 2, 9, the 9 is the 1s column, or 10 to the 0.
+And the 2 is the 10's column, or 10 to the 1.
+And the 4 is the 100's column, or 10 to the 2.
+So a way of thinking about the final number is it's actually 400 plus 20 plus 9.
+Computers use something called base 2, that is that they flip bits that are either on or
+off, 0 or 1.
+So to you, using the computer, a lot of work has been put into showing these things in base
+10 for us, the human people looking at the screen.
+But in reality, everything down below is all 1's and 0's.
+So if I put a number like this, 1 as binary, well that's 1 in binary, 1 in base 10.
+1 0 in binary, well that's not really 10, it's 1 0.
+That's 1 times 2 to the 1 plus 0 times 2 to the 0.
+So in base 10, that's 2.
+Now let's explore a few more examples.
+1 0 1 in binary notation represents 1 multiplied by 2 to the power of 2 plus 0 multiplied by
+2 to the power of 1 plus 1 multiplied by 2 to the power of 0, which equals 5 in base
+10. 1 1 1 1 in binary represents 1 multiplied by 2 to the power 3, plus 1 multiplied by
+2 to the power 2, plus 1 multiplied by 2 to the power 1, plus 1 multiplied by 2 to the
+power 0, which equals 15. Now in many programming languages, you have different sizes of numbers
+to choose from, and the common ones include, let's say, 8-bit, which corresponds to 1-byte.
+In C++ you may have something like an unsigned char while in C-sharp, like in Unity, you could
+be using a U-int 8.
+There's 16-bit, which provides a bit more capacity.
+Obviously 16-bits is twice as many bits.
+In C++ you could be using an unsigned short, for example, and in C-sharp you could be using
+a U-int 16.
+We'll be mostly talking in the context of 32-bit though, meaning that the number has 32 binary digits.
+So, if I say in base 10, a number has two digits, that means that we can have everything from 0 to 99, not including negatives.
+And since we're talking about base 2, a 32-bit number has 32 digits of 0 and 1, giving it a maximum value of 4 billion or so.
+The actual number is 4,294,967,296.
+For an unsigned 32-bit integer.
+Okay, so we've covered the numbers on base 2.
+Let's talk about some of these operators now and how this all fits together.
+There's a few common operators and they sound a bit like the logical operators that we just
+covered.
+The first is the AND operator, denoted by a single ampersand.
+It takes two numbers and operates element by element, checking it both have a one in
+that position.
+The result is where both numbers have a one in that column.
+So the important part to note here, and the part that you really want to focus on, is
+that this is happening element-wise, digit-wise, for each column.
+For example, if we have two numbers, if we have 0010, and we're going to end it together
+with 0011, the result will be 0010.
+So if we were to do this element-wise, starting from the left and going right, that would be
+0 and 0.
+So that would give you 0, 0 and 0 again.
+And that would give you 0 again.
+And you'd have 1 and 1, and that gives you a 1.
+And then finally, you'll have 0 and 1.
+And that gives you a 0.
+Similarly, if we do, let's say, 1 0 1 0, and we hand it with 1 1 0 0, that yields 1 0
+0 0.
+I'll leave that to you to confirm for yourself.
+Now you've also got your OR operator, just a single pipe character.
+And it does kinda what it sounds like.
+If either of the numbers is 1, the result is 1.
+So then, 0, 0, 0, 0, 4, 1, 1, 1, 1, and that gives you 1, 1, 1, 1.
+If you do 0, 0, 1, 1, 4, 1, 1, 0, 0, again you get all 1s, 1, 1, 1, 1, 1, 1.
+If you go 0, 0, 0, 1, or 1, 0, 0, 1, the result is 1, 0, 0, 1.
+And now you've got your negation, which we also covered above.
+Negation uses the little tilled character, typically, at least in many programming languages,
+and it does exactly what it sounds like.
+It flips the bits of everything.
+So then, if we negate 0010, that becomes 1101.
+If we get negate to 1010, that becomes 0101.
+If we negate all ones, 1111, that becomes 0000.
+And if we negate 0000, we get 1111.
+And finally, we have a new operator.
+And this is the exclusive OR operator.
+typically the carrot in a lot of programming languages, that little hat thing.
+And this one is kind of interesting.
+This operator returns true if and only if one of the values is set, but not both.
+In other words, it evaluates true when either A or B is true, but not both A and B.
+So let's look at some super simple examples.
+So 0, 0, 0, 1, x or 0, 0, 0, becomes 0, 0, 0, 1.
+0, 0, 0, 1, x or 0, 0, 0, 1 becomes 0, 0, 0, 0, 0, 0, because the rightmost digit was
+one in both cases.
+And so you can either have one true, but not both.
+The next example is 0, 0, 0, 0, 0, 0, 0, 0, 1.
+And that gives you 0, 0, 0, 1.
+And 0, 0, 0, 0, 0.
+XOR 0, 0, 0, 0, 0 is all zeros again.
+So this one is a little bit funky, but it's crazy useful.
+And the last operator that we're going to cover here is the Shift operator.
+And they simply shift the number by some number of digits to either the left or the right.
+and base two, that essentially means multiplying by 2 to the power x, with x being how far
+you want to shift it. Examples are always easier. So if you have 0001, and we're going
+to shift that over by zero, well the obvious result is 0001, nothing happens. But if you
+have 0001, and you're going to shift it over by one now, you're going to end up with 0010.
+In this next example, we're going to shift it over by 2, and as expected, you get 0100.
+And finally, if you do 0001, shifted left by 3, you get 10000.
+And then there's the opposite, shift right.
+So 10000, shifted right by 3, gives you 0001.
+Now the shift operators provide a way to manipulate numbers by moving their digits around in one
+direction or the other.
+Now that we've explored the individual operators and their effects, in the next chapter we'll
+delve into how they're used in practice.

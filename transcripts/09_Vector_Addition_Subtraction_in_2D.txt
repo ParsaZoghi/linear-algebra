@@ -1,0 +1,36 @@
+So we covered how to represent a two-dimensional point or vector in space.
+We also covered how to represent that numerically.
+You need to have a pair of numbers, one for the x-axis and one for the y-axis.
+And that gives you your point in space, if it denotes a point, or it gives you your vector in 2D space.
+Let's move on a bit and talk about addition, subtraction, and distances again.
+again, but now in two dimensional space instead of one dimensional. In one dimensional space,
+a lot of these concepts were super easy. And in reality in 2D, it doesn't complicate the
+ideas really all that much. The math changes a little bit at this point, but the underlying
+ideas that you add positions and vectors together doesn't change in the slightest. If
+If I have two 2D values, and let's say that one's a point and one's a vector, or they're
+both vectors, if I want to add them together, what you end up with, what you end up doing
+is just an element-wise addition.
+So if I were to say have one and two and three and four, what you do is you add the x values
+from each pair together and the y values from each pair together.
+and you end up with a pair of values, a 2D value again.
+So that would be 1 plus 3 equals 4,
+and 2 plus 4 equals 6. So the final value
+is 4 and 6. The same principle
+lies to subtraction. So if we have 4, 6,
+and I want to subtract 1, 5,
+we perform element-wise subtraction.
+So then you have 4 minus 1 equals 3,
+and 6 minus 5 equals 1. So the final value is 3, 1. And this holds up just fine if you
+were to draw a thing. Let's start with a 2D grid and we can draw in the first vector.
+So let's just use the pair of values from the first example. So the arrow goes from
+the origin to 1, 2. And then we want to add the second vector and that goes to the right,
+3 and then up 4 to give you a total of 4, 6, exactly the same value that we computed earlier.
+And like we saw in the section on one dimensions, the order of these operations doesn't really matter.
+I can do the 3, 4 first, so we go to the right 3 and up 4, followed by the 1, 2, so to the right 1
+and up 2, and we get the same answer. We can perform the addition in any order and still obtain the
+the same result because as you remember addition of these vectors is associative and commutative.
+Now one interesting thing that a few of you may have noticed is that something did change.
+The thing that changed this distance and we're going to have to be a bit more mathematically
+proper going forward and do the calculation for real.
+So distance calculations will change in the future, but let's stop and do some homework
+first.

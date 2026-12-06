@@ -1,0 +1,32 @@
+So in this section we're going to be covering matrices, and these are pretty much a fundamental
+concept, along with vectors, and so you should make sure to get the concept explained in
+this section down solidly.
+Throughout the game engine code, player, enemy, and even object positions are often
+described using matrices.
+On the graphics side, the entire pipeline is pretty much built around matrix transformations,
+As objects are transformed through various coordinate spaces using different matrices
+in the graphics pipeline.
+As a quick reminder, we covered vectors already, we'll do a quick recap now, and hopefully
+everything is pretty familiar at this point.
+Vectors can be sort of broken down into two different types.
+You've got your position vectors which describe concrete positions in space.
+In the same way that your home address describes literally where your house is, a position vector
+describes the position of a point in that coordinate space. If I have a position vector
+with the values 2, 3, and we're talking about 2D Cartesian coordinates, then we can locate
+that point easily by chasing along the x-axis two units, and then up the y-axis by three units
+to ultimately find the point 2, 3. Then there are direction vectors, and these are exactly
+what the name implies. There are directions, along with a magnitude. They have no position
+information whatsoever, they only describe a direction and a magnitude. If I say southwest
+at 100 km an hour, that's kind of like a direction vector. There's a direction southwest
+and a magnitude 100 km an hour. And you can visualize that typically with an arrow starting
+at the origin. Why at the origin? Well, you can draw them pretty much anywhere really,
+as long as you remember that they have no actual position. They only make sense relative
+to something. So if I have a position vector, 5, 5, and a direction vector, 0, 1, it might
+make sense to draw that direction on top of the position in order to calculate where that
+position will be if we added that direction vector to it. But matrices, they're a different
+thing altogether. Instead of just being these neat little set of numbers describing a point
+interaction, there are a whole bunch of numbers like this. This is a really basic 3x3 matrix,
+but what does it mean? And more importantly, how can we visualize this in an intuitive way?
+We'll explore that in detail this chapter along with the math that goes along with it.
+By the end of the chapter, just glancing at small matrices and you should have an idea visually in
+in your head of what they do when they use to transform points and directions.

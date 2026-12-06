@@ -1,0 +1,49 @@
+In the previous sections, we explored the concept of representing points on a number
+line and how they correspond to coordinates.
+We learned that a single number can specify the position of a point, and the number line
+provides a simple and pretty intuitive way to visualize this.
+We also learned that we can do some basic manipulation of these points and directions
+by a simple vector addition and subtraction.
+And now we're ready to kind of extend our understanding to two-dimensional space and introduce the
+second axis, the y axis.
+This section will delve into the representation of points and vectors in two dimensions.
+So that's just it.
+Points on the number line just involve you scanning along the axis, figuring out where
+the point lies, and then that number is the coordinate.
+Obviously the reverse applies as well. If I supply a coordinate, let's say the coordinate
+is 7, then where on the number line would you draw a point? The answer is of course,
+right at 7. Now we can extend all of this and add a second dimension. We can represent
+two-dimensional space this way using the same method. Instead of having a single number line,
+though, we introduce a second number line, a second axis, and we'll give them names now.
+So we've got the original one that happens to go left to right or horizontal, and we'll call that the x-axis.
+And we've introduced the second axis.
+And that one goes bottom to top, or vertically, and we're calling that the y-axis.
+And basically it's the same general idea as before.
+You've got the numbers starting at zero, and they increase as you go up, and they decrease as you go down.
+So nothing super out of the ordinary so far.
+This should be reasonably familiar to anybody at this point.
+I mean, it basically looks like a map.
+If you've ever used Google Maps or something like that, finding the coordinates of a point
+in this two-dimensional space becomes a pretty straightforward task.
+To determine the coordinates of a point, we align it with the corresponding numbers on
+both the x-axis and the y-axis.
+So let's consider a point within this space.
+find its coordinates, we first scan along the x-axis and find the value. Let's say that
+it is 3. Then we take a look at the y-axis and locate the value. Maybe it's 4 when we
+scan towards the y-axis. As a result, the coordinates of this point become 3, 4, representing
+the value on the x-axis and the value on the y-axis respectively. And as you recall from
+From earlier sections we covered vectors, which are in essence a direction and a magnitude,
+and they were represented the exact same way that points are.
+They're just conceptually used differently.
+It's pretty cool now that vectors in two dimensions and beyond the exact same thing holds true.
+If we specify a vector in 2D, such as 2, 2, we can represent it by drawing a line starting
+from the origin and extending it to the point 2, 2. And remember that notation that we need
+to use for vectors? We denote vectors with an arrow above their names. So if we were
+to name this vector v, we would write v with a little arrow. We've moved from 1D to 2D
+and the transition was hopefully pretty seamless. Moving into 2D meant that we needed to introduce
+a few new things. We needed to introduce the concept of multiple axes, in this case the
+x-axis and the y-axis, which enables us to represent points and vectors in 2D space.
+The really cool thing is that the consistency and applicability of the concept we've covered
+so far in one dimension are applicable in two dimensions. By understanding how to interpret
+these things like positions, directions, and magnitudes in 1D, we've given ourselves a
+pretty solid framework for understanding them in higher dimensions.

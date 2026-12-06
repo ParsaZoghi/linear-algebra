@@ -1,0 +1,68 @@
+So before any talk about sine, cosine, and any of that, it's important to understand degrees and radians.
+That's kind of fundamental to trigonometry.
+Starting with a unit circle, and all a unit circle is, is a circle that's centered at the origin,
+and has a radius of exactly 1.
+So once I have my circle, I'll go ahead and I'll draw a line along the x-axis.
+Degrees?
+Hopefully you're familiar enough with this already.
+These describe an angle. In our case, we're going to be using them to describe the angle between a vector and the x-axis, the one that we've already drawn in blue.
+Degrees range from 0 to 360, so if I draw another vector right on top of the x-axis, the angle between these two vectors is 0.
+And if I were to draw more vectors, let's draw one say a bit up here.
+The angle will increase, which would also imply that of course as I go around the circle, the angle will keep increasing.
+So up here, we've got 90 degrees.
+As we go halfway around the circle, you get 180 degrees.
+As you go about 3-quarters of the way around the circle, you get 270 degrees.
+These are all numbers that you've probably seen in regular everyday life.
+There's also another unit for measuring angles, which isn't quite as intuitive, which is
+radiant, and they're mathematically easier to understand though.
+If I take this line here, which is the radius, which of course is 1 since this is a unit
+circle, and starting from down here at x equals 1, y equals 0, I travel along the surface
+of the circle by one unit. I'll end up with some vector and a very specific angle, and
+that angle is called a radian. In degrees it's about 57.29 degrees or so, it really doesn't
+matter. In radians it's one radian. And remember that the circumference of a circle is defined
+by the equation 2 pi r. And since our circle is radius 1, then the circumference is therefore
+to pi. So we can travel another radian around the circle and then another and
+another and we're going to end up with exactly two pi radian. So a circle is
+360 degrees or two pi radian and conversion back and forth is actually
+really straightforward. From degrees to radians its degrees times pi divided by
+180 and converting from radians back to degrees is pretty simple too. All that is
+is radians times 180 divided by pi. So although on the surface radians might seem
+a bit more complex, especially at first, since you're probably used to degrees,
+they're not really all that more complex and they enable us to do a lot of
+calculations more simply.
+Since they are in essence directly related to the circumference of a circle, they are a
+unit that was basically invented for relating arc lengths and angles using the unit circle,
+and most of the mathematical functions that you'll run into will be using radians instead
+of degrees.
+Although on the flip side, most user facing stuff, angles and user interfaces, let's say
+that you're in your favorite 3D modeling software, or even something like Photoshop,
+that sort of thing. The angle specified there will almost always be a degrees because that's
+what most people are accustomed to. In programming, you're going to find that it's usually the
+opposite, although not always. For example, pretty much every shader function that deals
+with angles expects radians. If we look through the various functions for GLSL, you'll
+see that the documentation that they're all specifying radians. So if you're working in
+degrees, you'll have to convert back and forth. In 3.js, the JavaScript 3D library, pretty much
+all of the vector and matrix APIs expect you to pass radians in as well. Which is nice because
+it's consistent. You'd convert to radians from any external program and then stay in radians
+pretty much forever after that. Unity is a bit of a mixed bag. Some of the interfaces
+expect degrees, while others expect radians. So if you work in Unity, there's something
+to be aware of. So understanding radians and degrees is pretty fundamental to trigonometry,
+which is kind of why we covered it first. Let's quickly recap what we learned here.
+degrees. These are a unit for measuring angles, and they're kind of the de facto standard in real
+life situations. A full circle corresponds to 360 degrees, while a half and a quarter correspond
+to 180 degrees and 90 degrees. But this is in the unit of angle measurement that we tend to use
+in actual calculations, for a variety of reasons. Radians, these are another unit for measuring
+angles, and although they're much less intuitive, they're used much more often in any mathematical
+situation, which includes game development. If you were to consider a unit circle with
+radius 1, then one unit of distance along the outside of the circle corresponds to an
+angle of 1 radian, and the full circle is 2 pi radians, which is approximately 6.28.
+Sometimes you'll hear this referred to as tau.
+Converting between degrees and radians is relatively straightforward.
+For degrees to radians, that's degrees times pi over 180.
+And for the other way around, from radians to degrees, that's radians times 180 divided
+by pi.
+It's important to understand and be comfortable working in either format, usually radians
+though, but occasionally libraries have been written with degrees, especially those that
+want to appeal to the broadest set of users. Even then, like in Unity's case, you'll still
+have part of the library in degrees and other parts in radiance. So it's important to understand
+how to move between them with minimal effort.

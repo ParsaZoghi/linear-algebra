@@ -1,0 +1,268 @@
+{
+  "01_Intro.txt": {
+    "lesson": 1,
+    "video": "1.-Intro.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 128,
+    "seconds_to_process": 4.8
+  },
+  "02_Introduction_Outline.txt": {
+    "lesson": 2,
+    "video": "2.-Introduction-_-Outline.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 275,
+    "seconds_to_process": 4.5
+  },
+  "03_Intro_to_Points_The_Cartesian_Coordinate_System.txt": {
+    "lesson": 3,
+    "video": "3.-Intro-to-Points-_-The-Cartesian-Coordinate-System.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 884,
+    "seconds_to_process": 12.4
+  },
+  "04_Simple_Distance.txt": {
+    "lesson": 4,
+    "video": "4.-Simple-Distance.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 355,
+    "seconds_to_process": 5.3
+  },
+  "05_Intro_to_Vectors.txt": {
+    "lesson": 5,
+    "video": "5.-Intro-to-Vectors.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 950,
+    "seconds_to_process": 14.3
+  },
+  "06_Vector_Addition_Subtraction.txt": {
+    "lesson": 6,
+    "video": "6.-Vector-Addition-_-Subtraction.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 1643,
+    "seconds_to_process": 21.7
+  },
+  "07_Associativity_Commutativity.txt": {
+    "lesson": 7,
+    "video": "7.-Associativity-_-Commutativity.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 604,
+    "seconds_to_process": 7.5
+  },
+  "08_Intro_to_2D.txt": {
+    "lesson": 8,
+    "video": "8.-Intro-to-2D.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 660,
+    "seconds_to_process": 8.4
+  },
+  "09_Vector_Addition_Subtraction_in_2D.txt": {
+    "lesson": 9,
+    "video": "9.-Vector-Addition-_-Subtraction-in-2D.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 520,
+    "seconds_to_process": 6.5
+  },
+  "10_Distance_in_2D.txt": {
+    "lesson": 10,
+    "video": "10.-Distance-in-2D.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 1042,
+    "seconds_to_process": 12.7
+  },
+  "11_Introduction_Outline_2.txt": {
+    "lesson": 11,
+    "video": "11.-Introduction-_-Outline-_2_.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 573,
+    "seconds_to_process": 7.9
+  },
+  "12_Normalized_Vectors.txt": {
+    "lesson": 12,
+    "video": "12.-Normalized-Vectors.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 1417,
+    "seconds_to_process": 18.5
+  },
+  "13_Vector_Scaling.txt": {
+    "lesson": 13,
+    "video": "13.-Vector-Scaling.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 1912,
+    "seconds_to_process": 25.1
+  },
+  "14_Dot_Product.txt": {
+    "lesson": 14,
+    "video": "14.-Dot-Product.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 2233,
+    "seconds_to_process": 26.8
+  },
+  "15_Cross_Product.txt": {
+    "lesson": 15,
+    "video": "15.-Cross-Product.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 1547,
+    "seconds_to_process": 19.0
+  },
+  "16_Introduction_Outline_3.txt": {
+    "lesson": 16,
+    "video": "16.-Introduction-_-Outline-_3_.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 539,
+    "seconds_to_process": 6.7
+  },
+  "17_Degrees_and_Radians.txt": {
+    "lesson": 17,
+    "video": "17.-Degrees-and-Radians.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 962,
+    "seconds_to_process": 12.7
+  },
+  "18_Basic_Trigonometric_Functions.txt": {
+    "lesson": 18,
+    "video": "18.-Basic-Trigonometric-Functions.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 1695,
+    "seconds_to_process": 20.9
+  },
+  "19_Vector_Angle_Conversions.txt": {
+    "lesson": 19,
+    "video": "19.-Vector-Angle-Conversions.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 2125,
+    "seconds_to_process": 28.0
+  },
+  "20_Introduction_Outline.txt": {
+    "lesson": 20,
+    "video": "20.-Introduction-_-Outline.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 455,
+    "seconds_to_process": 5.7
+  },
+  "21_Matrices_Basics.txt": {
+    "lesson": 21,
+    "video": "21. -Matrices-Basics.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 524,
+    "seconds_to_process": 7.6
+  },
+  "22_Basic_Matrix_Math.txt": {
+    "lesson": 22,
+    "video": "22. -Basic-Matrix-Math.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 1871,
+    "seconds_to_process": 25.6
+  },
+  "23_Visualizing_Matrices.txt": {
+    "lesson": 23,
+    "video": "23. -Visualizing-Matrices.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 2863,
+    "seconds_to_process": 36.8
+  },
+  "24_Transformations_Homogeneous_Coordinates.txt": {
+    "lesson": 24,
+    "video": "24. -Transformations-_-Homogeneous-Coordinates.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 2301,
+    "seconds_to_process": 28.9
+  },
+  "25_Rotations_and_Gimbal_Lock.txt": {
+    "lesson": 25,
+    "video": "25. -Rotations-and-Gimbal-Lock.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 2957,
+    "seconds_to_process": 38.0
+  },
+  "26_Complex_Numbers.txt": {
+    "lesson": 26,
+    "video": "26. -Complex-Numbers.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 1359,
+    "seconds_to_process": 17.2
+  },
+  "27_Quaternions.txt": {
+    "lesson": 27,
+    "video": "27. -Quaternions.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 5379,
+    "seconds_to_process": 68.8
+  },
+  "28_Introduction_Outline_4.txt": {
+    "lesson": 28,
+    "video": "28. -Introduction-_-Outline-_4_.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 455,
+    "seconds_to_process": 5.9
+  },
+  "29_Logical_Operators.txt": {
+    "lesson": 29,
+    "video": "29. -Logical-Operators.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 1051,
+    "seconds_to_process": 15.3
+  },
+  "30_Bitwise_Operators.txt": {
+    "lesson": 30,
+    "video": "30. -Bitwise-Operators.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 1319,
+    "seconds_to_process": 18.2
+  },
+  "31_Bitflags.txt": {
+    "lesson": 31,
+    "video": "31. -Bitflags.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 1496,
+    "seconds_to_process": 20.8
+  },
+  "32_Introduction_Outline_5.txt": {
+    "lesson": 32,
+    "video": "32. -Introduction-_-Outline-_5_.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 555,
+    "seconds_to_process": 7.3
+  },
+  "33_Basic_Linear_Interpolation.txt": {
+    "lesson": 33,
+    "video": "33. -Basic-Linear-Interpolation.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 2645,
+    "seconds_to_process": 33.1
+  },
+  "34_Shaping_Functions.txt": {
+    "lesson": 34,
+    "video": "34. -Shaping-Functions.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 3234,
+    "seconds_to_process": 40.2
+  },
+  "35_Where_Lerp_Fails.txt": {
+    "lesson": 35,
+    "video": "35. -Where-Lerp-Fails.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 1745,
+    "seconds_to_process": 22.0
+  },
+  "36_Colour_Interpolation.txt": {
+    "lesson": 36,
+    "video": "36. -Colour-Interpolation.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 2662,
+    "seconds_to_process": 33.4
+  },
+  "37_Vector_Interpolation.txt": {
+    "lesson": 37,
+    "video": "37. -Vector-Interpolation.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 1705,
+    "seconds_to_process": 23.3
+  },
+  "38_Log_Lerp.txt": {
+    "lesson": 38,
+    "video": "38. -Log-Lerp.mp4",
+    "source": "faster-whisper:base.en",
+    "word_count": 615,
+    "seconds_to_process": 7.4
+  }
+}

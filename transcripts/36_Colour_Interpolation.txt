@@ -1,0 +1,200 @@
+So, at this point, we've covered the basics of interpolation, and we also covered how
+you can kind of supercharge interpolation by using these shaping functions to add some
+nonlinearity to your linear interpolation.
+And it's clear that a lot of things can be safely interpolated, position, rotation,
+size, color, alpha, or transparency, stuff like volume, damage, health, the strength of
+an effect based on distance.
+A lot of things you can safely talk and delirp.
+But some of those things may have small, slightly unintended consequences.
+They're not wrong, per se, but you could definitely do better.
+An easy example of this is color.
+Some things, depending on the situation, may appear more incorrect, still usable, but
+definitely may have your head scratching a bit why they don't quite feel right, like
+scale.
+And some things can be right in most cases and totally broken in others, liking the
+example of directions. Let's dive in and learn not only how to fix these things, but how to
+think about how to fix these things. So I said color interpolation works mostly okay, and it does.
+Let's take a look at some simple examples. Let's examine a simple gradient with black on one side
+and white on the other. So it'll go smoothly to white on the other side. So if I take black here on
+this side on the left and we've got white on the other side over on the right.
+So what we've done here is that for every point between these two, we're passing it through
+a basic verb function to generate the intermediate value, the intermediate color.
+And once you do that, you end up with a gradient like we're looking at.
+It goes smoothly from black to white.
+Taking a closer look at the generated gradient, so on one end you've got black, the other
+you've got white, and in the middle here you've got some seemingly plausible looking gray
+values. Nothing really out of the ordinary here so far. Now, if we were to sample the
+values directly in say Photoshop or whatever your favorite image editing software is, you'd
+find that black corresponds to an RGB value of 0, 0, 0. White corresponds to an RGB of
+of 111 and the middle that gray value will be 0.5, 0.5, 0.5. These are obviously floating
+point values that range from 0 to 1. Let's try changing the colors a bit. Let's say
+instead we choose to interpolate between yellow and blue. And of course those have been specifically
+chosen to highlight an issue. So on the left you've got yellow and on the right you've
+got blue, and in the middle, well, it mostly looks like a smooth blend between yellow and
+blue, but there is a slight cache to this. Take a closer look at those values closer to
+the middle, especially to the right of the middle, and you'll see that they seemingly
+go through a purpleish shift. It almost looks like there's a very slight reddish tint to
+the whole thing, as the colors blend between yellow and blue. What's up with that? To understand
+what's happening, let's do some quick numbers. We can examine the individual RGB values that
+make up the colors to figure out what's happening. So on the left, we've got some kind of yellowish
+color. I'm using a straight RGB 110. And these are floating point values that range from
+0 to 1, with 0 being no color and 1 being full color. So our yellowish color is red
+equals one, green equals one, and blue equals zero. And then of course on the right we've
+got blue. And I'm going with a simple blue and nothing else. So that's RGB equals zero
+zero one, or zero for red and green, and one for the blue channel. Let's examine the values
+in between. So we'll consider the left as C one, and the right will be C two. So alert
+between the two. Let's look at around maybe the 60% mark because that seems to be where
+the huge shift is happening. So that would be t equals 0.6. Let's walk through the calculations
+of the LARP manually. So that's c1 plus 0.6 times c2 minus c1. And that's 1 1 0 plus 0.6
+times 0, 0, 1, minus 1, 1, 0.
+So that's 1, 1, 0, plus 0.6, times negative 1, negative 1, 1.
+And so you end up with 1, 1, 0, plus negative 0.6, negative 0.6, 0.6,
+and finally the end result is 0.4, 0.4, 0.6.
+So that's kind of interesting. You've got a color about 60% of the way between yellow and blue,
+and that color seems to be a bit of a dark purple.
+We step through all the math manually and you can clearly see that this is what you're
+supposed to be getting.
+Well, you should be getting it because that's what the math says, but realistically, or
+maybe more to the point, aesthetically, is this what you really wanted?
+Intuitively, this doesn't make much sense.
+It's really not the gradient that you'd likely be thinking of when you're blending
+between these two colors.
+And also to that same point, it's perceptually darker than either of the two colors that
+you were blending between.
+Those were kind of at full brightness, but this one is quite dark and comparison.
+Artistically, maybe this isn't what you wanted.
+If we look at some old paintings as possibly a reference, in the transitions between yellow
+and blue areas, you don't seemingly shift to a dark purple in the middle.
+So what gives?
+expect a straighter blend between yellow and blue without any intermediate steps at unrelated
+colors. The problem is that by making RGB values just 3D points in RGB space, consider
+our x, y, z axes, but instead of x being 1, 0, 0 as Cartesian coordinates, consider them
+to be RGB values instead. So that means then of course that y equals 0, 1, 0 and z equals
+0, 0, 1. So x is the red axis, y is the green axis, and z is the blue axis. And assuming
+we're talking about the range 0 to 1 along x, y and z, then those would form a cube.
+every point in that cube is a point in, well, we'll call it RGB color space. So instead
+of Cartesian coordinates or Cartesian space, these are RGB coordinates or RGB space. Then
+a lurp of RGB values is the linear interpolation between these points in 3D space. But that
+space doesn't happen to match our perceptions and expectations. So that brings us to an interesting
+point, the idea of different spaces, and in reality, this isn't something totally new.
+We have in fact covered this idea already, a long time ago. Remember back when we were
+covering Cartesian coordinates, and then we talked about polar coordinates, and there
+were various advantages and disadvantages to working in another space. Let's go back
+to that and examine that from the point of view of doing linear interpolation through
+those spaces. So let's do this in 2D because that makes things a lot easier. Let's start
+with this really basic XY in Cartesian coordinates, and let's try to interpolate a few different
+ways. So given a point A and a point P, you would perform your linear interpolation as
+normal and you'd expect a smooth linear movement between the two points, no matter
+where they lie in Cartesian space. All the examples here, they're moving as one might
+expect, linearly. So then what happens if I interpolate through another space? Instead
+of interpolating through Cartesian space, we're going to convert to polar coordinates,
+do the interpolation in that space, and then convert back. And when we do that, we see
+that the results aren't linear anymore, they're following totally different paths. Obviously
+not random, they're being interpolated linearly through a different space. So let's say that
+we have our point here at 1, 0, which is along the x-axis. And we have our second point here at, say,
+4, 0, then the interpolation is actually kind of what you'd expect. But let's keep the first point
+at 1, 0, and the second point, we're going to put it at 1 pi, or in Cartesian coordinates that's
+simply negative 1, 0. We've all done the section on polar coordinates, so at this point we know for
+a fact, this isn't going to interpolate in a straightforward way. This is going to follow
+the perimeter of the sphere. So we've got this point and it kind of arcs out and around,
+taking its sweet time to make its way around the circle before coming back down to the end
+point. And this is a great illustration of the point that converting to and then interpolating
+in another space could be extremely advantageous, given the right circumstances. And you, as the
+The engineer have to determine whether or not the benefits or drawbacks of a given space
+are what you want.
+So going back to color then, there are other color spaces beyond the normal RGB values.
+The RGB values that you're used to seeing on the screen, these are actually something
+called SRGB, or standard RGB.
+And although what SRGB is and the whole history of it isn't super important, we'll cover
+quickly the basics.
+It's essentially the standard RGB color space that you see on your monitor.
+It's a perceptual color space, meaning that it's based a lot on the way that your eyes
+perceive color.
+And it shouldn't be any surprise then that the SRGB is the standard that's used on most
+devices you use, and on the web.
+And one of the unfortunate things about SRGB is that it isn't the greatest when you do
+a linear interpolation of color through SRGB space.
+So what if we were to put our color values through some sort of nonlinear transform prior
+to interpolating?
+Transform the colors from sRGB space, which is the perceptual space used to displace things,
+but it's often not a great space to work in.
+Instead, we can move from sRGB to linear with a simple function.
+Color equals power of color 2.2.
+Note that this isn't quite the actual transformation of sRGB from linear, but it's often you
+used as a decent approximation and we're not doing a full on shader course here.
+This is good enough in this situation.
+So we transform the color first from sRGB to linear space, then do the LIRP and then retransform
+back to sRGB.
+So color equals power of color 2.2 and then color equals LIRP and we'll do the whatever
+LIRP parameters we want and then color equals power of color and 1 over 2.2.
+And this is what you'd get, a slightly different gradient, that in my opinion looks better.
+But it still suffers from the hue shift in the middle.
+There was another set of color spaces invented in the 1970s.
+There's too similar, but not quite the same models.
+There's the HSL model and the HSB model.
+We'll talk about HSL, but in general, they're quite similar.
+The DHSL model, for example, was originally modeled on paints, and the way they mixed together.
+The general idea behind the color space is that you can break an RGB color into three
+separate values, hue, saturation, and lightness.
+They generally represent these as a sort of cylinder, and this is almost like polar coordinates,
+but for colors.
+So going around the circle is the hue.
+You can see by the Wikipedia drawing here that the hue is this bar in the middle.
+Starting at 0 degrees you've got red, and as you pass around the circle you pass through
+green and blue and eventually loop around the red again.
+Then you've got two more dimensions.
+Your radial distance from the center is the saturation.
+Basically how intense the color is represented.
+Something that's fully desaturated is still light but has no color.
+Think of a black and white image.
+And lastly, there's a third dimension to this, the lightness, which is how light or dark the overall color is.
+So instead of RGB, you transform this into three components, hue, saturation, and lightness.
+The specifics of how to do this transform are outlined on the Wikipedia page, but they basically look something like this.
+Now memorizing or even looking through the code isn't all that important.
+important is understanding the point that you can convert to this color space to use the
+transform and then convert back. Once you've done that long round trip, your gradient may
+end up looking something more like this. And whether or not that looks better to you is
+an artistic decision. Since instead of interpolating the red, green, and blue components separately,
+you're interpolating the hue, saturation, and lightness. Assuming the two colors are
+as light and saturated as each other, you may only get a huge shift to interpolate, which
+could be more pleasing perceptually.
+If you look at various game development environments, you may see support for HSL or HSB.
+If you look at the DOPS for 3.js, their color implementation includes a LIRP that converts
+to HSL, does the LIRP, and then transforms back, attempting to improve the color blending.
+on the other hand has HSV color conversion support in their color class. As mentioned at the beginning,
+they're very related, although they differ in some ways, but the general idea is quite similar
+between the two color spaces. A personal favorite is the OK Lab color space, and you can convert to
+this pretty easily. It involves a couple matrix multiplications and passing through a power function.
+Here's the original sample code from Bjorn Auderson.
+It looks a bit crazy, but I assure you that it's not much more than a few matrix multiplies
+and some power functions.
+But the results when you lerp through that space are quite nice.
+Notice how the middle here, we get an arguably nicer interpolation than with the original
+RGB interpolation.
+There's no shift through red.
+The underlying point to all of this is there is no actual right answer.
+This whole section is to get you started on thinking about these sorts of things.
+It's sometimes a transform to another space where it makes things look or feel perceptually
+better.
+It's not a guarantee, but you're sort of in territory now where you may have to experiment
+and figure out what looks best for your use case.
+And this whole idea of transforming to another space is something that we're going to explore
+more in the next section, and I'll show you how in some situations where it just works
+better.
+As a recap, let's go over what we discussed in this section.
+In this section, we explored color interpolation in a bit of detail.
+The topic of color interpolation is extremely deep and we're just scratching the surface
+here.
+On the subject of interpolating RGB values, often interpolating straight RGB values works
+fine if the colors are close together.
+But as we showed in our example, can fall apart a bit in situations where the colors
+differ significantly.
+to unintended colors showing up ingredients and that sort of thing.
+We talked about the idea of transforming into different spaces akin to how we transform Cartesian
+coordinates to polar coordinates in an earlier section.
+We can convert from SRGB to Linear RGB or more exotic color spaces like HSL, HSV, OK Lab,
+and there are even more out there after that.
+Overall, the key takeaway here is that you can totally interpolate RGB values.
+It's mathematically sound and it's not technically incorrect to do so.
+But at the same time, it may not be the most aesthetically pleasing route to go.
+You can potentially explore the use of alternative color spaces to achieve better results.

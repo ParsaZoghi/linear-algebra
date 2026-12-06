@@ -1,0 +1,109 @@
+Before we dive into actual Quaternion Math, it might make sense to take a tiny detour
+and talk about complex numbers or imaginary numbers.
+They're actually not as bad as they sound and we'll make this pretty quick.
+So there's this thing that you may have learned way back in high school at some point, that's
+imaginary numbers.
+So you have this number i and i squared is equal to negative 1.
+When i covered complex numbers in school, that was it.
+There was very little mention of any other properties they had beyond that.
+Maybe you were lucky enough to get a more in-depth introduction to them, but mine was
+pretty shallow and surface level at best.
+So to start, the name, imaginary numbers, isn't the best.
+It's a little confusing to a lot of students.
+Instead of thinking them as this separate, crazy idea, it may in fact be better to think
+of them as more of an extension of numbers.
+added extra information to the normal everyday numbers that you use on a daily basis.
+And that extra information is what allows some mathematics to just be easier.
+It serves a very specific purpose in that it simplifies certain mathematical operations
+and concepts.
+And that's all they are.
+There are some junk and rules thrown on top that happen to make life easier and more convenient
+when doing calculations.
+By kind of extending the real numbers with these so-called imaginary components, it basically
+unlocks the ability to solve problems in more elegant ways, problems that otherwise would
+have been extremely complex using other available forms of mathematics.
+That's basically imaginary numbers in a nutshell.
+They're an extension that makes the math easier to deal with.
+So let's start with a number line.
+And we're going to call this axis the real numbers.
+So you've got all the real numbers here, zero at the middle, and going to the right, you
+have increasing positive, and going to the left, you have decreasing negative numbers.
+And that's all good.
+We covered number lines a while back, so this isn't a surprise to anybody.
+Now complex numbers, or imaginary numbers, basically extend the set of real numbers to
+have this second component, the i component.
+So we can look at our number line and we can draw this second axis on it going up and down.
+So up here we've got positive i values, 1, 2, 3, etc.
+And these will kind of live above the real numbers.
+In really the same way that in 2D, if you had an x and y axis, you'd have the set of y values
+going up above the x axis.
+Then of course down below you have the negative i values, so negative i, negative 2i, negative
+3i and so on.
+Plotting values on this new complex plane is really easy.
+It's really no different than if you were plotting values on a 2D graph.
+I mean, this is basically the same thing as the graph of x and y.
+There's very little difference here.
+If I give you a point, 2, that's dead simple.
+That's just here on the real number line.
+If I give you a point, 3 plus i, that's the equivalent of a point,
+3, 1 in x, y Cartesian space. So that's 3 along the real numbers. And then of course it's 1 along i.
+And negatives work the same way. You could do negative 4 plus 2i, and that's negative 4 in the
+real number line, and then 2 along i. And that gets you to this point up here. So this is where
+imaginary numbers kind of get useful and interesting. What happens if you take one of these points,
+Let's say, take 3 plus i, let's get rid of all the others.
+So now, what happens if you take that number and you multiply it by i?
+We can just work through the math quickly. So i times 3 plus i
+is equal to 3i plus i squared.
+And remember that we have our rule, the rule being the i squared
+is equal to negative 1, and that's just how it's defined.
+An interesting side note is in math, you can kind of just make up the rules.
+As long as it turns out that your math is useful for solving things.
+And so that's the rule, i squared is equal to negative 1.
+So anyway, we have i squared is equal to negative 1, so 3i plus i squared turns into negative 1 plus 3i.
+So we have, in essence, done a 90 degree rotation, which is awesome.
+It's shown you, at least a little bit, that complex numbers are capable of doing rotations
+just by multiplying. And we can kind of poke at this a little bit more to confirm that this
+isn't just a fluke. So let's say that we take our number 3 plus i and we multiply it by i,
+and then by i again. So i times i times 3 plus i is equal to i squared times 3 plus i,
+is equal to negative 1 times 3 plus i is equal to negative 3 minus i. So look at
+that. We know that by multiplying by i results in a 90 degree rotation and what
+I did was just apply that again and so we multiplied by i a second time which in
+reality is multiplying by i squared which we know from the definition i squared
+is equal to negative 1, so we are in effect just multiplying by negative 1. And when
+we multiplied by negative 1, we ended up with a full 180 degree rotation, or 1 pi radian
+rotation. So then maybe let's try something a little bit more difficult. So what happens
+then if I choose a complex number like this, say 0.707 plus 0.707i? Well, let's multiply
+it out. So 0.707 plus 0.707i times 3 plus i. That's equal to 2.121 plus 0.707i plus 2.121i
+plus 0.707i squared is equal to 2.121 plus 2.828i minus 0.707. Because remember i squared
+is equal to negative 1.
+And that finally ends up as 1.414 plus 2.828i.
+So after doing the full expansion and simplification,
+we ended up with 1.414 plus 2.828i,
+which when plotted ends up right about here.
+So this point that we started with got transformed
+into this point here by multiplying
+with this complex number.
+And what is that complex number that we just used?
+And how did we pick that?
+I'm betting a few of you have realized that those numbers are not just random, they're
+really familiar.
+They're the cosine and sine of 45 degrees, or 1.5 pi radians.
+That complex number that we used is in fact a 45 degree vector.
+If we were to draw a unit circle on the graph, then what you'd see is that this point lies
+on the unit circle.
+So these multiplications, at least when the points lie on the unit circle, have the effect
+of doing a rotation around the origin.
+And we know from our trigonometry section that we can trivially construct any point
+on the unit circle by just using the rules from the right angle triangle.
+So for some angle theta, we want to figure out the point on the unit circle.
+So x equals cos of theta, and that gives you the horizontal distance, which for the complex
+numbers is the real portion of the number. And y is equal to sine theta, and that gives
+you this vertical distance, which for complex numbers gives you the imaginary portion of
+the number. And so we end up with this general idea that cos of theta plus sine of theta i
+defines a rotation, which is really neat, because we can use that general idea that we can extend
+the real numbers with these extra dimensions and define some rules, and that helps us understand
+and how something like quaternions exist
+and make rotation simpler in three dimensions.
+Okay, that's enough of a primer
+that I think we can move on
+and actually talk about quaternions now.

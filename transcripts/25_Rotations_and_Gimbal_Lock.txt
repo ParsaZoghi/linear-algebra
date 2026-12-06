@@ -1,0 +1,226 @@
+Okay, you've covered how games in general represent transformations, often broken down
+into scale, rotation, and position.
+And there's compelling reasons for that.
+It's easier to work with from game code, it's more efficient from a memory standpoint,
+and it excludes the possibility of setting transforms that you likely didn't want, like
+shears or reflections.
+Now scale is fairly easy to understand how to represent, especially in a game setting.
+You'd almost certainly just be keeping a single scalar value because both scales are uniform.
+But in the off chance that you want to leave things more flexible, then you can store
+the scale as a three-dimensional vector and non-uniformly scale along each axis.
+That leaves the door open to do things like stretches and that sort of thing.
+And position is straightforward.
+That's a 3D vector as well, representing their position in the world.
+rotation can be stored in a variety of ways, each with advantages and disadvantages. We're
+going to be looking over some of the common ways in this section, starting with matrix rotations,
+since we're covering matrices already. We'll look at how to get the rotation matrix formula,
+it's pretty easy since we already did that for the 2D version. We'll look at some new
+possibilities as well, such as Euler angles and quaternions, and talk a bit about the advantages
+and disadvantages of each. Let's start by examining how to represent rotation that using matrices,
+and this is super straightforward given everything that we've learned recently.
+We already know that you can visualize a matrix by taking the columns as basis factors,
+and that way we can visualize the linear transformation that the matrix represents.
+And we know that from trig that to find any point on the unit circle,
+given an angle theta, the point is therefore
+cos theta and sine theta. And in fact, we did that already to create a rotation matrix in the previous
+section. We just didn't generalize it. So if you have basis vectors x and y, and you want to
+create a rotation matrix, let's pretend these two basis factors are in polar coordinates. So
+x equals 1, 0, and y equals 1, pi over 2. So in reality, you're just looking to create two new
+basis vectors, x prime equals 1 and theta, and y prime is equal to 1 and pi over 2 plus theta.
+And since the matrix is just the x column and the y column, then the matrix becomes
+cos theta sine theta and cos pi over 2 plus theta and sine pi over 2 plus theta.
+And we can do some simplifications here. So if you just look at a graph of sine and cosine,
+then we get the following simplifications. Cos of pi over 2 plus theta is equal to negative sine
+theta. And sine of pi over 2 plus theta is equal to cos theta. So then the final matrix just
+becomes coast data, sine theta, and negative sine theta, coast data. And what do you know?
+This exactly matches the Wikipedia definition of a 2D rotation matrix. So we're good. We've
+got exactly the standard formula for a 2D rotation matrix. In 3D, this is really just an extension
+of the same 2D stuff that we just did, so it's not going to be terribly surprising here.
+Now an important thing to note here, we're going to be working with right-handed coordinates.
+Please refer back to the section on left-handed versus right-handed coordinates.
+So the very first thing that you need to know is that there's a convention for 3D, for which
+way your rotation goes.
+In general, if you imagine your thumb has the positive rotation axis, and then you curl
+your fingers, that's the direction of positive rotation.
+Obviously, if you're using right-handed coordinates, then that would mean that this is the direction
+of rotation.
+And if you're using your left hand, the direction is backwards.
+If you want to rotate around one axis, let's just do z since it makes this so easy to think
+about.
+So what you want to do is rotate around z, meaning you want to generate new x and y basis
+factors.
+What's literally the first thing that you notice about this rotation?
+This is done in exactly the same way that you would with 2D.
+In fact, it's just a 2D rotation being done here.
+And the convention requirement is that a positive theta is a counterclockwise rotation, so it
+would rotate in this direction.
+Given some angle theta, your x-axis was originally 1, 0, 0, and y was 0, 1, 0, and
+the z-part is basically locked.
+not changing that, so you're just moving x around in a unit circle, which is going to
+make this stupidly easy, because we're just going to use sine and cosine again. So the
+x basis vector therefore becomes cos sine and zero, and the y basis vector is therefore
+cos pi over two plus theta sine pi over two plus theta and zero, which as we know from
+before simplifies to negative sign, cos, and zero. So then the final rotation matrix is
+therefore cos of theta, sine of theta, zero, negative sine of theta, cos of theta, zero,
+and zero, zero, one. Let's do just one more, just to make sure that we understand. We'll
+do a rotation around the y-axis. So this is a right-handed coordinate system, meaning
+that z is facing us, y is up, and x is to the right, as illustrated by a picture of my
+hand. Such a useful trick. So then we know that from our thumb and fingers trick that
+the convention says that a positive rotation goes this way. It rotates in this direction
+here. So your x axis is 1, 0, 0, and your z axis is a 0, 0, 1. And we need to figure
+out new basis factors given in angle theta. So if you were to take the point of view of
+the origin, looking out in the direction of the positive y axis, you'd see x to the right,
+and z of course would be up. But now, our convention says that we rotate this way. When
+looking with x on the right and z up, this is clockwise from this perspective. So x
+is equal to cos of theta, 0, and negative sine of theta, and z is equal to cos of theta minus
+pi over 2, 0, and negative sine of theta minus pi over 2, which simplifies to x equals cos
+theta, 0, negative sine theta, and z equals sine theta, 0, cos theta. So it's a little
+funky and that's specifically why I chose it. For fun, see if you can derive the formula
+for rotation on the x-axis. I'll give you 5 seconds to pause the video and you should
+definitely go off and see if you can figure it out before I just post the answer here.
+Ready? Go. 5. 4. 3. 2. 1. That was probably about 5 seconds, give or take. So this is
+the rotation matrix for rotation around the x-axis.
+So a little word of warning, just because there's a convention doesn't mean that everyone follows
+it.
+Understand what convention your specific game environment uses, they may go follow that rule,
+or may not, who knows, it's a convention, not a law.
+Especially if you're working with an internal studios code, they may have copy-pasted it
+from somewhere and only roughly checked that it worked rotating things but not necessarily
+checked or even known about which way it should normally rotate.
+By understanding the basic principles here, you should be able to adapt to whatever choices
+they've made.
+So let's quickly discuss some advantages and disadvantages here.
+The advantage of using matrices is that it's quite simple to represent a combined rotation.
+Simply by multiplying together the individual rotation matrices, you can get a final rotation
+matrix that represents the total rotation.
+straightforward to understand, giving that you already know how matrices, basis factors,
+and visualization of them all work.
+And they're compatible with standard transformations, so a rotation can be included as part of a
+single-scale rotation and translation matrix.
+The problem with them, though, the disadvantage is there's complexity around interpolation.
+You can't linearly interpolate, or in other words, you can't blend between matrix rotations
+easily. Generally, you need to switch out the representation to something else, like
+quaternions, in order to do this. Often, rotation matrices are formed from oiler angles, which
+we're about to cover, and that suffers from a problem called gimbal lock, which we'll
+touch on later. So these are pronounced oiler. I think I said
+you were for the first 10 years of my career until someone finally corrected me. Anyway,
+are Euler angles. So these are another way of representing rotations, and it's just by
+storing an angle value for each axis. So in 3D you would store three scalar rotations
+around x, y, and z axes. Super simple idea. And there's not really that much more to the
+idea beyond that. You store the three values, and then you apply them in a specific sequence,
+which is again defined by whatever game environment you're in.
+The general idea is let's say that you have an object here in the world and let's say
+that the order is X, then Y, then Z. So you'd rotate first around the X axis.
+So you do a little rotation here followed by the Y axis.
+So you can see that happening and then following that you do the Z axis.
+And of course the order matters.
+pretend that this is a character that can look side to side and up and down a little bit.
+Now, if you apply this in the order x, then z.
+Watch what happens.
+So the character turns a bit to look in one direction.
+Now try to also look up.
+It's all good.
+It seems to work as intended.
+Let's do this in another order now.
+So if we choose a new order, let's use Unity's.
+So that's zxy.
+So we tilt up towards the sky and then turn.
+And voila.
+This is a slightly different rotation.
+The monkey is now tilted instead of looking up, and if we switch back to XYZ for the Euler
+angles, we see the rotation jump to a similar but slightly different orientation.
+The one that we set up on the first try.
+For Euler angles, the order matters considerably.
+In various game environments, you're just gonna have to deal with the fact that they
+handle it in different orders potentially.
+In 3.js they handle it by default as xyz, the same order that we tried at first.
+Although they do have a means to override the default order and specify a new order,
+so you'd have to make sure to use that in order to get your rotations right.
+In Unity, they use the zxy order, so yeah, two commonly used engines, two different orders.
+It'll be up to you to figure out what works for you.
+Or you can simply store these as individual scalar values, and then create rotation matrices,
+and apply them in whatever order you want.
+It's slightly less efficient, but you control exactly how you want it done.
+And there are exist pre-calculated rotation matrices that just take the Euler angles and
+give you back the full rotation matrix.
+They're pointless to memorize as you have references available everywhere.
+There's quite a few advantages to using this representation.
+objects in the world probably don't need super complex, flexible representation for
+rotations.
+Oftentimes a simple Euler angle representation is sufficient.
+They're easy to work with.
+If your requirements aren't extensive, they're quite easy and intuitive to work with.
+Take for example a simple first person camera.
+You mostly need to be able to pan left and right and up and down, which is relatively easy
+to do with Euler angles. So it simplifies things enormously to just work with Euler angles
+for a lot of game code and then convert to a more powerful representation afterwards.
+Finally, they're very compact, requiring only a few scalar values to represent a rotation.
+As it was matrices, you can't blend easily between two sets of Euler angles. It's very
+possible to get undesirable intermediate results if you were to try to blend between two sets of Euler
+angles. Other representations, such as quaternions which will be covered later, have specialized
+interpolation techniques like slurp, which stands for spherical linear interpolation,
+and these can be used to mitigate blending issues. As we demonstrated earlier, they're
+highly dependent on the order, and applying them out of order may yield totally different
+rotation from what you're expecting. And lastly, they suffer from gimbalock, which
+which we'll explain now.
+Gimbalock is a weird issue that comes up from using certain representations, like Euler angles,
+to represent 3D orientations.
+What ends up happening is that you lose an entire degree of freedom.
+It's easier to see than to describe though, so let's look at a simulation.
+You can pretty much gimbalock anything using Euler angles, so here we have Blender and
+these Suzanne Monkey Head.
+These three rings represent the axes of rotation for the object in the middle.
+When I rotate on one of these rings, the model predictably rotates in that direction.
+And you've got one ring for each axis, so x, y, and z.
+Now gimbalock isn't super hard to understand.
+It's what happens when two of these rings line up.
+So all I have to do is try to make one of those rings line up with the other, which is
+trivial because that's just a 90 degree rotation. So I'll grab the wiring here, the green one,
+and just bring it down really close. We're not going to totally overlap them for one simple reason.
+If I don't make them overlap, then I can still select them with the mouse so that I can show you
+when I try to spin each of them. So they're super close, but you can still kind of make out
+the red and blue rings. But they're super close to each other. And if I manage to grab one and
+rotate it, the monkey had spins around. But then, if I grab the other one, it spins around
+in virtually exactly the same way. We've lost an entire degree of freedom here. We're
+gimbalocked. You can still rotate around X and Z, but they're effectively equivalent at this point.
+And this is a real-world problem. Even NASA has had to deal with this on their space shuttles.
+There is another representation for rotations that's extremely common in games, doesn't
+suffer from gimbalock and provides for easy interpolation.
+They're quaternions, and we'll be covering them soon.
+So to recap, in game development, rotations are essential for orienting and animating
+objects, cameras, characters, you name it, in 3D space.
+And there's a bunch of ways that you can represent this rotation, each with advantages
+and disadvantages. The three most common ways that you'll almost certainly run into in-game
+development will be matrices, oiler angles, and quaternions. Matrix rotations are represented
+by 3x3 or 4x4 matrices that store the basis factors of the rotated coordinate system.
+As a quick reference, here are the formula for 2D and 3D rotation matrices. Keep in mind
+that these are four right-handed coordinate systems.
+We've done a lot of work to understand and visualize matrices, so these should be reasonably
+easy to grasp.
+In addition to that, you can combine multiple rotations trivially using matrix multiplication
+to form a final, combined rotation.
+Lastly, they're compatible with other transformations, like scale and translation, making them widely
+used in game engines, especially in the graphics portions.
+Unfortunately, they come with a slew of downsides, which generally means that you'll also need other representations.
+Interpolation being one of the biggest issues, you can't easily blend between two rotation matrices.
+Another problem that you may run into is that once you've combined multiple rotations into a single matrix,
+extracting the individual rotations that led to it can also be really difficult.
+So, Euler angles are another representation that we covered, and they're simply a scalar
+angle values for rotations around each axis, so x, y, and z.
+And they're super easy to understand and work with, which is often why game code will be
+storing Euler angles.
+For a simple stuff, they do the job just fine.
+They come with their own set of problems though, the first being that they're order-dependent.
+So you have to take care, otherwise you can get different results when applying the rotations
+in different orders. It can't be interpolated easily either. Just like matrices, you can't
+just blend them without getting a bunch of undesirable intermediate results.
+And lastly, they're susceptible to gimbal lock.
+Gimbal lock, this is a problem that occurs with certain representations, like Euler angles.
+It happens when two of your three rotational axes align. At that point, you lose a degree of
+freedom in the rotation. And unfortunately, there's no silver bullet for representing rotations.
+Each one has its own strengths and weaknesses that you have to be aware of. Matrix rotations
+are straightforward and efficient, but you can't interpolate them. Oiler angles are compact and
+simple to work with, but come with some gotchas like gimbalock. In the future, we're going to learn
+about quaternions, a powerful and flexible tool for representing rotations that are often preferred
+and game engines. But again, come with their own downsides, of course. They deserve their
+own section, though, so let's stop here.

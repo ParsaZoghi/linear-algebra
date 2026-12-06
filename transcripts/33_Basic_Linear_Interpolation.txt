@@ -1,0 +1,188 @@
+So, in this first section, we're going to be talking about linear interpolation.
+This is often referred to as either LURP or MIX, depending on what language you're using
+and what game development environment you're in.
+If you're using Unity, which many people are, Unity often refers to this as LURP.
+So you can find it under that name here in the docs.
+So if you look here in the vector 3 class, they have LURP function.
+3.js, which is the preferred sort of graphics engine for the web, also refers to it as LIRP,
+so it's mostly consistent among math libraries.
+Annoyingly enough though, it's not 100% consistent.
+For example, if you're doing shaders and you're working in GLSL, then you'll see it
+referred to as mix, while NVIDIA and Microsoft both refer to the function as LIRP in their
+respective shader languages.
+So it's a tiny bit inconsistently named, but not that much, and it's the same function
+in all those cases.
+So let's examine what lurk is exactly.
+Let's take a normal number line like we've been looking at before, and we'll make two
+points, a and b, some distance apart from each other.
+It doesn't matter really where they are or what their exact coordinates are or the purposes
+of just explaining what the lurk function does.
+Now, if I wanted to find the half-way point between A and B, it's not super difficult,
+without using any math whatsoever.
+You can roughly glance at the screen, and you know exactly where it is.
+It's right in the middle between those two points.
+Using actual math, we'll break out our linear algebra, and it's 1 half of A plus 1 half
+of B.
+And if we want slightly different values, like 1 quarter of the way between A and B, again
+visually, it's a trivial problem to solve, it's right around here, and using linear algebra,
+that's 3 quarters of A plus 1 quarter of B. And of course the reverse is true. If you
+want to value this 3 quarters of the way between A and B, then that's 1 quarter of A plus 3
+quarters of B. What you've done is, in essence, you've drawn a line between those two points,
+those two values, and you're basically just sliding from value A to value B. You're linearly
+interpolating between the two points, interpolation being a method for estimating unknown values
+between two known values, or in other words, figuring out the value of an intermediate
+value between two end points. And the linear part is somewhat self-explanatory. The interpolation
+from one value to the other is being done on a straight line. So what ends up happening
+here is that you'll quickly realize this generalizes to a formula. You've got b times
+t plus a times 1 minus t, or more simply, a plus b minus a times t. In fact, we can view
+this through the lens of linear algebra, so let's take a as a position vector, and we'll
+take the direction from A to B as another vector, we'll call it B-A. So B-A is equal
+to B-A, and so linear interpolation is simply A plus T times B-A. And you'll see that using
+that parameter T, as it ranges between 0 and 1, you get a smooth blend of the two values,
+starting with A or T equals 0 and ending with B, or T equals 1. Let's quickly plug in
+some values. So for t equals 0, you've got a plus 0 times b a is equal to a. Now we do
+t equals 0.25, that's 1 quarter of the way across, that's a plus 0.25 times b minus a
+is equal to 0.25 b plus 0.75 a, t equals 0.5, that's a plus 0.5 times b minus a. And so
+you end up with half of A and half of B. Now let's just skip straight ahead to T equals
+1. So you get A equals 1 times B minus A, and as you cancel out the As, you end up with
+just B. And although we've shown this in one dimension for scalar values, this in fact
+works fine for any number of dimensions. You can linearly interpolate between two, say,
+3D positions, for example, and there's no problem.
+You can simply substitute in vector operations for the scalar ones that we're seeing here.
+Let's quickly verify that.
+Let's do the 1D case.
+So we'll start with two points, A equals 10, B equals 20, and we'll compute a few values
+quickly just to be sure that it's working.
+So A plus T times B A.
+LERP of A, B, and 0 is equal to 10 plus 0 times 10 is equal to 10.
+of AB and 0.25 is equal to 10 times 0.25 times 10 is equal to 12.5. And we can see here
+when we do 0.5, 0.75 and 1, we end up with 15, 17.5, and 20. So those all check out just
+fine. Let's see 2D now. So we'll use A equals 10, 20, and B equals 2010. So we'll start with
+the loop of AB and zero, and that's equal to 10, 20,
+plus zero times 10 and negative 10,
+and that's equal to 10, 20.
+Do a loop of AB and 0.25,
+and that's equal to 10 and 20, plus 0.25,
+times 10 and negative 10, and that gives you 12.5,
+and 17.5, and as you do the .5, .75, and one,
+then you'll see that you end up with 15, 15,
+17.5, 12.5, and finally, 2010. And finally, we'll just do 3D values real quick. So we'll
+use a equals 0, 10, 20, and b equals 10, 30, 60. And although we have all the calculations
+up on the screen, it's a lot of things to read out. So you can quickly follow them. Maybe just
+pause the video per second, check them out. But you can see that we smoothly move from
+A to B. So in the very first one, a blurb AB in zero, we end up with a value of zero,
+10 and 20. But by the end, we have a blurb of AB in one, and that ends up with 10, 30,
+and 60. So there we go. A quick demonstration that they all work exactly the way that you'd
+expect. Now, sometimes it's necessary to do the inverse. That is, given a value somewhere
+on this number line, how far as a percentage between 0 and 1 is some point P between A and
+B. This is what's called an inverse slurp, although you could conceivably call it a linear
+step because there are other step functions that we'll run into in later sections on shaping
+functions and calling it linear step makes more sense in that context. But for now, let's
+just stick with the common name, inverse-lirp.
+This is the inverse-lirp function, as shown right here in the Unity Docs.
+This isn't a standard function though, you won't find it everywhere.
+So if it's not available in your game development environment, it's easy enough to implement
+anyway.
+As I explained earlier, sometimes it's called linear step as well, and in fact this name
+makes way more sense than inverse-lirp.
+So given a number line and two points a and b and a point p somewhere on this number line,
+what value of t do you need so that lurp of a, b, and t is equal to p?
+Computing this manually is actually really simple.
+The definition is normally something like this.
+So you've got float in verse lurp.
+You've got a min value.
+You've got a max value and you've got the value that you're interested in.
+Then you calculate your value as the value minus the min value divided by the max value
+minus the min value.
+Then you clamp that into the range 0 to 1 and then you return it.
+So we'll take a quick look at this implementation.
+The first line basically figures out the percentage value t and then there's the second line which
+has a clamp function.
+Now if you're not familiar with clamp, it does what you might expect from the name.
+it clamps a value to a specific range, in this case, 0 and 1, meaning that if the value
+is less than 0 before, the function clamps it to 0, and if the value passed in is greater
+than 1, it gets clamped to 1. The function will never return a value less than 0 or greater
+than 1. So this is to basically force the return value to be in the range 0 to 1, otherwise
+is LURP is extrapolating at that point, not interpolating.
+Let's do a quick example.
+So given a equals zero, b equals 10, and p equals five.
+What value of t works so that p equals LURP of a, b, and t?
+And we know immediately from just looking at this
+that p is exactly halfway, and so in theory,
+we should end up with 0.5.
+So let's do the calculation itself and figure out
+whether or not it gives the same answer.
+So you have t equals inverse slurp of a, b, and p.
+And that's equal to p minus a divided by b minus a.
+It's equal to five divided by 10 is equal to 0.5.
+This is of course clamped to the range 0, 1,
+but it's already between 0 and 1, so nothing happens.
+So now you have a mechanism for telling as a percentage
+how far between two reference points something is.
+And this could be used to say to track your progress
+between two reference points in the level, or using a start and end distance to scale
+and objects properties.
+In graphics you could use the distance to the camera to decide on level of detail.
+Or inside game logic you could decide to wake up entities or enemies or whatever you
+want based on distance.
+The uses here are pretty much endless.
+Lastly, let's take a quick look at remap because this function works really well with
+Earp and Inverse LIRP and is often presented alongside them. Again, this may or may not
+be available in your game environment. If it isn't, it's a trivial function to implement.
+What this does is, it takes a value that's within a range and remaps it to another value
+in another range, which is a bit of a handful to understand, so let's visualize that.
+Here's the number line, and here are two points, A and B. And we'll draw a second number
+line underneath.
+Same values, but instead of A and B, we'll have a different range here, C and D. Now,
+if you have a point between A and B, what remap does is, it takes that point P between
+A and B. It figures out where between C and D it would fall and returns a new point, P
+prime.
+You can think of this as a sort of convenience function that combines multiple calls to
+LIRP and inverse LIRP for you.
+So given points A and B and a point between them, P and a new range, C and D, you'll get
+some new point, P prime.
+So P prime is equal to a remap of A, B, C, D, P. So what you're actually doing when you
+do a remap is you're doing an inverse LIRP first and then you're doing a LIRP again
+afterwards.
+So if p prime is equal to a remap of a, b, c, d, and p, we'll make an intermediate value
+of t. So t is equal to the inverse loop of a, b, and p. Then we use t to generate a new
+value between c and d. So p prime is equal to a lurp of c, d, and t. And that's all remap
+does. It's seriously, that's it. It's a quick convenience function that when you want to remap
+a value from one range to another, it's really handy for that.
+And this is again quite useful in a number of situations.
+Let's say that you've got an area effect, like let's say it's a healing from a spell.
+You could easily use remap in this case to trivially map distance from the center of
+the spell to health.
+So we could say the healing factor is equal to a remap from 0 to 10, that's the distance,
+And then we'll say 100 and zero and distance or something to that effect.
+And all that means is that really close to the origin or center of the spell, you get,
+let's say, 100 health, and then it falls off to zero.
+As I said, the implementation is really easy because as we just saw, it's a combo of inverse
+LIRP and LIRP again.
+So officially, the function would look something like this.
+And in this case, in min and in max refer to a and b from our examples, while out min
+and out max refer to c and d. And current value refers to of course p. Let's do a quick
+example to hammer this point home a bit. So given a range, a equals 0, b equals 10, and
+we'll have a second range here, c equals 55 and d equals 95. Now let's try out remapping
+some points. So if p equals zero, then p prime is equal to a remap of a, b, c, and d, and
+zero. So t equals inverse lirp of a, b, and zero, t is equal to zero. That would mean
+that p prime is equal to a lirp of c, d, and t, which is a lirp of 55, 95, and zero, which
+is equal to 55. Let's try in the middle now. So p equals five. And p prime is equal to a
+map of A, B, C, and D, and 5. So T is equal to the inverse lerp of A, B, and 5, and it
+should end up with 0.5. Then P prime is equal to a lerp of C, D, and 0.5, and that's a
+lerp of 55, 95, 0.5, which is of course 75. So what's this useful for? Well, it happens
+quite a bit in games where you have some value, and based on time, or on distance, or whatever,
+it has a secondary effect. Let's say that you're in a game and you have an explosion that goes
+off nearby, and you need to figure out how much damage each player takes. You could easily
+do this with a remap function. So we'll say that the explosion damage is 500 health points,
+right up until the 10 meter mark, and then it drops down to 0 at 15 meters. So given a
+distance d, how much damage should they receive? Well the damage is equal to a remap from 10
+to 20 and 500 to 0 and D. And that's it. Figuring out your damage is a one line call now. Really
+simple. So just a quick recap, we cover three functions, LIRP, inverse LIRP and remap. LIRP,
+sometimes referred to as mix, takes two values and the scalar T value, which ranges from 0
+to 1 and returns a linear interpolation between the two reference values. Inverse LIRP does
+the inverse of LIRP, hence the name. It takes two values specifying the range and a third
+value specifying a value in that range and returns a scalar T value, which if it were
+used in the LIRP function would yield that third value again. And REVAP takes an input
+range and the output range and a value and returns a new value in the output range.
+that was all clear and let's do some homework now.

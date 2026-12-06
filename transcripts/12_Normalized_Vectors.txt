@@ -1,0 +1,115 @@
+We're going to be introducing a new concept in this section, the concept of normalized
+vectors.
+So just to backtrack a bit, a point or a position vector specifies a location in space.
+For example, your home address specifies a position in space, a position in the world.
+A vector specifies a direction and a magnitude, but has no inherent position.
+They're both represented by the same sets of new numerical values, but they represent
+different concepts. A normalized vector, also referred to as a unit vector, is a vector
+that's been adjusted so that its length is exactly 1, while maintaining its original direction.
+That's honestly it, direction is the same, length is always 1, that's a unit vector.
+It's simple, but it's also important. This is something that pops up a lot in game development,
+especially in the mathematics of game development.
+You'll see it everywhere from player position updates to physics, simulations, and collision
+detection to the mathematics of lighting and shaders.
+In short, they're everywhere, and there are a lot of really good reasons for that.
+Mostly having to do with ensuring calculations fall within a specific range.
+So a normalized vector is simply a vector that has a length of 1.
+we can examine this a bit more visually to see what I mean.
+Normally you'd visualize vectors like this.
+So you can have your grid and you've got your X and Y axes and the origin right here
+in the center and I can draw a random vector.
+So you start by drawing from the origin to some random point.
+It doesn't matter for the sake of the example.
+This vector doesn't really matter where it's headed but it has both the direction and it
+has a length, a magnitude. Now, if I draw a circle of radius 1 around the origin,
+so we've got our circle here, any point on this circle is, by definition, one unit of
+distance away from the origin. Where our direction vector intersects the circle, if
+you were to kind of clip this direction vector so that it now lies on the circle, that vector
+is now normalized.
+It retains its original direction, but the length has been clamped to exactly 1.
+And of course, if your vector was a bit smaller, let's say you have a tiny little vector down
+here, well, then after normalization, your vector would be extended until it reached here,
+the surface of the circle.
+Giving it again, the exact same direction as the original vector, but with a length of 1.
+Now as we move through the course, we'll see examples of why and how this is useful, but
+in essence it allows us to be sure that calculations lie within a specific range.
+So now, how do we actually normalize a vector?
+Doing it visually and doing it mathematically are two different things.
+It's actually really simple.
+Given a vector v, you take that vector, calculate the length, and then divide the vector by
+the length.
+And that'll give you the unit vector v hat, which uses slightly different notation.
+Instead of the little arrow up top, you denote a normalized vector, or a unit vector, with
+that little circumflex character instead.
+So, let's walk through a real example.
+So to walk through a real example, let's say that you have the vector v and that's equal
+to 2,1.
+then the length of V is equal to the square root of two squared plus one squared.
+That's equal to the square root of four plus one, equal to the square root of five, equal
+to 2.2360 ish.
+So then you divide V by 2.2360.
+So 2 divided by 2.2360 and 1 divided by 2.2360 yields 0.89445 and 0.44722. And then to verify
+that this is in fact normalized, we can calculate the length of our new normalized vector. So
+the square root of 0.89445 squared, 0.4722 squared, is equal to approximately a square root of
+0.8, 0.2, is equal to 1.0, or very close to 1.0, since we have some rounding from floating
+point and everything else. But the point is mostly that yes, the length of the vector
+after normalization should be approximately 1. Let's do the same for a vector that has
+a length of less than 1 to see that the normalized version of the vector is in fact scaled so
+that the length is 1. So we'll start with a vector v is equal to 0.5, 0.25. In the length
+the v is equal to the square root of 0.5 squared plus 0.25 squared is equal to approximately
+0.559. So now you have to divide each element of the original v by 0.559. So that's 0.5 divided
+by 0.559 is equal to approximately 0.894 and 0.25 divided by 0.559 is equal to 0.447.
+So we end up with a vector that's pretty close to the other one that we computed, which makes
+sense because the shortened vector that I chose was in fact just a scaled version of the
+first example, two one.
+It would make sense that the normalized direction vector would be nearly identical.
+Now, I did some rounding and stuff and we didn't sort of take it to a million digits, so they're
+not exactly the same.
+If you were to do it with way more precision, then you would see that they come up very
+close, but voting point errors prevent that.
+Mathematically, with infinite precision, they should be exactly the same.
+It's a super useful operation because it basically ensures that your value stayed normalized
+in the range of 0 to 1, for many cases.
+This is why so many engines and libraries come with normalization functions built in.
+So now that you actually know how to do the math but normalize, you won't actually need
+to do this by hand, except in some rare cases.
+If you're using shaders, you have the normalized function which is built into pretty much any
+shading language that you might be using.
+Here's the GLSL version, which you just pass a vector and it passes back a normalized version
+of that vector.
+Unity's math library of course supports normalized vectors as well, so you've got the vector 2
+API right here, and here's a normalized function.
+And here's 3JS's vector 2 API, and as you can see, it also has a normalized function.
+This is pretty standard fare for most libraries these days.
+And as I said, normalized direction vectors are really useful.
+You'll be running into these a lot in game development, and so let's talk about some
+potential places that you'll need them.
+Let's say that you're doing directional calculations.
+So this is a big one.
+Let's say that you're controlling a character, you'll be probably using a normalized direction
+vector scaled by velocity and the timestamp to calculate the character's position every
+frame.
+Same thing could be said for enemies, even the camera, etc.
+Chators and graphics, well unit vectors are everywhere here.
+Your model will have per triangle or per vertex normal data as part of the model.
+And these normals will be used in lighting calculations to light the scene.
+Not just normals, mind you, but also tangents and bi-tangent data, all of which are unit
+vectors that are stored with your model data.
+You may also be lighting with normal maps, and using various other things like i-direction
+as part of your overall lighting equation.
+So a solid understanding here is pretty important.
+I cover a lot of this in my shader course.
+You can see here in these lessons we talk a lot about the lighting and we use a lot of
+unit vectors here.
+AI and pathfinding, again they pop up even here.
+You may be, for example, using flow fields for your pathfinding solution, which is a pretty
+common technique in games that need to have a lot of units on screen.
+Collision detection, and we're not talking about building the physics engine, just even
+interpreting collision events.
+Like what if you wanted to build a simple character controller that did things like slide
+along walls when you walk into them?
+Often what's returned by the physics system is the surface normal of the clogger you've
+hit, and it's up to you at that point to calculate things like which way to redirect
+yourself.
+The point being, this is used pretty extensively, so get really comfortable with the idea.
+Let's do some homework.

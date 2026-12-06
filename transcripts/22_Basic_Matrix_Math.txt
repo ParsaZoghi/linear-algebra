@@ -1,0 +1,147 @@
+So, by now, hopefully you have a general idea of how to represent a Matrix.
+It's essentially a bunch of numbers arranged in rows and columns.
+They have a specific meaning, which we're going to start touching on in this and the
+next chapter.
+Let's quickly go through what kind of operations are common on matrices, from the perspective
+of a game developer.
+So, first up, let's look at Matrix Edition and Subtraction.
+We're just going to breeze through this because it's a relatively straightforward concept.
+If you have two matrices and you want to add or subtract them, they need to be of equal dimensions.
+And then it's a straightforward element-wise operation.
+So given two matrices of equal dimensions, you're going to add or subtract element-wise to produce a third matrix of the exact same dimensions.
+Let's work through an example.
+Here we have two matrices, and they're both two by two matrices, so they're okay to add
+together.
+We're going to go element-wise through each matrix, adding them together to produce the
+final matrix.
+So to produce the final matrix, that would be 1 plus 5, 3 plus 7, 2 plus 6, and 4 plus
+8.
+And that gives you 6, 10, 8, and 12.
+subtraction is a really similar process. So given two matrices, we've got 10, 8, 9, 7,
+and 1, 3, 2, 4. I'm just reading them as columns. So the final matrix would be 10 minus 1, 8 minus
+3, 9 minus 2, and 7 minus 4. And that gives you 9, 5, 7, 3. And of course, since you did
+the previous section on vector addition and subtraction, you'll notice the extreme similarity
+here.
+This is all just happening element-wise.
+For each element in the first matrix, you're either adding or subtracting the corresponding
+element of the second matrix to get the answer in the final matrix.
+It's pretty much exactly the same as vector addition and subtraction.
+You could just think of this as a more generalized version of that.
+But overall, there's nothing really new or extremely tricky here.
+Now let's move on to the real workhorse of Matrix manipulation.
+And this is the multiplication style operators.
+First up, we'll discuss scaling a matrix by a scalar value.
+So this works for a matrix of any size, and you can multiply it by a scalar value to produce
+a second matrix of equal dimensions to the first matrix.
+So you've got your matrix M, M multiplied by a scalar gives you M prime, where M and M
+prime have the same number of dimensions.
+Let's work through a simple example.
+You've got 1, 3, 2, 4, and we'll multiply that by 2.
+And this is again, element-wise.
+So the final matrix will look like this.
+1 times 2, 3 times 2, 2 times 2, 4 times 2.
+So 2, 6, 4, 8.
+The concept is relatively simple, so I'm just going to blast through a few examples.
+So you got 10, 20, 30, 40 multiplied by 0.25, and that gives you 2.5, 5, 7.5, and 10.
+And here we have a 1 by 4 matrix, so 1, 0, 0, 0, multiply by 4, and that unsurprisingly gives you 4, 0, 0, 0.
+Similarly, a column matrix or a 3 by 1.
+So 1, 0, 2 multiplied by 0.5 gives you 0.5, 0, and 1.
+In each of these cases, we just went over the matrix, element-wise, and multiplied by
+the scalar value to get the final matrix.
+Now by far, the hairiest operation is the matrix multiply.
+This one isn't as straightforward as the operation we've seen, which is a little unfortunate,
+because it probably makes up about 99% of the actual real-world use of matrices that you'll
+ever see.
+Seriously, Matrix multiplication between either two matrices or a Matrix vector multiplication
+is pretty much everything in game development.
+And although I said it wasn't as straightforward as the others, it's actually not that bad.
+It's not an element-wise multiplication.
+That's something called the Hadamard product, which we covered when we talked about vector
+multiplication methods.
+For matrices, I'm struggling to think of a time when I needed that, the Hadamard product,
+so I'm going to choose to ignore it.
+So it's not as straightforward, but it's actually not that bad, especially if we think of it
+as just a whole lot of dot products.
+So let's take a slightly bigger matrix.
+We'll do a 3x3 matrix.
+So the first one multiplied by the second one gives you the result, C.
+So this final matrix here on the right is the product of multiplying these two matrices
+together.
+And the way that you get this matrix is, well, we'll do it step by step.
+So the first value here, this is the dot product of the first row of matrix A and the first
+column of matrix B.
+second value here, this is the dot product of the first row of matrix A and the second
+column of matrix B. And you can extrapolate then that this third value in the first row
+of the result is the dot product of the first row of matrix A and the third column of matrix
+B. Moving on to the second row, the first value here is the dot product of the second
+row of matrix A and the first column of matrix B. This is the dot product of the second row
+of A and the second column of B. And here you have the second row of A and the third column
+of B. I'll give you a minute then to pause this now and see if you can fill in the final
+values. So we've got the answer coming in 5, 4, 3, 2, 1.
+And so here are the last three values.
+Hopefully you got the same.
+Let's step through a second example now with a special matrix this time.
+So here we have 1, 0, 0, 1, and a second matrix, 1, 2, 3, 4.
+And without doing any steps, I can tell you the answer instantly.
+It's 1, 2, 3, 4.
+Because the first matrix is a special one.
+It's a square matrix with ones on the diagonal and zeros everywhere else.
+This is called an identity matrix, and anytime you multiply a matrix with an identity matrix,
+you get back the same matrix.
+It's the matrix equivalent to multiplying by 1.
+If I multiply x by 1, I get x.
+So if I multiply any matrix b by an identity matrix, I get b back each time.
+It would be a good exercise for you to step through the calculations and confirm this
+for yourself.
+So I'd encourage you to stop the video right here, do the matrix multiplication fully, and
+see that it does indeed result in the same matrix.
+So that's multiplying two square matrices together, but they don't necessarily have to be square.
+There's a general rule, their dimensions don't have to match, it's only necessary for the
+columns of matrix A to match the rows of matrix B. Or in other words, if matrix A is an N by
+M matrix, then matrix B must be an M by P matrix, and the result will be an N by P matrix.
+Notice how the M dimension kind of just disappears? Let's walk through a quick example. Here
+is a 2x3 matrix and here is a 3x2 matrix. And the result will be the dot product of
+the first row of A and the first column of B gives you zero. The dot product of the first
+row of A and the second of B gives you one. The dot product of second of A and the first
+of B gives you one and the second of A and the second of B gives you zero. So zero one,
+zero. Now, non-square matrices do have their place in linear algebra, but I can't really
+ever remember having to use them in 20 years of game development. But if you imagine that
+vectors are, in essence, and by one matrix, then now transforming vectors by matrices makes
+more sense. This is, in reality, just a simpler version of the matrix multiplication we just
+The result is then the dot of the first row and the vector gives you two, the dot of the
+second row and the vector gives you two, and the dot of the third row and the vector gives you 12.
+So we haven't covered yet things like transformations or visualizing the results of matrix transformations,
+but you can probably gather from what happened here. We transformed that vector 1, 2, 3 by the
+matrix so that we ended up with a new vector at the end 2 to 12.
+And if I decide to multiply an identity matrix by a vector, what happens?
+Well, as you might have guessed, it results in the same vector.
+The identity matrix multiplied by 1, 2 yields 1, 2.
+We got back our exact same vector.
+Hooray!
+So as a recap, matrix addition and subtraction is really straightforward.
+just involves adding or subtracting corresponding elements.
+So we have two matrices.
+We've got two sample matrices of the same size, 2 by 2, and they have elements x1, y1,
+z1, w1, x2, y2, z2, w2.
+Then the final matrix will be x1 plus x2, y1 plus y2, z1 plus z2, and w1 plus w2.
+And of course, for subtraction it would be nearly the same, but using subtraction instead
+of addition.
+Multiplying a matrix by a scalar value simply involves multiplying each value in the matrix
+by the scalar value.
+So given our matrix, x, y is at w, and a scalar value s, then the final matrix has the same
+dimensions, it's a 2x2 matrix, and the elements are each element from the first matrix multiplied
+by s.
+finally matrix multiplication. This is what you'll be using most of the time, and this is slightly
+more involved. The first key requirement is that the number of columns in the first matrix is equal
+to the number of rows in the second matrix. And the final matrix produced from multiplying them
+together will have the dimensions equal to the number of rows of the first matrix and the number
+of columns of the second matrix. Or in other words, if matrix A is N by M and matrix B is M by P,
+then the result will be C, which will be N by P. And multiplying them basically involves a
+series of dot products. So for each element, let's say in the final result version, you'll have
+C underscore IJ of the final matrix. The way that you get this is by taking the dot product
+of the i-th row of the first matrix and the j-th column of the second matrix.
+Hopefully that all made sense.
+We kind of covered a bunch in the section.
+In future sections, we're going to rely on the idea of matrix multiplication, and you'll
+be able to see this in action in actual game development settings, which will help give this
+a bit more of a concrete basis.

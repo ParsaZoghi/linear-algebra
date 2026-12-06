@@ -1,0 +1,76 @@
+We just finished covering how to represent values in two dimensions instead of one, and
+we also covered how to do addition and subtraction properly by adding and subtracting element
+values from each value.
+That is to say, when adding, you would add the x-axis values together and the y-axis
+values together and end up with two numbers, which would make up your 2D value.
+So to work out distance is a bit more complicated.
+not crazy complicated but a tiny bit more than the 1D version, and there's a simple reason.
+If I have a number line, a one-dimensional map, finding the distance between two points
+is trivial. It's just a simple subtraction, and we're good to go. If I'm looking at these
+two points here, the distance is simply the value in the middle, which is math my 5 year
+old is learning at school. But once you start generalizing past that into higher dimensions,
+You can quickly see that this simple distance calculation doesn't really hold up anymore.
+Let's just quickly now visualize a 2D grid.
+And we want to find the distance between the origin and a point at 1,1.
+And you can see pretty clearly from this example that this isn't straightforward anymore.
+We can see that the length along here, so let's just look at this sort of from the origin
+to 1,1.
+line between the origin and 1-1, it isn't length 1 anymore, it's slightly more than
+that.
+If you were to take out your ruler and try and figure it out by hand, what you'd find
+is the length of this vector, this distance from the origin to 1-1, is actually equal to
+about 1.41, or more exactly, it's equal to the square root of 2.
+Which is fine, I didn't explain how I got that, but I'm going to show you how to calculate
+this in a general way now. To compute this distance, we're going to be using something
+called the Pythagorean Theorem, which you may have run into at school at some point.
+Now the Pythagorean Theorem is a fundamental principle in mathematics that establishes
+it basically a relationship between the sides of a right-angle triangle. It provides a really
+simple and but really powerful tool for calculating unknown lengths and understanding geometric
+relationships. It's named after an ancient Greek mathematician, Pythagoras, but we're
+not going to cover the history here. Simply put, the theory states that in a right-angle
+triangle, the square of the length of the hypotenuse, the side opposite of the right angle, is equal
+to the sum of the squares of the lengths of the other two sides.
+That's a bit of a mouthful, but let's quickly look at this triangle. I'm going to draw a triangle
+here and we'll annotate it a bit. So it's a right ankle triangle, meaning that this
+angle here in the corner is exactly 90 degrees. Over here, this is the hypotenuse.
+Then on this side, you've got the opposite side and you've got the adjacent side.
+Now, all the Pythagorean Theorem is saying is that there's a relationship between the
+the lengths of this side here and the these two here.
+So if you know the lengths of these two,
+you can calculate the length of this one.
+Mathematically, it can be expressed as follows.
+So C squared is equal to A squared plus B squared.
+In this equation, C represents the length of the hypotenuse
+while A and B represent the lengths of the other two sides.
+And so all it's saying is that it's saying that the square of the length of the hypotenuse
+C is equal to the sum of the squares of the lengths of the other two sides.
+So we've got our right angle triangle with sides A, B, and C, and this length here, C,
+is related to the other two sides using this equation.
+We can simplify this down a bit, so the final form that you'll see in most game libraries
+will be like this. The length c is equal to the square root of a squared plus b squared.
+So we can plug this into our example from above. The point one one forms a right angle
+triangle with a equals one and b equals one, which is conveniently just the x component
+and y components. And so we're solving for c. So that means that c is equal to square
+root of a squared plus b squared, or c is equal to the square root of 1 plus 1, so c is equal
+to the square root of 2, so c is equal to 1.41 m's stuff.
+So what this has given us, in essence, is a mechanism for computing the length of a vector
+in two dimensions, and believe it or not, beyond that.
+In three-dimensional space, you would represent a vector with x, y, and z components.
+And the equation to calculate the length or the magnitude of z vector is extremely similar.
+Equation is, here you have the magnitude of v is equal to the square root of x squared
+plus y squared plus z squared.
+And so here the two bars there represents the length of the vector.
+We denote them with double vertical bars around the vector symbol.
+The equation follows the same pattern as the Pythagorean theorem, but extended to three
+dimensions of x, y, and z.
+To get the vector's length, you square each component, sum them together, and then take
+the square root of the result.
+The resulting value represents the distance from the vector's origin to its end point
+in three-dimensional space.
+Now one important thing to point out here is that these equations compute the length of a vector,
+but remember that a vector's origin is assumed to be zero, or zero, or zero, or zero, zero.
+If you were to compute the distance between two points, you would first have to figure out the vector between them,
+and then calculate the length of that vector.
+These were concepts we covered in earlier sections, so if that doesn't sound familiar,
+make sure to revisit the section on vector subtraction.
+Now let's go do some homework to really drive this home.

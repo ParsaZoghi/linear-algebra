@@ -1,0 +1,143 @@
+So, a while ago, when we talked about interpolating normals, I showed you what would happen if
+you attempted to lurk between two direction vectors.
+This generally results in shortened vectors which aren't unit length anymore, which isn't
+awesome.
+And of course, fixing it isn't a big deal.
+The answer is actually really simple.
+Just renormalize the vector.
+And this actually has a name.
+It's often referred to as n-lirp or normalized lurp.
+Basically you have V equals lirp of A, V, and T, and then V equals normalize of V.
+In that way you have a unit length vector again.
+And that works pretty okay actually.
+If the angle between two vectors is pretty small, the resulting vector is going to be between them.
+But the error isn't going to be that big, and you renormalize and it's all good, you can continue living your life.
+If you widen the angle, well, that starts to get a little problematic now.
+Notice with them facing really far apart, the resulting vector is pretty small now.
+So you have to renormalize it, or it's going to be kind of useless.
+But there's another problem.
+Keep the angles wide apart, but let's draw the unit circle on top.
+Now, if I were to choose several equally spaced points on that circle, and the same number
+of equally spaced points on the line between the two vectors, what would I find?
+Well, that's easy.
+start by drawing some equally spaced points on the perimeter of the circle.
+So we'll just do one at 25, 50, and 75% to make this easy.
+So the first one at 50% is right smack dab in the middle between the two angles.
+So that was really easy.
+Then we'll do one at 25%, which is halfway between our point and the end of the vector,
+so that's over here.
+Then we'll of course do the same for the 75% mark, so that's just over here.
+Now let's do the exact same thing, but for the line that joins the two vectors, because
+when you do a LIRP, you're essentially interpolating the endpoint of the vector along this line
+here that joins them.
+So let's mark the 50% point that's in the middle, so that's really simple.
+Then you've got 25% and 75% respectively, so we've got those marked off.
+Now let's do a LIRP between the two vectors by hand.
+will check the 50% mark to start so that vector would reach up to the 50% mark on the line
+here.
+The problem is that it's shorter than unit length, but the direction is good, it matches
+the 50% mark on the circle.
+Now we do 25% so that's this line here that comes from the origin and hits the 25% mark
+on the line.
+The problem is again, it's shorter than the unit length vectors, but there's a second
+problem.
+doesn't actually line up with the 25% mark on the circle's edge. This is a problem, and
+one that we've discussed a bit in the past, and that the angular velocity isn't constant.
+If you were to draw a few more points, what you'd find is that you get a kind of slowdown
+with n-lirp near the beginning and end of the interpolation. The points are kind of
+bunched up near the ends of each vector. But there's a second, even worse problem lurking.
+This good rid of this and draw two new vectors, but this time they're going to be at exactly
+180 degrees from each other.
+What happens when you try to do any sort of lurk on these vectors, normalized or not?
+In reality, at this point, it doesn't matter.
+In this case, it breaks down entirely.
+Let's examine the math here.
+So given two vectors, A and B, or A equals negative 1, 0, and B equals 1, 0, so what
+happens now when you lurk them?
+So you've got r is equal to a lurp of a, b, and 0.
+So r is equal to negative 1 and 0, plus 0, times 2, 0.
+And r is equal to negative 1, 0.
+So let's try a 25% lurp.
+So r is equal to lurp of a, b, 0.25.
+r is equal to negative 1, 0, plus 0.25, times 2, 0.
+r is equal to negative 1, 0, plus 0.50.
+And r equals negative 0.50,
+which when normalized is equal to negative one zero.
+So a 25% lurp gained us nothing.
+We've still got the exact same vector.
+So now r is equal to lurp of a, b, and 0.5.
+r is equal to negative one zero plus 0.5 times two and zero.
+So r is equal to zero zero, which is a big problem.
+So we can see that in this case, the method breaks down entirely,
+resulting in a zero vector when the vectors are facing away from each other at 180 degrees.
+This can really break your math and result in some serious bugs at runtime.
+Luckily, there's a way to fix this by interpolating across the surface of the circle, or the surface
+of a sphere if you're talking about 3D, which we'll cover next.
+But I'll point out that this method, Enlirp, is almost always good enough.
+It's how normals are interpolated across the surface of a mesh.
+It's generally good enough for most cases, so although it does have its downsides, don't
+get too caught up in them.
+On the same note, if you absolutely must get it right, we'll move on to slurp.
+So we covered end-lirp, and it has its problems, but at the same time, it's cheap and easy
+to perform, and it'll work for 99% of use cases.
+But when you absolutely positively must get it right, we'll cover slurp.
+When slurp stands for spherical linear interpolation, and we cover the math for slurp back when
+we covered quaternions.
+So if you happen to skip that section for whatever reason, I suggest you go back and
+check it out.
+But in a nutshell, when you lurp between two vectors, let's quickly bring up two vectors
+on the screen, and to illustrate the point, well, we need to them to be facing away from
+each other at a decent angle.
+When you lurp between two vectors, we talked about how n-lurp doesn't maintain constant
+velocity because it travels the path form by the two endpoints.
+Slurp can be visualized as traveling over the surface of the sphere instead, giving you
+constant angular velocity.
+The code tends to look something like this.
+Note the similarity between this and the quaternion version.
+There's a lot of overlap here in the implementation.
+And luckily most game development environments will have you covered.
+If I were to say take a look through the Unity docs, we can see that they already supply
+a handy dandy slurp function to complement their vector 3 class. So that will perform
+the spherical linear interpolation for you. Note that this is a different slurp than the
+quaternion slurp. This is a slurp on the vector 3 class to perform the spherical linear interpolation
+between two vectors, not quaternions. They do of course also have a quaternion slurp
+implementation as well. Similarly, other engines like Godot will have a slurp function in their
+vector 3 class. But not every single environment has it though, so you can see here in the
+3.js docs, here in the vector 3 class, they don't have a slurp function. Although I'm
+tempted now that I see that it's missing a slurp implementation to go ahead and put up
+a PR to add one for them so that we get consistency across these libraries. In general, there are
+a few common ways to interpolate vectors, to get that smooth transition from one orientation
+to another. LIRP is, of course, the most straightforward and performant option out there. Unfortunately,
+the advantages stop right there. It doesn't maintain a constant angular velocity, nor does
+it maintain its unit vector property, since the magnitude will almost certainly change
+after being interpolated. So, in short, there's very few valid reasons to use LIRP directly.
+It's really not something that you want to use for interpolating vectors, since it doesn't
+account for the spherical nature of rotations in the slightest.
+En-lirp, or normalized lirp, is kind of the happy medium between your basic lirp and the
+more complex but correct slurp function.
+It's extremely performant, being only slightly more computationally costly than the basic
+lirp function.
+You really only have to pay for the renormalized, which is really cheap in terms of CPU.
+There are actually hardware instructions that compute the reciprocal square root for only
+a few cycles, so the overall normalized call shouldn't be much.
+It also avoids the magnitude change problems by renormalizing the vector.
+There are also downsides of course.
+As we've seen, it's possible, although unlikely, to end up with a zero vector, and it doesn't
+maintain constant angular velocity, which could make the transitions between two vectors
+appear to be non-uniform.
+But overall, it's a great function that trades off a bit of accuracy for most of the performance
+of basic LIRP.
+It strikes a nice balance between the two and, in all honesty, it's probably going to
+be just fine for most situations, especially when the differences in rotation or orientation
+of the two vectors isn't significant.
+But when that isn't good enough though, you have another option, which is SLIRP, or spherical
+linear interpolation.
+The advantage of slurp is the interpolation of a rotation or orientation acts exactly
+how you'd expect it to act.
+It takes the shortest path possible over the surface of the sphere, while maintaining constant
+angular velocity.
+In short, if you want to interpolate a vector, this is the most accurate way to do it.
+The downside is that it's quite costly, quite a bit more costly than an n-lirp or a lirp.
+But in reality, if you're doing it a few times per frame, that's nothing, and you don't
+have to worry. This is more of a concern when you're performing this many, many, many times
+each frame. But until then, you're probably okay.

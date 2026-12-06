@@ -1,0 +1,43 @@
+So, in this section, we'll be doing a little crash course on trigonometry, specifically
+to how it pertains to game development.
+In my opinion, what trigonometry gives you, or game development, is mostly covered in
+reality by a good basis in linear algebra, which we covered earlier.
+Most of trig is about solving triangles and that kind of thing, and doesn't really come
+up all that often for game development.
+That doesn't mean that it's not still useful, not saying that at all, it's still good to
+know.
+Personally, I just find it a bit uncommon to be doing trigonometry problems directly.
+At least when I sat around thinking about this section, I had difficulty putting my finger
+on any problem solving I did that just didn't involve linear algebra.
+But on that same note, I am using a lot of the basic ideas and functions quite often,
+so it's a mixed bag.
+I'd say that it's still really important to understand the relationship between the sides
+of a triangle, the angles, vectors, and the unit circle, so we will be covering all of that.
+So what we'll be covering specifically is, we'll be covering angles to start, and specifically
+we'll be covering units of measurement used to quantify angles, those being degrees and
+radians.
+We'll be covering the more common and easier to understand degrees first, which most people
+are familiar with from real life.
+There are more practical units since you actually run into those on a daily basis, and often
+user interfaces will present angles and degrees for ease of use.
+I mean in reality most of us know what turning 360 degrees means already.
+And we'll cover how that relates to a new type of angle unit called radiance, which you
+may be unfamiliar with to start, but they're much more mathematically elegant system closely
+tied to the unit circle and the circumference of the circle.
+We'll make sure to understand that thoroughly because often, but not always, math libraries
+will require you to work in radiance rather than degrees.
+That's not a hard rule, but you will run into them a lot, so understanding how to work
+with them and how to convert back and forth with degrees will be important.
+We'll cover the basic trigonometric functions that's sine, cosine, and tangent, usually written
+in code as sine, cos, and tan.
+And these are really important tools for working with angles, providing you with a way to calculate
+coordinates on a unit circle, determine slopes, and handle rotations in a more intuitive way.
+We'll explore what these functions do visually and look at practical applications in game development
+settings. After that, we're going to be exploring how to do conversion from vectors to angles.
+Vectors, as you recall, have magnitudes and directions and can represent various properties
+that are important to game development, like position, orientation, and force.
+Converting vectors to angles and back is an essential operation, and we'll explore this
+from a dot product and a trigonometric perspective, tying these all together and showing you how
+they relate.
+I mean, overall, the goal is to fully understand how these things work and how they've been
+together, both visually as well as mathematically.

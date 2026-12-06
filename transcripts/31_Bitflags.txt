@@ -1,0 +1,128 @@
+So, in game development, it's really common to run across people using vid flags instead
+of individual balls.
+When you consider a number, let's say a 32-bit number, that has the capacity then to store
+32 different individual Boolean values.
+Using vid flags simplifies the internal logic of games by having a single access point for
+managing multiple states.
+Let's say that you're running code for a player, and you need to track various states,
+such as being hungry, tired, sleepy, and angry.
+Now, these could all be stored as individual bulls.
+You could do bull is hungry, bull is tired, bull is sleepy, and bull is angry.
+So yeah, it's totally possible to store these states in individual, bully, and variables.
+It's just, it becomes very cumbersome to maintain them.
+especially when you're adding or removing states.
+This approach can generally be pretty prone to bugs and result in brittle code.
+Instead, you can use a single variable to store all of the player states.
+For example, you can use a 32-bit unsigned integer to represent the player state.
+You end 32, player state.
+The question is now, how do you work with it in the same way that you would have worked
+with the individual Boolean values?
+First off, you need to create flags to represent each of these states.
+So you may have at the top in a global spot defined the following.
+Is hungry equals 1 shifted left by 0?
+Is tired equals 1 shifted left by 1?
+Is sleepy equals 1 shifted left by 2?
+And is angry equals 1 shifted left by 3?
+So from here you can see that we've defined a bunch of flags.
+And these let us set the individual bits for the player state, and we use the shift operator
+to simplify the creation of the flags.
+In reality, you could have also defined them like this.
+Is hungry equals 1?
+Is tired equals 2?
+Is sleepy equals 4?
+And is angry equals 8?
+Now if you look at the bitwise representations of both of those, the first version and the
+Second, you can see that they're clearly exactly the same.
+It's just that the Shift operator gives you a much cleaner and nicer way to do it.
+This version, it's not quite as easy to read and follow, especially as you get into bigger
+numbers.
+So, using the Shift operator enhances readability, especially as you keep adding more and more
+states.
+So, it's a big win here.
+Now, let's explore how you can perform logic using these bit flags.
+Suppose that you want to check the player's hungry using individual Boolean variables.
+Though, if is hungry, do something.
+It's pretty straightforward.
+We just check the Boolean value directly.
+With bit flags, it's pretty similar.
+If player stayed AND is hungry.
+Now by performing a bitwise AND operation between the player stayed and the is hungry
+flag, the result will either be all zeros.
+if the flag is not set in the player's day, or it will be the is-hungry flag itself.
+For example, consider the following values directly. So is-hungry equal 0, 0, 0, 1?
+And player's state is equal to 1, 0, 0, 1. Performing the bitwise end operation, you get 1, 0, 0, 1,
+and 0 0 0 1, and that gives you 0 0 0 1. The expression is non-zero, indicating that the
+player is hungry. So in many languages, the non-zero result will be interpreted as a Boolean
+value and the if statement will pass or fail. But if you wanted to be more explicit, you
+might write something like this. So if player state and is hungry and then you check the result,
+You check if it's non-zero directly, so it does not equal zero.
+And if it's not equal to zero, you do stuff.
+When dealing with multiple states, a combination of bitwise and or operators is often used.
+Let's say that we want to check if the player is either hungry or tired.
+If is hungry or is tired, do something.
+Again, pretty straightforward, nothing we haven't seen before.
+The bitwise version could be if playerState and, and then in brackets, isHungry or is tired.
+In this case, we construct what's called a mask by combining the isHungry and is tired
+flags using a bitwise or.
+Then we perform a bitwise and operation between the playerState and the constructed mask.
+If the result is nonzero, the if statement passes.
+So if player state is equal to, let's say, 1, 1, 1, 0, and the is-hungry or is-tired
+mask, that'll come out to 0, 0, 0, 1, or 0, 0, 0, and that comes out to 0, 0, 1, 1.
+So then you have 1, 1, 1, 0, and did-with 0, 0, 1, 1, and that gives you 0, 0, 1, 0.
+So that's non-zero.
+So the if statement passes.
+The same thing, just more verbosely, maybe something like, if player state and is hungry
+or player state and is tired.
+This version explicitly checks each flag individually by doing a bitwise and operation
+and then performs an or operation between the two checks.
+Then there's the issue of actually setting individual flags on this player state variable.
+And that's quite simple too.
+If you want to set a flag, let's say that you want to start the player state as just hungry.
+So player state is equal to is hungry.
+Then on the next line, we can add the is angry state.
+So player state or equals is angry.
+You could also do it in a single line like this, so you could do multiple at once.
+Player state equals is hungry or is angry.
+Let's quickly look at some numbers to confirm that this is working the way that we think it is.
+So is hungry is equal to 0 0 0 1 and is angry is equal to 0 0 1 0.
+So the player state is therefore 0 0 0 1 or with 0 0 1 0 and the player state is 0 0 1 1.
+The player is now both hungry and angry. They're angry.
+Now to remove a flag, this involves the binary not operator and the AND operator.
+So the player state AND equals NOT is angry.
+There's a lot to unpack here, so let's take a look at an example.
+So is hungry is equal to 0, 0, 0, 1?
+Is angry?
+In this case is 0, 0, 1, 0?
+And the player state is 0, 0, 1, 1?
+So then 0011 and did with the negation of 0010.
+That's the isangry flag.
+So that's 0011 and did with 1101.
+And that gives you, at the end of it, 0001, which is just is hungry.
+So by applying the binary not operator to the isangry flag and then performing a bitwise
+and operation with the player state, the is-angry flag is effectively cleared, and only that flag.
+And finally, a use for the x or operation that we talked about.
+This is how you toggle a single bit in your bit flag.
+So player state x or equals is angry.
+So if the player wasn't angry before, they are now.
+If they were angry, now they're not.
+the advantages of this may not be obvious at first, but it allows you to set, modify,
+and overall manage a bunch of related things in a single place. So yes, you could have azilian
+balls representing the things you want, or you could have a single player state value. Doing stuff
+like this will decrease the likelihood of bugs, and it'll also use a little bit less memory,
+or when that matters. So is hungry equals false? Is angry equals false? Is tired equals false?
+And is sleep equals false? Or you could do player state equals zero. And then you go and
+set is hungry equals true? Is angry equals true? Or you do player state is equal to is hungry or
+is angry? By using bid flags, you can effectively organize and manipulate multiple states within a
+a single variable, simplifying a code and really just reducing the chance of errors.
+In general, Bit Flags offers several strengths in game development and programming.
+You use a single variable to represent multiple states, so Bit Flags provide a more efficient
+and organized way of managing related information.
+This consolidation reduces the likelihood of bugs and just makes things like code maintenance
+easier, especially when adding or removing states.
+Bitflegs also offer memory savings, making them a valuable tool when efficiency is a
+concern.
+A single bit is basically the smallest possible piece of information on a computer, so you've
+represented it in the most compact way possible.
+Overall, Bitflegs enhance code readability, streamline logical operations, and provide
+a convenient way to toggle set and clear individual flags.
+This is the reason why you see them so often used in game code bases.

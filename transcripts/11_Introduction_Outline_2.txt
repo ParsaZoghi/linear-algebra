@@ -1,0 +1,50 @@
+So just a quick recap of the previous section, we covered a whole bunch of stuff related
+to 1D and 2D points and vectors.
+In this section, we'll delve a bit further into understanding and utilizing vectors within
+the context of game development.
+While we won't go into exhaustive theoretical details, we will cover essential concepts that
+will enable you to effectively build your own games.
+We discussed how to represent points and vectors in 2D space numerically using a pair of values,
+one for the x-coordinate and one for the y-coordinate.
+This numerical representation allows us to precisely define positions and directions in
+the world.
+We talked about how to do addition and subtraction for both points and vectors.
+By adding or subtracting vectors, we can create new vectors that represent combined directions
+or displacements.
+One interesting thing that we touched on was that you can also take two points and subtract
+one from the other to form a vector, which you can use for whatever you happen to need.
+In our case, we used it to compute the length of the resulting vector to get the distance
+between two points.
+And we covered the Pythagorean Theorem.
+This theorem establishes a relationship between the length of the hypotenuse of a right-angle
+triangle and the squares of the lengths of the other two sides.
+By understanding and using this, we can get an equation to compute the length of a vector,
+and thus the distance between two points in any number of dimensions.
+Hopefully you recall all of that already, and let's start diving a little bit deeper
+into understanding and using vectors in a game development setting.
+Like I said, we're not going to go crazy and cover excessive amounts of theory and background,
+but we'll cover a lot of the essential stuff so that you can do everything you need.
+We'll begin with a focus on normalized vectors, covering things like what's the definition
+of a normalized vector, the concept in general, and exploring what their role is in representing
+direction.
+I'll also be covering things like the normalization process, basically how to calculate normalized
+vectors along with their properties.
+In every section, I'll try to tie this back to the real world and real world usage and game
+development, so we'll highlight some areas where they play a significant role.
+The next section will be covering vector scaling, which is basically just a way of adjusting
+the size of vectors.
+We'll explore a few different ways to do that, one that preserves the direction by
+using a scalar value and one that doesn't necessarily preserve it by using components.
+One of the most important topics in any game course on vectors would be the section on
+the dot product.
+This is a pretty fundamental operation, so it's important to really understand that one
+inside and out.
+We'll be covering the concept and mathematical definition of the DOP product, understanding
+its role in determining angles between vectors, projection, and testing for things like choicosal
+ganality and collinearity.
+And of course, I'll talk about some practical examples of it.
+Lastly, we'll cover the cross product.
+essential vector operation will go over the basics, the definition, and for moving on
+to topics like the geometric interpretation of the cross product.
+So with that said, let's get started and cover the rest of the more common operations with
+vectors along with how they work.

@@ -1,0 +1,186 @@
+Let's talk a bit now about how games actually represent transformations.
+In the last section, we touched on transforming spaces using matrices.
+In fact, matrices actually represent a linear transformation between two spaces, if you
+recall.
+So by multiplying a matrix and a vector together, you transform from one space to another.
+So if you have a vector that represents a position, we've got this vector p here, and
+we multiply that by a matrix representing a rotation, the point gets rotated around the
+origin and so it ends up here. And of course, if that matrix represents a scale, so here's
+the space represented by the scaling matrix, the space is clearly being stretched and so
+the point P ends up here. And you already know that we can multiply matrices together
+to form a single matrix that represents both the rotation and the scale, for example.
+But we're kind of missing something here.
+If you have a character, we can represent how to rotate that character and we can represent
+how to scale that character, but we're missing the ability to represent a translation, which
+is kind of problematic right now.
+Because your objects in the world obviously need to have positions in the world, they can't
+all be at the origin.
+Let's talk a bit first about how games represent transforms.
+So typically, any object in the scene normally has three properties, and this is pretty consistent
+across most game engines.
+These properties are, position, the object has a position in the world, rotation, the object
+has some sort of orientation, the way that they're looking or facing, and scale, and
+the object is obviously scaled to some size.
+And these will actually be applied in a very specific way.
+common across all of these game development environments. Typically, scale is applied, then
+the rotation is applied, and then finally, the object is translated to its desired position.
+Any other order wouldn't make sense. If you have a character you want to place in the world,
+then that character is at some position. Let's say they're a boss character, so their scale is two
+for twice as large as other characters, and let's say that their rotation has them facing down the
+the y-axis. Then you'd apply those transformations in a very specific order. You'd scale, you'd
+rotate, and then you'd translate, and that gives you a properly scaled and rotated character
+at the exact position in the world that you need.
+And the really neat thing is that you can actually compose a single matrix that can handle
+all three of these operations at once. We already knew from the previous section, if you have
+matrices A and B, the result of AB is the same as applying B and then applying A. But
+we have a slight problem, in that so far we only know how to do a rotation and a scale,
+but translation, we haven't covered that. And for good reason, you can't do a translation
+of a 2D point with a 2x2 matrix. You can do a rotation and a scale, but weirdly, you
+You need another dimension in order to do a translation.
+You need a 3x3 matrix.
+Let's look at why.
+So to begin, we've got this point p, and it needs to be translated up here to p prime,
+which is some fixed amount.
+There's no easy way to do this as a matrix transform, at least in two dimensions.
+But you could fudge things a bit by adding another dimension.
+So now we've got this fake third dimension, the z dimension.
+And you define all of your points as being at P and 1.
+So they're all sitting on the z equals 1 plane.
+So now you can shear this to the appropriate spot.
+So if you want to define a transform that translates to point, let's say by 3 and 4, so
+you define a shear along the z basis factor.
+So this z vector here, which would normally be 001, you put your translation here.
+So we're using the translation is a three four.
+So your final matrix would then be 100, 010 and t dot x, t dot y and one.
+And then we transform our point P1.
+And you'll notice that the matrix multiplication basically boils down to adding the translation
+and the point together, or P plus T1. So it's kind of a hack that makes matrix multiplication
+include a translation by shearing in a higher dimension. And of course, if you wanted to
+represent x, y, z, or 3d, then to get a single matrix to do all of those in a single transform,
+you again add one more dimension and shear along that dimension. In this case, it requires
+you to use 4 dimensions.
+And so you'll almost certainly run across games doing this because it's everywhere.
+When they use 3D vectors and then they transform points in the world, they magically convert
+those to 4-dimensional vectors with one in the last component, the W component.
+And now you know why.
+It's actually not that complex.
+It's basically a little clever trick that makes it possible to represent the transform
+in a single matrix. Because now, you can define your scale, your rotation, and your translation
+as matrices. And we already know from earlier that you can multiply these together to form
+a final matrix that combines all of these operations. So normally, you do this by applying
+scale first, then rotation, and finally translation. And of course, if those were matrices, let's
+say that s is equal to the scale matrix, r is equal to the rotation matrix, and t is equal
+to the translation matrix. We need to apply these in the right order. As mentioned before,
+doing them in just any order doesn't make any sense. If you have a character, the character
+is at some position p in the world, they have a size s, and they're facing some direction
+r. So you'd scale the character to the right size, then you have them face the right direction
+and then you translate them to the right spot in the world.
+And so that's T-R-S.
+Scale is applied first, then rotation, then translation.
+And you might be kind of wondering,
+couldn't we just do this another way?
+I mean, without doing some weird higher dimensional shear hack,
+and the answer is, yeah, of course.
+If we're talking about 2D,
+the scale and rotation can be represented by a single matrix.
+We have the result of R-S.
+Then you simply need to translate the position, which we already know is a simple vector addition.
+So the final point is then p prime is equal to r s times p plus t.
+We went through that long route because a lot of game engines use 4x4 matrices to represent the combined transformation.
+If you're working in graphics, for example, the entire transformation pipeline is 4x4 matrices.
+You have your object in local space that's transformed by the world matrix to world space,
+which is then transformed to camera space by the camera matrix, then you use the projection
+matrix to transform the clip coordinates.
+Here's 3.js's matrix 4 class, and you can see that there are special functions solely
+to construct a matrix out of scale, rotation, and translation.
+Unity is a similar matrix 4 class.
+You can actually see that there's a lot of functions here to specifically support the
+use of scale, rotation, and translation.
+In fact, this function is called TRS.
+That's a bit cryptically named, but it's short for translation, rotation, scale, and
+it is exactly the order that you need to multiply these matrices.
+That's obviously not a coincidence, it's a common pattern.
+Unity also wraps up the idea of a transform object into a separate transform class, that
+is dedicated solely to holding a scale, rotation, and position.
+The benefit here being that you can set these things independently and only create the 4x4
+matrix when you need to.
+Now one last thing before we close out.
+What if we're transforming a direction vector of some kind?
+Often you'll see people quote that you just need to zero out the last component to take
+that into account.
+So if you have your vector v, which is a 2D value, so you have v1, and v1 is the last component,
+the z component, and that's what allows the shearing part of the matrix transform to work.
+And the shear is a translation that's basically proportional to z.
+So it's quite simple.
+If you zero out that component, the shear gets zeroed out as well, because it's proportional.
+So V0 and the rotation and scale portions of the matrix work, but the shear gets multiplied
+by zero.
+And that's it.
+That's why some vectors get a 1 at the end and others get a 0.
+In reality, that's not quite the whole story, but unless you're a mathematician, we can
+pretty much end things there.
+So as a recap, we explored a whole bunch on how games represent transformations using
+matrices.
+In general, matrices provide a powerful way to perform linear transformations between spaces.
+By multiplying a matrix and a vector together, you can effectively transform points from
+one space to another.
+And by multiplying matrices together, you can effectively combine multiple linear transformations
+into a single matrix.
+We talked about how games represent transforms for objects in a scene.
+That is, they generally specify position, rotation, and scale.
+Which makes sense, you really only care about those most of the time.
+The object's position in the world, the object's orientation, or rotation in space, and the
+object's size or scale.
+That pretty much does it.
+In game engines, these are often stored separately, or a variety of reasons.
+First off, it's smaller to store a single scaler for a scale, assuming you want uniform scaling,
+a few scalars for the rotation, and a few more for the position.
+Contrast that to a 4x4 matrix, which requires 16 scalar values.
+Secondly, you probably want to be able to manipulate them directly in game code,
+whereas when you have them as part of a matrix,
+it's not quite as easy to tease out individual values.
+Lastly, it minimizes the possibilities of mistakes
+by excluding transforms that are completely possible with a 4x4 matrix, but not something
+you realistically want to do with your characters, such as skew or shear.
+Games use what are called affine transformations for objects.
+Those are linear transformations that also include a translation.
+In other words, given some vector, say a position, you want to be able to transform it and then
+translate it.
+So V final is equal to A times V initial plus B, where A is your linear transform and B
+is your translation, but games only want to use a very specific subset of affine transforms,
+those being scale, rotation and translation.
+But as we mentioned, affine transforms can cover quite a bit, including shears and reflections,
+which may not be desirable, which may be undesirable for just placing objects in the world.
+If you were to manipulate a 4x4 matrix in gamecode, you may end up with an invalid TRS matrix,
+one that specifically represents translation, rotation, and scale, and then you end up having
+to deal with whatever bugs fall out from that.
+Keeping them as scale, rotation, and translation, and then finally converting them before using
+in graphics or whatever else, that minimizes the chances of mistakes and just makes your code more
+robust in general. We learned that you generally apply them in a very specific order, that is scale,
+then rotation, then translation. And this order is pretty universal, as we saw from Unity's naming
+that literally reflects the exact order. This order ensures that the transforms are applied in the
+correct context, resulting in a properly scaled, rotated, and positioned object in the world.
+An interesting thing that we touched on was that representing translations using matrices
+isn't quite as straightforward.
+With a 2D example, we could see that rotation and scale are pretty easy to represent.
+We actually needed to add that extra fake dimension and shear along that to include translation
+though. And they're actually called homogenous coordinates. And it's this clever trick or gross hack,
+whatever you want to call it. It's what allows us to represent translations along with rotations
+and scales in a single matrix, in this case a three by three. In 3D, that would be a four by four
+matrix, which as you saw with three dot JS and unity as examples. Although they're obviously not
+not the only examples, but this approach is basically universal among game engines to
+combine multiple transformations into a single matrix.
+As a rule of thumb, if you're transforming a point or position in space, you need to have
+a 1 in the last component of your vector.
+If it's a 2D vector, then you're using a fake third dimension, then it would be xy1.
+And if it's 3D, then you'd be using xyz1.
+But when transforming directions, you want to put a zero there, because the last component
+controls the proportion of the shear.
+And for a direction, you mostly just want to orient and scale things properly.
+Translation has no meaning.
+This was a long section, but hopefully you come out of it with a good understanding of
+matrices, how to visualize them, and how to think about them.
+And this is super important, because Matrix transforms are fundamental to game development.
+Any sort of manipulation in 2D and 3D is going to go through Matrix Math, so there's
+no escaping it, just embracing it.
+Let's do some homework.

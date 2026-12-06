@@ -1,0 +1,47 @@
+We'll start by talking about what matrices are, giving a little introduction to these
+mathematical concepts.
+So to start, matrices are basically groups of vectors.
+They're really not much more than that.
+Instead of being a single list of numbers representing a vector, there are multiple sets
+of vectors.
+We'll start by talking about matrix sizes.
+When we're talking about, say, a 2x2 matrix, what we mean is a matrix with two rows and
+two columns. So we have 1, 0, and 0, 1. And so this is a good example. We've got our
+rows here. So this is the first row. And of course, this is the second row. So this matrix
+has two rows. Then it also has two columns. So this is the first column, and then this
+is the second column. So it shouldn't be a surprise that if I show you a 3x3 or a 4x4
+They'll look like this.
+You got 1, 0, 0, 0, 1, 0, and 0, 0, 1.
+And this is a 3 by 3 matrix.
+Three rows, three columns.
+And here's a 4 by 4 matrix.
+And this time I'm not just going to put 1 to 0s into it.
+It can be a full set of any numbers that just make sense for what you're trying to do with
+the matrix.
+So this one, it's just got a whole bunch of random numbers that I put in there.
+They don't really mean anything, they were just chosen at random.
+So there's no inherent thought behind this other than to provide an example of a 4x4
+matrix.
+And there are non-square matrices too.
+I could say define a 2x3 matrix.
+So you've got this 2x3 matrix that has two rows and three columns.
+In general though, for game development, you'll almost never run into these, so I wouldn't
+worry too much about them.
+They'll be covered in a general linear algebra course, but almost every use of matrices in
+game development will rely on a square matrix, which we're about to cover.
+In fact, I'd go so far as to say that most game development relies on a very specific
+set of specifically sized matrices.
+For 3D work, for example, pretty much everything you're ever going to do is going to be with
+4 by 4 matrices with an occasional 3 by 3 matrix.
+And that 3 by 3 matrix will actually just be a part of the 4 by 4 matrix extracted out to
+use directly to save memory in time.
+So in general, the matrix is essentially rows and columns.
+An interesting note is that vectors, positions, or directions are, in a way, also matrices.
+They're just either a row or a column.
+Notice that up until now, you've been writing, say, a position vector like this, like 2,
+3.
+This is a row matrix, or a 1 by 2 matrix.
+Typically in math, when doing operations with matrices, they're written the other way around,
+as columns.
+But they can be either, depending on what the situation calls for.
+And we'll be explaining that a bit more when we do matrix multiplication.

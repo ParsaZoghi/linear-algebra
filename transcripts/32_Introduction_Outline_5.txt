@@ -1,0 +1,41 @@
+This may or may not be common knowledge, but among game developers, linear interpolation
+has to be one of the singular, most powerful, and versatile functions in game development.
+When combined with the strong knowledge of how to shape functions, you can build entire
+worlds and seemingly complex animations from just simple commands.
+And in fact, this video here on LARP from my YouTube channel that quickly explains why
+by LARP is so useful, is actually built entirely using the LARP function.
+That's not an exaggeration.
+Every single one of the animations in the video, if fade in and fade out functionality, the
+movement, scaling, etc, is all controlled via shaping functions and LARP as a combination.
+Additionally, most of the visual components, the graphs, lines, charts, all of those things,
+those are all done via shaders, with heavy use of LARP to color things in.
+So it's hard to understate the importance of this singular function.
+It's wild.
+It's such a simple function, but simultaneously it can do so much.
+We're going to explore exactly why and how it's so powerful and how you can get the
+most out of it.
+We'll be covering the basics of linear interpolation along with some associated functions like inverse
+linear interpolation and remap.
+This is kind of the basic starting point for learning how to use linear interpolation,
+the basic function itself, and those two helpers I mentioned, which complement it. We'll be covering
+shaping functions and how those work in combination with LIRP to give you a much broader and more
+powerful set of tools to work with. These enable you to do some really cool things. Like in my
+YouTube videos, you can use a function called smoothstep to shape the LIRP function of movement,
+having things start out slowly, speed up, and then ease out again.
+Or in this FPS game I that I built a while ago, where the gun recoil is just a shaping function applied to a rotation on the gun.
+In this case, the shaping function is a parabola.
+Once you know how to use shaping functions, you'll find in a billion use cases for them.
+We're going to talk a bit about when and where the loop fails, or at the very least, fails to do what you'd expect it to do.
+If you know ahead of time what kind of values you can linearly interpolate and which you
+have to spend a bit more time on, then you can act accordingly.
+You can, for example, LERP position.
+That works just fine.
+You can also LERP a color, but doing it in a straightforward way with no transformations.
+It works, but it might not be ideal.
+And finally, you can LERP a vector or a rotation, but without understanding how to do that in
+a better way, you may end up with something broken. We'll cover in-depth the subject of
+color interpolation since this is pretty important in games, especially graphics. Generating nice
+visuals relies heavily on understanding colors and how to work with them. We'll dig into a
+few more variations on lurk functions, transformations that allow you to do things like interpolating
+vectors in a performant way, or scaling and fuming in a perceptually nice way. There's
+a lot of stuff to cover. So let's get started.

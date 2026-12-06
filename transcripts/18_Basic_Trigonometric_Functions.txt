@@ -1,0 +1,122 @@
+So in the previous section, we explored the relationship between degrees and radians, and I also stepped you through roughly how that weird two pi radians thing came about.
+Now it's essentially a unit with the circumference of the circle.
+Let's talk about some of the basic trigonometric functions now, namely sine, cosine, and the tangent function.
+Starting with a unit circle, that is a circle with a radius of 1.
+Now, if we pick a point on the circle somewhere, it doesn't really matter where.
+So we have a point on the circle and the vector that's created has an angle which is typically
+referred to as theta.
+So you've got this angle theta which is formed between the vector and the x-axis.
+So what is the relationship between this angle and that point on the surface of the circle?
+Well we kind of touched on this a bit with the dot product in linear algebra and now
+Now we're kind of back here again and doing things again.
+This is what sine and cosine give you.
+The point on the circle is actually cos theta sine theta.
+Or another way that it's visualized is that if you create a right angle triangle, so you
+draw a line down from the point on the circle to the x-axis and then across from there to
+the origin and that forms a right angle.
+length here on the x-axis, that is equal to coast data. And the length here on the vertical
+or the y-axis, that is equal to sine theta. This is of course for a unit circle. The more
+general definition is like this. If you have a right angle triangle, and let's give the
+sides labels or names. So you have the side here on the bottom, and that's the adjacent
+side, or often called the base, which would be the x-axis. And over here on the vertical,
+you have the opposite, which is obviously the y-axis. Then this slope side here also has
+a name that's the hypotenuse. So given an angle theta with this right-angle triangle,
+cos of theta is equal to adjacent over the hypotenuse, and sine of theta is equal to
+opposite over hypotenuse.
+But by using the unit circle, we get to simplify things.
+Since the hypotenuse is now guaranteed to be 1, then cos of theta and sin of theta can
+remove the divide by hypotenuse part.
+And they get simplified to cos theta is equal to adjacent, while sin theta is equal to opposite.
+If you're using the unit circle, like I've said before, it makes things simple and easy
+understand, and that's often why when this is presented those divisions will be ignored.
+For complete mistake, just remember that.
+And you can see that as we kind of spin the point around the circle,
+what happens is that the cosine of theta starts to oscillate up and down.
+What's also interesting is that you can then plot the sine of theta and you'll get another
+oscillating value. And you can take these two plots and you can plot them on a single graph,
+And what ends up happening is that you get the exact same curve, but with a slight offset,
+they're equal to each other, just offset by pi over 2 radian, or 90 degrees, if you're not
+yet comfortable with radians. So it turns out that sine of theta is equal to cosine of theta
+minus pi over 2. So they're essentially the same graph, just shifted by pi over 2 radians.
+Alright, so before we wrap this up, let's talk about the tan function or the tangent
+function. This one is a bit odd in that it's often introduced in basic trigonometry, but
+I'd say that it doesn't have a super strong presence in game development. In fact, I'm
+kind of struggling to remember the last time that I used it. We'll still understand it
+though. So going back to our circle, if we draw a vector from the origin to some point
+on the circle, we'll call this point P. Now imagine that you draw another line starting
+vertically at x equals 1. And then you take that point P and you extend the original vector
+until it intersects this vertical line. This distance here, from the intersection point
+down to the x-axis, this is what tan of theta gives you. Specifically, this point up here
+is at 1 sine theta over cos theta. And if you were to make a tangent that passes through
+p, the distance from p to the x-axis along this tangent is also tan theta. So often when
+you see this visualized, you'll see it visualized this way as a tangent to the surface of the circle,
+that makes a lot of sense given the name of the function. But I prefer this way since this is how
+you actually derive the value, which I just showed you. Now, one last thing that you might be thinking
+is, how do I actually compute sine or cosine? And the simple answer is, you don't really need to.
+It's supplied for you on virtually every platform. If you're in a position where you have to compute
+it yourself, well, this is pretty advanced territory.
+Hardware often comes with some basic trig functions in it.
+GPUs will have signed and cosign instructions for shader languages, just about every single
+platform comes with trig functions in their common math libraries.
+And thus, game development environments will have access to these.
+In short, you don't need to, but if you really wanted to, for whatever reason, if only for
+basic curiosity, then usually you'll see it implemented a few different ways. First off is
+lookup tables, so let's say that you want to do sine and cosine. So you'd store the values for
+sine and cosine, and remember that they're essentially the same function just offset from
+each other. So you'd store a table of values, find the closest pair, and just linearly interpolate
+between them to get an approximate answer. This was a heavily used method back in the
+days when these trig functions were quite expensive. So instead you'd have these lookup
+tables, or LUTs for short, with some pre-computed values. And it really doesn't take that many
+to get a good approximation. A lookup table with only 512 entries has an error of 0.000001
+or 1 times 10 to the negative 6.
+And even a really small lookup table of only 16 values
+will get you an error of just 0.0014.
+Often the way to do it in code is to do something
+like computing the value from the Taylor series.
+So cos of x is equal to 1.0
+minus x squared over two factorial
+plus x to the power four divided by four factorial
+minus x to the power 6 divided by 6 factorial, etc.
+If you were to combine that with some tricks, like if you look at a sine wave here, you can
+see that there's a lot of repetition.
+This wave here is just like the first one, but flipped.
+So in reality, you don't need to compute that.
+In the second half of the wave is just a mirror image of the first.
+So again, you don't need to compute that.
+In reality, you only need to approximate this little slice here, and so for any given value
+of theta, you'd map it into this little slice, and then approximate this little slice to get
+the answer.
+The new C library uses an approach similar to what's outlined here, which was originally
+published by Intel about 20 years ago.
+Here's an example of an approximation to the cosine function from NVIDIA for their CG shader
+language.
+You can see that this is hyper-difficult to read, but you might be able to make your way
+through it if you spend a lot of time here, or you just have an uncanny ability to read
+this type of code.
+This is literally never cut up for me though, but if you're curious, there it is.
+As a short recap, we covered a few of the fundamental trigonometric functions, those being
+signed cosine and tangent, in the context of game development.
+We talked about the unit circle, that being a circle whose center is at the origin and
+has a radius of 1, and often this can serve as the foundation for understanding visually
+the trigonometric functions.
+We used the unit circle to visualize what an angle theta is, formed with a unit vector
+which lies on the circle and the x-axis.
+We talked about the sine and cosine functions, how they provide the coordinates of a point
+on the unit circle, corresponding to the angle theta.
+As a reminder, E-point XY is also coast theta sine theta, and we use the right angle triangle
+to visualize this, where cosine gives you the length along the x-axis and sine gives
+you the length along the y-axis.
+That's a simplification given the unit circle, but more generally, given the right angle triangle
+with sides adjacent opposite and hypotenuse, then sine is equal to opposite over hypotenuse,
+cosine is equal to adjacent over hypotenuse, and tan is equal to opposite over adjacent.
+Recall that we walk through plotting sine and cosine, and one thing that I showed you
+was that they're the same curve, just slightly offset from each other by pi over two radians.
+The tangent is the ratio of sine to cosine, since tan equals sine over cos, and it represents
+the slope of the tangent line to the vector defined by theta.
+As a fun little aside, we explored a bit of how these trig functions are actually computed.
+Although most game libraries and platforms will have this built-in, occasionally knowing
+how to approximate these functions can come in handy for things like optimization purposes.
+While direct trigonometric computations might not be as common in game development, that
+doesn't mean that they don't exist.
+Understanding and having a solid basis in the fundamentals like Sine, CoS, and Tan provides
+an amazing complement to linear algebra.

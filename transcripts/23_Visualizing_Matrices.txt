@@ -1,0 +1,248 @@
+So that's a nice little intro to what they are, in a really basic sense.
+There are a rectangular array of numbers, instead of just a single set of numbers, which is what vectors are.
+But vectors are easy to visualize.
+We know exactly what a position vector or a point is, an direction or direction vector. We know what they mean.
+We know how to bring up an image of them in our heads or draw them on a piece of paper.
+But what does a matrix even mean?
+Let's start with the idea that matrices represent a linear transformation between two spaces.
+So that's a bit much to pack into one sentence.
+What do we mean by two spaces and a transformation between those spaces?
+Let's look at a 2D graph again.
+So we've got our numbers on the x and y axes.
+And let's call this our starting space.
+And we can take that space, and that space will of course be composed of an infant number
+of points.
+And we can stretch and rotate that space.
+And every single point also stretches and rotates.
+And this will be really important later when we talk about coordinate spaces.
+But you should still be able to get the gist of why it's important now.
+If you have a character on the screen, the way that you transform that character, as
+you may now be realizing is by transforming their space.
+Not just a character, say you want to manipulate an image by rotating it.
+So a rotation of a simple image on the screen is actually a rotation of its 2D space.
+It's a rotation of the image's space itself, not the image.
+The rotation of the image kind of just happens as a byproduct.
+And the matrix represents that transformation.
+The numbers in the matrix are actually enough to fully describe that transformation.
+So let's look at how to think about those numbers now, and we can actually do matrix
+operations visually instead of going through all the math steps.
+So let's look at a real example of the matrix.
+Here's a basic one.
+One zero zero one.
+That's one zero in the first column, and of course zero one in the second column.
+And I went with this one very specifically, because it was the identity matrix.
+We touched on this super briefly in the matrix multiplication section.
+Often is described as being an identity matrix because it's zeros everywhere and ones on the
+diagonal, which is fine, but it doesn't give you a good intuition as to what it actually
+represents.
+So now, instead, think of it like this.
+You've got your x-axis and you've got your y-axis.
+So now you have two direction vectors, one representing the x-axis of your space and one
+represents the y-axis.
+These are your basis vectors, they represent the base vectors of your space.
+Now this identity matrix might make more sense.
+It really just represents the graph that we've been looking at the whole time.
+Every time we looked at a graph in the past, we have the x-axis going along here, see,
+we often say that the unit vector for the x-axis is 1, 0,
+then the y-axis is up here, and at 0, 1.
+And together, these two vectors form the basis
+of the 2D graphs that we've been looking at
+for many chapters now.
+Take those two basis vectors,
+and they form an identity matrix.
+So now, we'll quickly be able to see
+how to transform a point.
+So let's pick a point 2, 1,
+and we'll transform it by the matrix.
+Transforming a vector by a matrix
+is simply multiplying that vector by the matrix.
+So if we transform our point by the matrix,
+the final point will be 2-1.
+You end up with exactly the same spot.
+We've transformed the point 2-1 into the space
+defined by those basis vectors,
+which is the exact same space we've always been using.
+So it's kind of a null op, nothing happened.
+you ended up in the exact same spot.
+And you can try this with any other point,
+and you'll always end up with the same point.
+So, let's do a slightly less trivial example.
+Let's choose two different basis factors now.
+0, 1, and negative 1, 0.
+So that means the x-axis, instead of being along here,
+the x-axis is where the y-axis usually is.
+And the y-axis, instead of being up here,
+it's along the negative of where the x-axis usually is.
+So where is the point 2,1 when these form the basis vectors of the space?
+Well you do it the exactly the same way that you normally would, right?
+You find the x-axis, you move two units along the x-axis,
+and then you move one unit along the y-axis to give you this point here,
+which is that sort of negative one, too.
+Now let's use the actual numbers in matrix math to confirm this.
+So let's start with the matrix that's formed by these two basis factors.
+So you got 0, 1, negative 1, and 0.
+Now this is what happens when I transform our point to 1.
+So we got the matrix times 2, 1, and that yields negative 1 and 2.
+All right, we got the same thing, so it all checks out.
+We managed to find it visually just by eyeballing the matrix,
+And then we actually did the real math and confirm the point gets transformed to that spot.
+But even more importantly, what have we kind of accomplished here?
+Well, look at the two basis factors that form this space.
+Here's the original X and Y axis.
+And now here are our two new basis factors.
+We've essentially rotated the space by one half pi radians, or 90 degrees.
+So this is really cool because we've completely rotated the space using a matrix.
+How might we rotate the space only say one-quarter pi radians or 45 degrees?
+Well, that's actually not that difficult.
+We already know how to do pretty much everything here.
+I'm going to step through it, but if you want a challenge, stop the video right now and
+see if you can construct the matrix yourself.
+We want to do a 45 degree rotation, so construct the 2x2 matrix that can do that.
+I'll give you 5 seconds to pause the video, and then we'll do it ourselves.
+So 5, 4, 3, 2, 1.
+So that was a slide lie.
+I'll give you one hint, just in case you didn't feel up to it.
+Use sine and cosine to construct your basis factors.
+Remember the right angle triangle, and how to construct points on the unit circle?
+Okay.
+Now we're going to do the work for real this time.
+So again, five second pause, and then we step through this.
+Five, four, three, two, one.
+So as I mentioned, we need to use sine and cosine effectively here.
+We basically need to create two basis factors that represent the 45 degree rotation, which
+should look something like this.
+We already know from polar coordinates, a polar coordinate of 1 and 1 quarter pi radians
+would convert to 0.707, 0.707.
+So we can use that as our x-axis.
+Now we just need to construct the y-axis, which is 1 half pi radians from the x-axis.
+So that would be a polar coordinate of 1 3-quarters pi radians, which when converted
+back to Cartesian gives you negative 0.707, 0.707. So then the final matrix is then 0.707,
+0.707, negative 0.707, and 0.707. This will perform a 1-quarter pi reading or 45-degree
+rotation when we use it to transform a vector. So let's confirm that. Let's take the 0.21
+and we know just visually this is pretty simple.
+It's roughly up here.
+So we multiply the matrix by 2.1,
+and we do all the steps,
+and we end up with 0.707 and 2.121.
+So all clear.
+We rotated properly using a rotation matrix
+we constructed ourselves, which is neat
+because we'll learn that there are formula
+for these rotation matrices,
+and we basically just derived it ourselves.
+And you can do quite a bit using this approach of just defining the way you want your basis factors.
+For example, what if I were to say, define a set of basis factors like this?
+Negative 1, 0, and 0, 1.
+What would that do?
+I'll pause this for a second for you to think about, and then we'll walk through it.
+5, 4, 3, 2, 1.
+So yeah, what this will do is mirror the space, as you might have figured out.
+Our original space is here, and our new space, as defined by those basis vectors, is mirrored
+this way.
+It's reflected through the y-axis.
+We can confirm this quickly by just multiplying a vector.
+So let's pick a simple 1-1 and multiply it with our matrix.
+And what we end up with is negative 1-1.
+So yeah, totally reflected.
+Let's quickly look at a few more visualizations.
+So we can take any two basis vectors and they don't even have to be unit length.
+We got 2, 0 and 0, 3.
+As you'll notice, I scaled the x axis by 2 and I scaled the y axis by 3.
+The visualization of that matrix looks like this.
+Just double length x and triple the y vectors.
+Now if you would transform a point 11 by this matrix, where would it lie?
+Well, that's one unit along the new x axis and one unit along the new y axis.
+And the new x axis is twice as long, and the y axis is three times longer.
+They both think kind of stretched, so our point, which was originally at 11, gets scaled along
+with it and is now sitting up here at 2-3.
+We can do even weirder transformations, like we can shear the space.
+So by defining these basis factors, 1, 0, and 1, 1, we get what's called a shear.
+And a shear is a type of transformation that creates like a slanted or skewed effect.
+It kind of translates points.
+If we were to shear the space and all of the grid lines, it would look like this.
+This is the space after it's been sheared.
+And so after the shear described with the matrix from earlier, where does the point 1,
+1 land?
+Well, let's do this visually first.
+So our x-axis is still along here, but our y-axis is at an angle along here.
+So going 1 along x will land us here at 1, 0.
+But then moving 1 along y actually moves us in this direction here, diagonally, landing
+us at 2, 1.
+So let's take a look at the matrix math.
+We multiply the matrix by 1,1, and if we work our way through it, so you do a dot product
+of the first row and the vector and the dot product of the second row and the vector,
+and that gives you the final vector, 2,1, which is exactly what we figured out visually by just
+looking at the matrix, which is really cool.
+Shearing is an important concept which we'll use later to explain why game developers use
+four-dimensional matrices and vectors to represent three-dimensional things.
+The last important thing that we're covering here is that when you multiply two matrices
+together, that's the same thing as first applying the second matrix and then applying the first.
+So let's say that we have two matrices, A, B, and the result of A, B is equal to C, where
+C is the result multiplying the matrices A, B together.
+So we can choose to make these matrices anything.
+Let's make A a shear and it will make B a rotation.
+So we'll go with a simple 1011 for A, which of course looks like this.
+It's a shearing transform.
+We just covered this.
+So no surprises here.
+And for B we'll reuse the 90 degree rotation that we had earlier.
+So that's 0, 1 and negative 1, 0.
+And of course it looks like this.
+the base's vector for x now points in the y direction and the y base's vector now points
+along negative x. This is a 90 degree rotation. So what does AB look like? We can actually just
+visualize this again using the same mechanism that we've been looking at. So what happens with
+matrix multiplication is that we apply B first to the space and then we apply A on top of that
+to get our final transform. So B is this transform, the 90 degree rotation. Then let's skew it with A.
+So basically we skew the space to the right, the x-axis, which is at 0,1, gets pushed over to the
+right. Because as you recall with this animation, the shearing or skewing matrix transforms the
+the space like this. It kind of leans the whole thing to the right. So this point at
+0, 1 gets affected and ends up at 1, 1. But this point over here, which is negative 1,
+0, this is the y-axis. It doesn't get affected by the skew transform. So we end up with these
+two new points for the x and y-axis, which should give us this matrix. It all goes right.
+So the final result, just eyeballing everything and using very non-mathy approaches gives us
+1, 1 and negative 1, 0.
+So let's do the math now.
+So down here we're going to multiply out the two matrices in full.
+So we've got a and b, which are 1, 0, 1, 1, and b is 0, 1, negative 1, 0.
+And so we'll just be working our way through the multiplication, doing the row and column
+dot products one by one, just kind of need to breeze through them, they're pretty easy,
+and we end up with the final result, which is 1, 1, negative 1, 0, which is awesome.
+That's the same result we got by kind of fiddling around with the base perspectives directly,
+but not doing the computation.
+You can kind of see that the end result is the same as first applying the B transform,
+applying the A. It kind of gets applied from right to left. So as a quick recap, let's
+go over what we learned in this section. We explored that matrices actually have a way
+of being visualized that's quite similar to how vectors are visualized. How matrices
+can represent linear transformations between two spaces and how spaces can be defined
+using basis factors, which sort of form the foundation of a space.
+Basis factors kind of define the axes of a space, so in 2D you'd have two basis factors,
+one for x and one for y.
+They aren't necessarily orthogonal to each other, like in the case of our shearing matrix,
+which was 1, 0 and 1, 1.
+You have identity matrices, and these are like special matrices.
+square and they're all zero except along the diagonal where they're all ones.
+They represent a transformation that doesn't alter the space.
+Everything is the same after being transformed by the identity matrix.
+It's kind of like multiplying by one.
+You get the result back.
+You have rotation matrices and these are used to rotate a space.
+We learned that we can actually construct one pretty trivially by using basis factors
+And we even went over an example of hand building a 45 degree rotation by choosing basis vectors using sine and cosine values.
+Scaling matrices modify the size of the space along each axis, and it can either compress or stretch space, as we saw with our examples.
+And you can make other kinds of transforms like mirrors and shearing.
+We used hand-picked basis vectors to achieve more results beyond rotation, such as mirror and along an axis, or even shearing the space.
+And we covered how to visualize the multiplication of matrices.
+So if you have matrices A, B, and that's equal to C, you can visualize this quite easily by first applying B and then applying A.
+And the second thing that you should note is that Matrix multiplication allows you to compose
+a single transform that is in reality several linear transformations applied one after the
+other.
+You can do a rotation, then a scale, for example, by composing a single matrix that does both
+of these at once, rather than doing one after the other.
+And this will be super important to understand once we hit transforms in games, because that's
+how we do scale rotation and translation.
+In the next section we're going to go a bit deeper on transforms.
+This section was to give you a heads up on what we're going to be able to learn soon,
+as well as some powerful tools to use to understand matrices a bit more intuitively than before.
+They don't need to be these opaque blocks of numbers, they can be visualized in similar
+ways to vectors, and these concepts will help form the foundation of more advanced techniques
+going forward.

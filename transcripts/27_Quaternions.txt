@@ -1,0 +1,396 @@
+In the previous section, we covered some of the kind of common representations for rotations,
+those being rotation matrices and Euler angles.
+They're not the only ones, but they're probably the most important ones to focus on, and they
+have their own upsides and downsides.
+Euler angles are simple to understand and visualize, since they're just rotations around
+the XYZ axes they were familiar with, but they can suffer from some issues when using
+They're order dependent, which means that they're usually all right to use in practice,
+but they can be somewhat confusing to use sometimes.
+They have other downsides, which can limit their use in production code.
+For example, if you have Euler angles, how exactly is it that you use those to transform
+a point?
+Generally, you need to convert the Euler angles to another representation, like matrices
+or quaternions, to be able to do that.
+There isn't a direct and easy way to compose them, either, so you can't combine two sets
+of Euler angles into one in an easy way.
+And they don't really support blending in any meaningful way, meaning you're going to
+get unexpected results when blending between two sets of Euler angles.
+And lastly, they suffer from gimbalock.
+That's actually a lot of problems, but like I said, they're simple.
+So there are plenty of situations where simple is better.
+Matrices are another representation for rotations, and they come with their own set of advantages and disadvantages.
+They're actually quite simple to orient because you can describe the orientation directly via the base as vectors.
+This makes them really intuitive to understand and visualize.
+Given a matrix M in a vector V, it's trivial to transform that vector V by the given matrix. It's a simple multiplication.
+and they can be composed trivially via matrix multiplication as well. So taking two rotations,
+A and B, you can form C just by multiplying them together. And blending sorta works, but not really.
+It requires renormalizing the basis vectors making up the matrix, and you still really don't get
+a nice constant speed rotation as they blend. You can kind of get okay-ish to bad results. They
+They suffer from gimbal lock, which is the problem that Euler angles had.
+What if I told you there was another representation that didn't suffer from gimbal lock?
+You could compose multiple rotations into a single rotation as easily as matrices, was
+nearly as compact as Euler angles, and provided a mechanism for smooth blending.
+The only downside being so horrifically complex to understand the point of even experienced
+developers treating them like magic. Welcome to quaternions.
+The really unfortunate thing about quaternions is that, at least personally, I don't have
+a secret way of visualizing them that works for me. I have some ways of roughly picking
+out the general direction, which we'll go over. What I find the easiest thing to do is
+to simply understand what operations you can do with quaternions, what they buy you, in
+terms of functionality and leave it at that. We will be exploring a bit of the math around
+them, but we're not going to say spend the time to derive them. So there's two basic
+ways to teach the math behind quaternions. There's the way that most game devs and resources teach
+it, which is that quaternions are these mathematical entities that extend the idea of rotation in
+three dimensions to a fourth dimension. They basically consist of an imaginary vector or
+three imaginary numbers and one real number. So a sort of an imaginary vector of i, j and
+k with a scalar value. And these values have these weird rules surrounding them that you
+just sort of post to sort of memorize. And these rules kind of look like this, like i
+squared is equal to j squared is equal to k squared is equal to i, j, k is equal to negative
+And then you've got these specific multiplication tables like ij is equal to k, but ji is equal
+to negative k.
+Like I said, it's super weird.
+They're generally represented like this.
+So the scalar value a plus bi plus cj plus dk, which of course you just store in a four-dimensional
+vector.
+So if a three-dimensional vector has components xyz, then a quaternion would be xyzw, where
+the xyz coefficients are for the imaginary vector i, j, and k, and w is the scalar value.
+They're pretty weird, and honestly pretty unintuitive.
+Now there is a second way that teaches quaternions under a different name, rotors.
+And these are mathematically basically the same thing, but this uses a less well-known
+form of algebra called exterior algebra, or grassman algebra.
+And more specifically, it requires knowing about a totally new operator called the exterior
+product.
+The general idea is that rotations don't happen around axes, but instead they happen
+inside of planes, which makes sort of more intuitive sense.
+It doesn't require another dimension for a new access to rotate around.
+Like if you're thinking about 2D, a rotation in 2D requires you to rotate on an axis that
+doesn't exist in 2D.
+In Craftsman Algebra, the rotations happen within the plane, not around an axis.
+The end result is really the same thing, but how you get there is slightly different.
+You also have slightly different fundamental building blocks.
+vectors like we all know and love, but the exterior product of vectors gives you bivactors,
+which are formed from two vectors.
+You could sort of think of these as planes, but with a specific orientation and magnitude.
+An interesting side note is that the cross product actually produces a bivactor in exterior
+algebra, not a vector, as in linear algebra.
+The coefficients are the same, but the interpretation, that's what's different.
+whatever what I said that how you interpret things, like say a position versus a direction,
+make all the difference.
+Yeah, so this is just another instance of that.
+Anyway, I'm not really sure how much further we honestly need to go down that route.
+Either route ends up with mostly the same math, but just taking a different path.
+So we'll mostly just be covering the basics of how Quaternion math works, and really
+mostly what it buys you in terms of functionality, which is the most important part anyway.
+Regardless of how you derive the specifics of quaternions, you still end up with the same formula or close to the same formula,
+and unfortunately, beyond knowing the formula for these, I'm not aware of any good visualization techniques.
+I've looked at quite a few, and honestly, I've never felt like any of them helped me understand quaternions any better.
+So what quaternions give you is the ability to rotate an object via a rotation axis and an angle.
+Or in rotor terms, they interpret it as a rotation happening within the bivectors specified by the vector part of the quaternion.
+Like I said, the math is the same, explanations are a bit different.
+For the purposes of this section, we'll stick with the original explanation.
+So while with Euler angles, we kind of rotate around each axis individually, and with matrices,
+you have to specify the linear transform in the form of basis vectors.
+Quaternions allow you to specify an axis that you're going to rotate around and an angle
+of how much you want to rotate.
+In that way, it's not dissimilar to when we rotate it around an axis using Euler, Angles,
+or Rotation Matrices, except that this allows us to create an arbitrary axis and rotate around
+that instead.
+So, to start, let's start with that very idea, the idea of having an axis and an angle.
+And this is a way of representing rotations called axis angle.
+And of course it consists of a rotation and a unit vector specifying the axis.
+So n and theta.
+And you can use the axis angle representation to do things like transforming vectors in
+much the same way that you would transform a vector with a matrix.
+So to transform a vector by an axis angle rotation, there's something called rod reguses rotation
+formula.
+So I've got that up on the screen, but I don't really want to read it to you.
+It's also possible, but difficult to compose multiple rotations together.
+Formula exists, but it starts to become a bit of an obscure topic, and we're not going
+to bother digging into it.
+And the other downside to axis angle is that while interpolation is possible, the results
+aren't perfect.
+Watch as we see interpolation happen between these different methods.
+But it's pretty clear that the quaternion-based interpolation is just by far the winner here.
+If you smoothly blend between two vectors, watch what happens when we blend between these
+two vectors.
+Or you can clearly see that when they face away from each other like this, the interpolated
+versions in the middle, they get shortened.
+You can of course fix the problem by renormalizing the vectors.
+Notice how the angular velocity though, it isn't constant.
+You actually need to interpolate over the surface of the sphere that these points lie
+on, which is where quaternions really have the upper hand.
+Let's start by actually constructing a quaternion, because it's surprisingly easy.
+You can do it straight from the axis angle representation.
+So if you have this axis n, and n is a unit vector, so that's n hat, and an angle theta,
+the Equaternion form is cos of theta over 2 and sine of theta over 2 n, or in vector terms,
+sine theta over 2n, and then the scalar part is cos theta over 2. And this will form what's
+called a unit quaternion, which is what's used to represent rotations. And from this
+point on, all quaternions that we construct or use will be assumed to be unit quaternions.
+much like unit vectors, unit quaternions are normalized in the same way. So for a 3D vector,
+you'd calculate the magnitude as the square root of the sum of the component squared,
+and then to normalize, you divide the vector by that magnitude and you've got a unit vector.
+Quaternion is the same deal. The magnitude is the square root of the sum of the components,
+but in the case of quaternions, they have four components. So that square root of x squared
+plus y squared plus z squared plus w squared. And then you divide your
+quaternion Q by the magnitude to get your unit quaternion. Now let's talk about
+quaternions by talking about multiplication, because this is the
+operator that lets you compose quaternion rotations in much the same way that
+matrix multiplication allows you to compose several linear transformations
+together. So if you have q1 and q2, both of those being unit quaternions, the result
+r is equal to q1 times q2. And it's the result of applying q2 and then applying q1, similar
+to what you learn from matrices. The multiplication operator is, again, a little complex. So if
+you represent the quaternions like this, a plus b i plus c j plus d k, and that's multiplied
+by the other quaternion? Well, let's simplify that for a second. So we'll just do a subset
+of the components. So a1 plus b1i times a2 plus b2i. And when you expand that out, you
+get a1 times a2 plus a1 times b2i plus b1i times a2 plus b1i times b2i. This is the distributed
+law, which many of us would have been exposed to in high school. So when you do it with four
+terms on each side instead of two, so you've got a1 plus b1i plus c1j plus d1k times the other
+quaternion, that ends up getting expanded out. Then you use those mysterious quaternion
+rules, the i squared equals j squared equals k squared, blah, blah, blah, blah. You use
+those multiplication rules that were given earlier, and you use those to simplify the
+resulting formula. And eventually, this condenses down to the following. So the scalar portion
+is equal to a1 times a2 minus the dot product between the vector portions of each of the
+two quaternions. And the vector portion is equal to a1 times v2, the vector portion from
+the second quaternion plus a2 times v1 plus the cross product between the two vector portions,
+v1 and v2. And yeah, that's how you multiply two quaternions together.
+So let's get a few other things out of the way before we move on. There is the identity quaternion,
+which, like the identity matrix, amounts to a quaternion that doesn't change any quaternion
+it's multiplied with. So that's 1 plus 0i plus 0j plus 0k, or in vector terms, 0 0 0 1.
+And we can confirm this by doing a quick multiplication. Let's say that q1 is the identity quaternion
+and q2 is literally any valid unit quaternion. So q result is equal to q1 times q2. And that
+should end up being q2 dot w minus zero, and then the vector portion is v2 plus zero plus zero.
+And so you end up with q2 dot w and v2. And basically what it leaves you with is q2,
+the second quaternion. That's no change. You're left with what you started with.
+This kind of leads to another subject, calculating the inverse of a quaternion. So,
+given Q times Q inverse, the end result of multiplying a quaternion by its inverse is the identity
+quaternion. So given Q, we need a way of, in essence, rotating backwards to nullify the first rotation.
+Since the xyz components are related to the axis of rotation, but scaled by the sign of half of the
+angle, then it would make sense that by simply reversing that axis of rotation, we'd get
+a rotation going exactly the other way. I mean, it makes sense in my head. The angle
+of rotation doesn't even need to change, only the sign of the axis needs to change.
+So then, intuitively, we'd describe the inverse of a quaternion rotation to be A-BI-Cj-Dk.
+Or in the vector term, you basically just negate the vector portion but leave the scalar value.
+So that's all fine and dandy for making stuff up on the spot.
+It just kind of makes sense, intuitively, but does it actually pan out in real life?
+And it turns out it does.
+That's exactly what the inverse of a unit quaternion is.
+It's simply negating the ij components of the original quaternion.
+We can kind of work through the math a bit to confirm this.
+So let's say that we have some quaternion, v and w, where v has the xyz components.
+So we'd multiply that by the inverse, negative v and w.
+So quaternion multiplication looks like this.
+The result is w1 times v2 plus w2 times v1 plus the cross product of v1 and v2.
+And then the scalar portion is W1 times W2 minus the dot product of V1 and V2.
+And we're hoping that that turns into 0, 0, 0, 1.
+And so what we get is W1 times negative V1 plus W1 times V1 plus the cross product of
+V1 and negative V1.
+So you can see that these first two terms, they just kind of cancel each other out, and
+we're left with the cross product over here.
+But it's the cross product of V with the negative of itself, which is just zero.
+So the V portion of the quaternion has been completely zeroed out.
+And now we just need to check the scalar W portion.
+And so we know that the W portion is, we've got W1 times W2, and those are equal to the
+cosine of theta over 2, and we're subtracting the dot product of a vector and negative itself.
+that turns into plus the dot product of itself.
+And so that turns into cos theta over 2 squared
+plus sine theta over 2 squared, and that's equal to 1.
+So we know how to construct a rotation quaternion.
+We know how to compose two quaternions
+into a single rotation quaternion.
+The major thing that's left is actually transforming
+a vector or a position by said quaternion
+to apply the rotation within.
+and transforming a vector like position or direction by a quaternion Q just involves a few simple steps.
+The first step is that you kind of promote the vector into a quaternion by assigning the ijk parts of the quaternion
+with the xyz components from the vector.
+So this would look something like this.
+You've got a quaternion Q, which is composed of Q equals Vw.
+So it's got the imaginary ijk parts,
+and it's got the scalar part as w.
+So you take your vector,
+and you literally just copy the xyz components
+into a new quaternion.
+And then you set the w components to zero.
+So let's call that new quaternion q underscore v,
+and that's equal to xyz, and then zero.
+Or in other words, qv is equal to zero
+plus xi plus yj plus zk.
+Next, you multiply your original quaternion,
+Q rotation with Qv.
+So we'll say Q temp is equal to Q rotation times Qv.
+And that's a straightforward quaternion multiplication
+or as straightforward as it can be.
+Let's call the result of that multiplication Q temp.
+And then you take that result, we called it Q temp,
+and you multiply it again by the rotation quaternion.
+but this time the inverse of the original.
+So we're calling this result QResult.
+So that's QResult is equal to Q temp
+times Q RotationInverse.
+Take the IGA components out of the QResult
+and assign them to XYZ in a vector.
+So we'll call that VFinal.
+So a few notes on this whole thing.
+It's called a sandwich product
+because the vector is sandwiched
+on both sides by the quaternion.
+You're multiplying on the left and on the right, but the second multiplication you might
+be thinking since it's the inverse, it cancels out the first.
+It is not quite that simple.
+Quaternion multiplication isn't commutative, so in other words, AB does not equal to BA.
+What's happening on the right is that when you do a right multiplication versus a left
+multiplication, you get slightly different results.
+not too bad to work through though. So let's take a quick look. If you have some quaternion
+Q and you rotate at 90 degrees on one of the three axes, in this case we're going to rotate
+it on X. So the quaternion for a 90 degree rotation on X is 1, 0, 0, 0, or 0 plus I as
+0, j as 0, k. If you recall the section on complex numbers, this is going to look really
+familiar. And so we have some other quaternion q equals a plus bi plus cj plus dk. So we
+have i times a plus bi plus cj plus dk. And that ends up turning into ai plus bi squared
+plus cij plus dik. And then we use this handy table of those magical quaternion rules to
+turn ij and ik into k and negative j. So the final result is negative b plus ai minus
+dj plus ck. So you can kind of see that we got our rotation on the yz plane since the
+coefficients for j and k changed. If they were 1, 0 before, you'd end up with 0, 1. If they
+were 0, 1 before you'd end up with negative 1 and 0. So that's a 90 degree rotation.
+Really, really similar to the complex number examples that we were working through before
+when we multiplied by just i. But you also ended up rotating 90 degrees on Wx as well,
+which isn't cool. So now here's the same rotation applied on the right instead. So
+we've got A plus B i plus C j plus D k times i. And that turns into A i minus B plus C j
+i plus D k i. Again, we use our multiplication rules from the multiplication table and we
+get negative B plus A i plus D j minus C k. So if the y z plane or the C d components,
+If they were 1 and 0 before, they would be 0 and negative 1 now.
+And if they were 0, 1 before, they would be 1, 0 now.
+So again, this is a 90 degree rotation, but in the opposite direction.
+But the WX portion remained the same, it rotated the same way.
+So that sandwich product we saw earlier basically takes advantage of this property.
+If you were to multiply this way instead, multiplying on the right by the inverse quaternion, what
+would you end up with?
+So you go A plus B i plus C j plus D k times negative i, and that's equal to negative i
+plus B minus C j i plus D k i.
+And what you end up with is B minus A i minus D j plus C k.
+You ended up with a negative 90 degree rotation on WX, but a positive rotation on YZ.
+So what that means is that if you multiply by I on the left and then the inverse negative
+I on the right like this, I times quaternion times negative I, you end up with no change
+at all on wx and two rotations on yz. And if you really wanted to, you could work through
+it and you'd find the same thing would happen if you did all of that but rotating on another
+axis. Like let's say that you multiply by j or by k. So the upshot of all of this is
+that basically by multiplying on the left by the rotation and then on the right by the
+inverse rotation, you apply the rotation twice and cancel out any rotation in that fourth dimension,
+the w dimension. So then you just define your quaternion as half the rotation you want instead.
+And that's why you use coast data over two and sine theta over two. The quaternion is only built
+with half of the angle of rotation because when you actually apply it, it gets applied twice.
+So the rotation is in effect doubled when you use it.
+Lastly, we're going to talk about one of the things that makes Quaternions so awesome.
+And that's how nicely they can blend or interpolate.
+We haven't gotten to our chapter on interpolation yet, so let's just quickly talk about when you're interpolation.
+So if I have some value A and some other value B, we can pretend there's a point on a graph.
+So we've got A over here and B over here, and this is a bar graph, so these have some sort of height to each of them.
+Now if I were to ask you to find the value in the middle, how high would this bar be?
+That's a pretty straightforward calculation. It's the average of A and B, so the height is roughly here.
+And if we were to calculate the bars closer to A or B, again, this isn't such a difficult task either,
+ask either because there's in fact a very easy formula, a plus t times b minus a. This
+is a simple linear interpolation for alert function. So for a value of t equals 0, the
+function gives you back a, and for a value of t equals 1, the function gives you back
+b. And for values in between 0 and 1, the function smoothly returns a value between a
+and b. And this is insanely useful, which is why I dedicate an entire section to it.
+But for us, we'll talk specifically about vectors and directions.
+If you have a direction going off here, and that's vector A,
+and a vector going off in this direction over here, and that's B,
+you can linearly interpolate between the two vectors.
+The problem is, we'll just look at a couple points along this path.
+You can see that the vectors produced, they're not unit length.
+The original end points are, but the ones in the middle aren't.
+If you want to renormalize those vectors after interpolating, that might get you a bit of a better result, right?
+So we can visualize them renormalized, and yes, now they do kind of look better.
+Except that you'll notice that the space here in between these vectors and the space here in between these vectors, it's not even close.
+Or in other words, the angular velocity isn't constant.
+If you were to draw the unit circle on top of these vectors, it starts to make a lot more sense.
+You're trying to linearly interpolate along this line here, it cuts through the circle.
+But what you actually want to do is interpolate along the surface of the circle itself.
+In 2D, yeah, fine, it's actually really easy, you just interpolate the angle and then reconstruct the vector.
+But in 3D, this gets super difficult.
+And this is where quaternions come in. They actually have a really nice formula for doing side rotation.
+If linear interpolation between two quaternions looks like this,
+so you've got lurp of q1, q2, and t, that's equal to q1 plus t times q2 minus q1,
+then slurp looks like this. So slurp of q1, q2, and t is equal to q2 times q1 inverse raised to the power t times q1.
+And that raising to the power notation just means to take the fraction of the rotation of the quaternion.
+So the dead simplest way to do this is to convert the quaternion to axis angle format,
+scale the angular component, and then convert it back to a quaternion.
+The code might look something like this.
+So since to go from axis angle to quaternion is cos of theta over 2 and sine of theta over 2 times n,
+Then, cos of theta over 2 is equal to the w component.
+So the original angle theta is equal to a cos of q dot w times 2.
+And that's it.
+You scale the theta by t, so theta equals theta times t, and you can go back to quaternions
+now and just fill out the rest of the slurp equation from above.
+So that's a lot to cover.
+We kind of blew through quaternions and how they do rotations.
+Let's do a quick recap on what we learned this section.
+We talked about some of the different representations of rotations, such as rotation matrices and
+Euler angles, and kind of did a highlight on what they're good for and what they aren't.
+In general, you'll probably need to use all three, so it's important to understand in
+what situations you'll need one representation versus the next.
+For Euler angles, their advantage is simplicity.
+So often in situations where you're not rotating on many axes, or you just want to
+make the interface easy to understand, use these.
+So for example, in code, I might use them when I know that this needs to remain somewhat
+human readable to other engineers, or if I happen to know the specific use case only
+requires rotation on one or two axes.
+And any interface with designers or artists would probably warrant using other angles
+as well.
+An easy example is the first person shooter camera.
+You're only going to rotate on two axes.
+You're going to be able to look around, so rotation on XZ, or around the Y axis, and
+you're going to be able to look up and down, so rotation on YZ, or around the X axis.
+Keeping everything in Euler angles in this case would make my life significantly simpler.
+For matrices, these are basically required in game code, since interaction with the
+graphic system will need matrices. I also like to use them directly in code when I want
+to orient something easily to look at something else, for example a camera. I can orient it
+to look at another object trivially by just setting the basis factors. For quaternions,
+these will be useful in any situation where you need full freedom of rotation on any axis,
+think of a controller for a spaceship or something to that effect. Also anything that needs to
+take advantage of something like Slurp will need an internal representation in quaternions,
+an easy example being blending between skeletal animations.
+I'd avoid using them in any situation that's exposed directly to editing.
+Interfaces and such are always better off having simple, intuitive representations such
+as Euler angles.
+You can always convert to a quaternion later after loading the data.
+So we introduced quaternions, these magical new rotations, and how they kind of address
+the limitations of other representations that we covered.
+Recall that a quaternion is basically composed of a scalar or real part and a vector imaginary
+part.
+This is often written as A plus BI plus CJ plus DK.
+We talked a little bit about axis angle, and we can construct a quaternion pretty trivially
+from the axis angle representation by using cos of theta over 2, the scalar portion of
+the quaternion, and sine of theta over 2 times the axis or the vector portion. We also worked
+through multiplication, arriving at the formula for multiplying two quaternions. There's the
+identity quaternion, similar to the identity matrix, and the inverse of a quaternion is
+obtained by simply negating the vector component. Multiplying a quaternion by its inverse gets
+you the identity quaternion. You can transform vectors by promoting them to quaternions and
+performing a sandwich product. So Q times V times Q inverse. And we even dug a little
+bit into why this is necessary and how that half-angle thing came about. And we talked
+about one of the major advantages quaternions hold over other representations, which is slurp,
+or spherical linear interpolation, which is what enables you to do smooth and visually appealing
+interpolation between rotations. So that's nice. And as I mentioned, I don't have some secret
+sauce to visualizing these things. Most visualizations I've seen lean very heavily into the 4D hypersphere
+interpretation, which has really never helped me in the slightest and often just left me confused.
+Somebody taught me this very basic guide years ago, and you can get a slight feel for the orientation of a quaternion, just by using this sort of general guide.
+So if you plug one into each component of a quaternion, you can see what it does.
+So if I start with 1,000, we're using the vector representation.
+So this is i equals 1.
+This is 180 degree rotation on the x-axis.
+So if we go 0, 1, 0, 0, that's 180 degree rotation on the y-axis.
+And then 0, 0, 1, 0 is 180 degree rotation on the z-axis.
+And then finally, 0, 0, 0, 1 is facing directly forward. It is the identity quaternion.
+So for any given quaternion, the full rotation is going to be kind of like a weighted blend between those four poses.
+So, let's say that you have the quaternion 0.707, 0.000.707. Where's this pointing?
+Well, given that, it's actually not too bad. It looks like it's about equal parts, the
+first 180-degree rotation on the x-axis, and equal parts facing directly forward. 180-degree
+rotation is facing backwards along x, so this one should be facing down.
+But here's a slightly harder one, the quaternion 0.25, 0.25, 0.00, 0.936.
+And what is this facing?
+This is still mostly facing towards us, but with a slight rotation on X and Y, so facing
+down slightly and leaning slightly.
+Now unfortunately, this doesn't help you construct them quickly mentally in your head.
+But given a set of quaternion values, you should at least be able to get a sense of what is
+telling you. But like I said before, it's way more important to get a sense of what
+operations quaternions give you. Their advantage is over other representations. I have never
+once in my career needed to build a quaternion on the spot, so I really doubt you will either.

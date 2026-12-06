@@ -1,0 +1,26 @@
+Representing points in space is not only fundamental but essential in game development.
+Calculations involving movement, positions, velocities, and various other aspects of objects
+rely on the accurate representation of points.
+Whether it's tracking a player, controlling a spaceship, determining the location of power
+ups, or implementing dynamic camera movements, all of these tasks heavily rely on a solid
+understanding of representing points in 2D and 3D space. So you need to begin by having
+a solid understanding of exactly how to represent these things numerically, and not just represent
+them, mind you, but eventually the ability to manipulate these things mathematically,
+maybe as easily as you would with your own hands. In this section, we will be covering
+some foundational concepts to lay the groundwork for representing points in space.
+We'll start by introducing what's called the Cartesian Coordinate System, which serves
+as the basis for understanding how to represent points accurately in both two-dimensional and
+three-dimensional space.
+Building on the Cartesian Coordinate System, we'll explore operations that can be performed
+on these points.
+This includes addition, subtraction, and measuring distances between points in both
+2D and 3D space.
+These kind of operations are vital for tasks like calculating trajectories, determining
+object interactions, and implementing collision detection.
+Pretty much everything you want to be able to do if you're building games.
+By acquiring a solid understanding of representing and manipulating points in space, developers
+gain the ability to create immersive and dynamic game experiences.
+So let's start by diving into the Cartesian coordinate system and representation of points
+in space.
+And we'll explore the mathematical operations that bring them to life.
+Let's get started.

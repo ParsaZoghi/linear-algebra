@@ -1,0 +1,127 @@
+So the dot product is a super useful little tool for describing the relationship between two vectors with a single value
+And you can also scale vectors with a scalar value a single value like we did earlier
+There's another common operation in this sort of class of operations called the cross product
+Also, sometimes called the vector product and again very handy
+If you have two vectors and we'll just work in 2d because it's easy to visualize
+If you have two vectors and they're normalized, let's just work with normalized vectors.
+When you take the dot product of them, you'll get a scalar value that relates the angle
+between them.
+We already know from earlier that if they're perfectly aligned, you'll get one.
+And as you get more and more unaligned, you'll go towards zero.
+When you hit zero, the two vectors are completely perpendicular to each other.
+They're at a right angle to each other.
+As we saw earlier, in more formal terms, you'll hear that they're orthogonal.
+Let's talk about 3D now, but before we can do that, we need to actually cover some ground.
+So here's what we need to take a small tangent and talk about left and right-handed spaces.
+When you're talking about 3D coordinate systems, let's draw an X and a Y.
+So here we have 2D so far, and we're going to extend this into 3D.
+So we want to add a z-axis.
+But which way do we go?
+There's kind of two choices here, and both are equally valid.
+So we need a way of differentiating between them.
+Do we go in or out?
+The answer is, it depends.
+You could do either.
+Most game engines define how they do it.
+For example, if you're using 3.js, Z goes inwards towards us.
+In Unity, Z goes outwards, away from us.
+There's actually a super simple mnemonic to remember this.
+Unity is something called left-handed.
+It uses left-handed coordinates.
+So if the x-axis goes along your thumb,
+and the y-axis goes along your index finger,
+The Z axis goes along your middle finger, outwards.
+Similarly for right-handed coordinate systems, which is what 3.js uses, you hold up your right
+hand instead.
+The thumb is X pointing to your right, the index is Y, and your middle finger now points
+towards you.
+In three dimensions, the cross product takes two vectors that aren't aligned, i.e. don't
+have the exact same direction, and it gives you back a vector that's perpendicular to
+both of them.
+So let's take a look at a visual example.
+Let's say that we have two vectors here, and this is now a three-dimensional space.
+If you have these vectors A and B, A is the blue pen and B is the red pen, and the cross
+product will generate the green pen, which is at a right angle to both A and B.
+Now an important distinction here, notice that I didn't say that A and B are right angles
+to each other.
+They're not, they don't have to be.
+The final generated vector, the green one, is at a right angle to both A and B, its orthogonals
+A and B.
+And the order of the parameters to the cross product matters.
+The order that you pass things into the cross product function.
+Because if you flip the order of A and B, the resultant green vector would point down
+instead. So this has another handy sort of hand-based rule. As a general rule, you can
+use your right hand. The A vector goes along your index finger, the B vector goes along
+your middle finger, and the result is your thumb. And this is how you calculate it. A
+plus b is equal to a dot y times b dot z minus a dot z times b dot y.
+a dot z times b dot x minus a dot x times b dot z and a dot x times b dot y minus a dot y
+times b dot x.
+So we can confirm our rule from above by just plugging in some values for a and b and computing
+the product.
+So let's say that we have a equals one zero zero and b is equal to zero one zero.
+That's the x and y axis.
+Then in theory, even our trick using our hand, the result should be zero zero one.
+So the result of a cross b is equal to zero minus zero zero minus zero one minus zero
+and that gives you zero zero one.
+So yay, that worked out perfectly.
+And that's not all that the cross product gets you.
+Taking the cross product of two vectors does yield another vector that's orthogonal to the first two.
+And in our examples we happen to be using normalized vectors.
+But another interesting feature of the cross product is as follows.
+You've cut these two vectors, A and B, and they form an angle between them, but they also form a parallelogram.
+If you take A and B as the sides of a parallelogram, you can form this parallelogram pictured
+here, and the magnitude of the cross product is equal to the area of that parallelogram.
+I'm saying parallelogram a lot.
+So basically, the cross product gives you the area of the parallelogram, and so then if
+you just wanted the area of this triangle, bordered by these two vectors, it's half the
+magnitude of the cross product. Now, memorizing the cross product, especially the implementation
+isn't necessary. As I've shown you before, virtually any game development environment
+will be including it in whatever vector library they've got. Almost guaranteed. A quick look
+at 3.js and we see their vector 3 library has a function cross vectors which computes the cross
+product. Unity of course has its own vector class and their cross product is called cross.
+Gdou engine, which is getting more and more popular these days, and you can see that they
+also have a Vector3 class with a cross product.
+And shader languages have these kind of vector functions built right into the language, so
+GLSL for example has a cross product function called cross.
+The point being, whatever language environment you happen to be in, it's extremely likely
+that there's already an existing math library.
+So it's more important for you to focus on what exactly these functions like the cross
+product, or any of the other ones that I've mentioned, what they give you and how you can
+use it.
+So what can the cross product be used for?
+Well think about what the cross product fundamentally gives you.
+Given two vectors, A and B, it returns a third vector which is orthogonal to the other two,
+the magnitude of that return vector is the area of the parallelogram formed by the vectors
+A and B. First off, let's say that you're generating some geometry for your scene, and
+you need to generate normal so that you can apply lighting. Normals, in case you're not
+familiar, are vectors that are perpendicular to the surface of the mesh. Typically you'd
+use the cross-product to do this, so you've got the two edges of the triangle and you generate
+a normal. And that works great. Although this is really interesting, think about this situation
+where you have, let's say that you're generating normals for each vertex. Normally, the way
+you do this is you generate normals for each face that you've protected a part of, and
+then you average them together. But what if one faces dramatically larger than the others?
+Do you really want it to get equal weighting with the smaller faces? Probably not. So in
+In this case, you can use the unnormalized vectors forming each triangle,
+compute the cross products, average them all together, and then normalize,
+giving you a normal which is biased towards the larger contributions.
+So just to recap what we've learned here, we've been covering the cross product,
+sometimes referred to as the vector product.
+And the cross product is an operation that takes two vectors,
+calculates two things, given these vectors.
+The first is that it calculates a new third vector, which is orthogonal to the first two.
+It also captures the area of the parallelogram formed by those two vectors in the magnitude
+of the third vector.
+We also touched on left-handed versus right-handed coordinate systems and a helpful mnemonic
+to help remember these.
+Take either hand and point your thumb to the right and your index finger up.
+If you're using your left hand, the middle finger will face away from you.
+So this is a left-handed coordinate system, like unity and unreal use.
+Your right hand, the middle finger will face towards you, indicating a right-handed coordinate
+system, like 3.js uses.
+And the other hand-based mnemonic, if you want to know what the result of a cross-product
+will be, you can use your right hand.
+The A vector goes along your index finger, the B vector goes along your middle finger,
+and the result is your thumb.
+So that's the cross product, a powerful tool in your toolbox that you'll almost certainly
+run across and apply during game development.
+Let's cover it with some homework.

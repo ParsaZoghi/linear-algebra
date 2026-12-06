@@ -1,0 +1,121 @@
+In this section, we'll delve into the concepts of addition and subtraction using points and vectors.
+We've already learned about the distinction between points, which represents locations in space,
+like your home address and that kind of thing, and vectors, which represent directions and magnitudes.
+Now we'll explore how these concepts can be applied to perform calculations that combine both points and vectors.
+Before moving on to two dimensions, let's quickly touch on the subject of doing simple addition and subtraction using points and vectors.
+When you're looking at your number line here, let's just draw a new number line and fill it out a bit.
+So you've got your number line and we'll just put some tick marks along it.
+Here's the origin and we'll specify a point P1.
+Going back to our thermometer example, if this point P1 were to represent the current
+temperature, let's say that it's maybe 10 degrees outside, and let's say that on the
+news we see that it's going to be 5 degrees warmer later in the afternoon.
+I live in Canada, so we're going to be using these kind of cold temperatures a lot.
+The question we want to solve then, or this basically what we want to figure out, is
+how do you determine what the temperature will be later in the afternoon?
+So in reality, this is a pretty straightforward calculation.
+I mean, you don't really need advanced mathematics to solve it.
+It's 10 degrees now, it's going to be 5 degrees warmer, so that's 10 plus 5,
+and it'll be 15 degrees this afternoon.
+But let's look at this from the point of view of points and vectors.
+Mathematically, we can treat this as the addition of a point
+and a vector. So the temperature is in essence a one-dimensional point at coordinate 10 representing
+an initial temperature of 10 degrees. And the change in temperature is going to be plus
+5 degrees. Or in other words, we'll have a vector of positive 5. So the temperature later
+in the afternoon is in fact the addition of a point and a direction and a magnitude of
+vector. In this case, t underscore initial equals 10 and t underscore afternoon is equal
+to five. And so t underscore initial plus t underscore afternoon is equal to 15. So that's
+a point in a vector, but you can also add vectors together. So let's go again with the
+temperature. Suppose that the temperature right now is 10 degrees, and it's going to
+be 5 degrees warmer in the afternoon. But then as evening sets as it normally does, it'll
+drop 2 degrees after that going into the evening. So what's the final temperature? So you have
+your initial point, which is t underscore initial, and that's 10. And then you have your
+vector, which has the direction and the magnitude, and we're going to call that t underscore
+afternoon change, which is positive 5. And you have your second vector now, t underscore
+evening change, and that's going to be negative 2. The final equation is therefore t underscore
+initial plus t underscore afternoon change plus t underscore evening change, which is
+10 plus 5 plus negative 2, which is 13. Now nothing here is really blowing your socks
+off right now. But the interesting thing to note here is that you can accumulate the two
+vectors into a single vector. So instead of t underscore initial plus t underscore afternoon
+change plus t underscore evening change, you could say do t underscore initial plus in
+in brackets t underscore afternoon change plus t underscore evening change. Or in other
+words that t underscore initial plus t underscore total. Now t underscore total is equal to t
+underscore afternoon change plus t underscore evening change, which if we use our numbers
+from earlier, that's positive five plus negative two is equal to positive three. So what we've
+done here is we've collapsed the two vectors into a single vector. And more interestingly,
+The order in which we perform these operations, these additions, and the way that we decide
+to group them doesn't actually matter.
+So if we go t underscore initial plus t underscore evening change plus t underscore afternoon change,
+that'll end up being 10 plus negative 2 plus 5 is equal to 13.
+the exact same answer.
+You can even confirm this visually using the number line.
+So draw a number line again and we can populate it with numbers or maybe just kind of leave
+it general with no numbers.
+It doesn't really matter.
+Let's draw a vector so it's positive five.
+That means it goes from the origin to the right five.
+And then the second vector was negative two.
+So from the origin it would go left too, but if you started the tip of the first one
+and you go back, get a total vector of positive 3.
+If we do this the other way around, we can start with negative 2.
+So at the origin you go left 2.
+And now you can apply your new vector from there.
+So starting at the tip of negative 2, you go to the right 5 spots to end up with an
+overall vector of positive 3.
+So what we've touched on, albeit extremely briefly, is an interesting mathematical concept,
+the concepts of associativity and commutativity.
+And I'll attach a quick explanation of what both of these are following this section.
+Before wrapping up, let's talk about subtraction since we've covered addition.
+We've already got an idea of what vectors are.
+They represent direction and magnitude.
+If we go back to our thermometer example, vectors represent temperature changes.
+For example, if the temperature is increasing, the vector would indicate a positive change.
+While a decreasing temperature would be represented by a negative change.
+So using this example, vector subtraction can be understood as determining the temperature
+change between 2 points on the thermometer.
+Let's say that you had two positions on the thermometer, position A and position B.
+Vector subtraction would help us find the temperature change from position A to position
+B.
+To visualize this, imagine the temperature on the thermometer is currently reading 10 degrees.
+called it position A or point A or whatever you're comfortable with. Now imagine looking
+ahead to position B on the thermometer. Let's say that's 25 degrees. The vector representing
+the temperature change from A to B would be the difference between the temperature
+at position B and the temperature at position A. So that would be B minus A and that's
+equal to 25 minus 10, and so that equals 15. By subtracting the temperature value at position
+A from the temperature value at position B, we can find the magnitude and the direction
+of the temperature change between the two points. This resulting vector represents the
+change in temperature as you move from position A to position B. So in terms of the thermometer,
+subtraction helps us determine the temperature differences between two points. It takes into
+account the initial temperature at position A and calculates the change needed to reach
+the temperature at position B. So in general, subtracting one point from another point will
+yield a vector, which represents the change between two points. Or another way to think
+about this is, it determines the change needed to reach position B from position A.
+With the temperature example, the current temperature being 10 degrees, you need an increase of 15 degrees in order to reach 25 degrees.
+And although the math is really, really simple, it should be very straightforward at this point.
+It's mostly the concepts here that you want to be able to distinguish between the idea of a position and the idea of a change,
+because we'll be able to use that later for calculating things like movement.
+Right now, the math to do these things is trivial.
+It's super easy to do with just basic addition of subtraction.
+Although that will change slightly as we move into higher dimensions.
+What won't change is the concepts.
+The same things that you can do here on this one dimensional number line.
+They'll be the same way that you do things in two dimensions or three dimensions later.
+If I want to find the halfway point between two positions, P1 and P2.
+Now on the number line, this is pretty straightforward.
+Let's say that P1 is at 8 and P2 is at 16.
+What's the halfway point between them?
+I mean, there's a bunch of ways to do this, mathematically or not, even just by drawing
+and counting.
+I mean, a simple glance at the picture will show you that the middle point is 12.
+But for example, a way using mostly what we've learned up until this point is to calculate
+say the director of P1 to P2, which would be positive 8, then cut that in half by dividing
+by 2 and T get positive 4, and so the final halfway point is P1 plus positive 4, which is
+12. The general way to do this is in reality something like P1 plus P2 divided by 2. So
+in our case that gives us an answer of 12. And funnily enough, once we go into higher dimensions,
+the same equation, even in three dimensions, will hold up just fine.
+The actual underlying math will shift a bit, but as I said, the concepts will remain exactly
+the same.
+Understanding addition and subtraction using points and vectors allows us to manipulate
+and combine positions and directions effectively.
+Whether we're dealing with one dimensional or higher dimensional spaces, the fundamental
+concepts that we've been exploring here. They provide a solid foundation for basically all
+the further kind of mathematical operations that you need to do in game development.

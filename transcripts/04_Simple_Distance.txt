@@ -1,0 +1,31 @@
+The interesting thing about using a one-dimensional number line is that it provides us with a clear visualization of various operations
+without the messiness or complexity of higher dimensions.
+So let's consider two points on the number line, one at five and the other at nine.
+Now, we want to determine the distance between these two points.
+In other words, how far apart are these two points?
+It shouldn't come as too much of a surprise, but the distance between them is 4.
+There's 4 units of distance between these points, and that calculation is 9-5 equals 4.
+There's a tiny bit of a gacha here though.
+Obviously, I chose the bigger number to go first, otherwise if we did 5-9, we'd end
+up with negative 4, which doesn't make much sense.
+To better illustrate this concept, let's take a real world example and imagine the points
+on the number line as markers indicating kilometers on a highway.
+Americans can imagine them as miles instead.
+Now suppose one marker is placed at kilometer 5 and another marker is located at kilometer
+9.
+The question is then how far apart are these markers?
+Same question.
+Does it matter if we switch the order of the question?
+The first marker is now number 9 and the second marker is number 5.
+The markers are still 4 kilometers apart, either way.
+Which is the point.
+The distance between them doesn't change.
+It doesn't somehow go negative, it's always positive.
+The distance is actually the absolute value of 1 minus the other.
+In the case of our number line, the actual distance between the markers can be calculated
+using the absolute value function. Therefore, the distance is abs of 5 minus 9 equals 4.
+In general, to find the distance between any two points on the line, we can use the formula
+abs of E2 minus P1. Understanding how to calculate distances on the number line allows us to
+do things like determine spatial relationships, measure intervals, and analyze positions effectively.
+knowledge kind of serves as a foundation for more complex operations later, especially once
+we hit multi-dimensional spaces.

@@ -1,0 +1,45 @@
+So we touched briefly on these ideas in the previous section when we were talking about vector addition and how you can change the order of things.
+Let's quickly expand on what I meant.
+So vector addition is both associative and commutative.
+And let's explore what that means exactly.
+First, let's talk about the associativity of vector addition.
+associativity means that the grouping of vectors being added together does not affect the result.
+In other words, if we have three vectors, what's called them A, B, and C, the result of adding them together will be the same, regardless of how we're grouped.
+Mathematically, for vectors A, B, and C, the associativity property can be expressed like this.
+We've got bracket A plus B plus C is equal to A plus bracket B plus C.
+Let's look at a super easy example.
+So if I have three numbers, A, B and C, and we can assign values to these if we want,
+one, two and three.
+So A plus B plus C, addition is associative.
+It doesn't matter what grouping you do this in, you can confirm this yourself.
+If we perform the operation A plus B plus C, we first add A and B and we'll get the, we'll
+get like an intermediate result.
+Then we add C to this intermediate result.
+If we were using the values that I talked about earlier, then sort of A plus B is 1 plus 2
+and that's 3 and then 3 plus 3 is equal to 6.
+Alternatively, we can rearrange the order and perform a plus bracket b plus c, where we
+add vectors b and c first, and then we add vector a to the resulting sum.
+And what you'll notice is despite the different grouping, both calculations ended up being exactly
+the same.
+You've got 1 plus 2 plus 3, and 2 plus 3 is equal to 5, so 1 plus 5 is equal to 6.
+Now let's explore the commutativity of vector addition.
+Immutativity, that's really hard to say, means that the order in which vectors are added doesn't
+affect the result.
+In other words, if we swap the order of vectors when adding together, the outcome remains the
+same.
+Mathematically for vectors A and B, the commutativity property can be expressed as A plus B is the
+same or is equal to b plus a. Looking at a number line, we can confirm this visually.
+Let's assign actual values to a and b. So let's say that a is equal to 2 and b is equal to negative
+1. So we do a plus b. On the number line, we move to the right 2 and then to the left
+1, giving a final overall vector of 1. If we do this backwards, b plus a, then we start
+with b moving one unit to the left, followed by a, that gives us two units to the right,
+giving us our overall final vector of 1, which matches the first calculation.
+We've kind of demonstrated here that vector addition is commutative.
+The order doesn't matter at all.
+Another interesting thing here is that vector subtraction is not associative or commutative.
+So these properties, associativity and cumulative activity are super useful in game development,
+because what they allow you to do later, especially, is that they'll allow you to simplify
+and optimize calculations that involve multiple values.
+That kind of means that you can take, like say, multiple direction vectors and you can
+collapse them down into a single one.
+Because basically, you're free to rearrange things without changing the outcome.

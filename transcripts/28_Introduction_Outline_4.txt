@@ -1,0 +1,36 @@
+Now we're venturing into the exciting realm of actual game development specific topics,
+moving away from the foundational mathematical concepts and basics.
+Before we move on to more challenging subjects, let's talk about logical operators and related
+concepts, sort of as a warmup for later chapters.
+While this section may seem relatively basic, it serves as a crucial foundation for the upcoming
+chapters. So if you're already familiar with logical operators, feel free to skip ahead.
+However, for those who are new to this topic or just need a refresher, this section will
+prove pretty important. Conditional expressions are pretty much indispensable in game development,
+allowing you to dynamically alter the flow of your code based on varying situations and
+conditions. That is to say, you'll need to change the flow of your code depending on
+different situations. I shouldn't say just game development, pretty sure every programmer needs
+to do this, but you're going to run into this style of bit manipulation and logical operator usage
+a lot in game code. Logical operators are the building blocks of conditional expressions.
+They allow you to combine and evaluate multiple conditions to determine the overall outcome.
+The most commonly used logical operators are AND or and NOT.
+These operators help you create complex conditions by combining simpler ones.
+For example, let's say that you're developing a game where a character can only open a lock
+door if they have both the key and the sufficient level of strength.
+In this scenario, you would use the AND logical operator to check if both conditions are met.
+player possesses the key and their strength level is high enough.
+If both conditions are true, the door will open, otherwise it remains locked.
+Understanding those kind of unlocks a common pattern in game code, bit flags.
+While logical operators themselves might seem relatively straightforward, using bit flags
+to handle complex conditions in games is a technique that may not be immediately obvious.
+It flags involve representing each individual condition or state as a single bit within
+an integer variable.
+By assigning a specific meaning to each bit, you can combine and manipulate these flags
+using logical operators.
+This approach provides an efficient and concise way to handle multiple conditions within a
+single variable.
+And the reason behind this is relatively simple.
+You can pack a lot of information into a compact representation.
+With a single variable, you can encode and say store numerous states or conditions, effectively
+optimizing memory usage and simplifying your code at the same time.
+Anyway, to do this, you need to understand logical operators first, and from there we're
+going to move on to an extremely common way to use logical operators in games, with bitfags.

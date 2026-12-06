@@ -1,0 +1,75 @@
+So, in this section, we're going to be exploring and understanding the Cartesian coordinate
+system, a fundamental concept in mathematics and game development.
+In Game Dev, in general, representing positions in space accurately is crucial for creating
+immersive and dynamic experiences, whether it's tracking a player's movement, controlling
+objects or implementing realistic physics, understanding how to represent and manipulate
+points in space is pretty important. It's pretty hard to get pretty much anything done
+in game development without a solid understanding of this. We'll start by visualizing a simple
+number line and gradually expand our understanding to encompass one-dimensional space. By grasping
+the concepts of the number line, origin, and axis, we'll gain a solid foundation for
+representing position. Throughout this section, I'll be using real-world applications of the
+Cartesian coordinate system, connecting these theoretical concepts to practical scenarios.
+It's always better to ground this stuff in reality, and stuff you know. From thermometers
+and temperature to distance measurements, we'll discover how the Cartesian coordinate
+system extends beyond game development and kinda, you use it in your everyday life. It kind
+permeates everything you do. By the end of this section, you should have a firm grasp of the
+fundamentals of the Cartesian coordinate system in one-dimensional space. If you don't know what
+that means, you will by the end. We're going to go ahead and look at representing positions on the
+number line. And this will give us kind of a gentle introduction, and it'll pave the way for a more
+advanced concepts in multi-dimensional space later. So the Cartesian coordinate system is
+really it's just a way of representing positions in space by a set of numbers.
+The simplest and easiest way to kind of get this started is by looking at what's
+called a number line. So if we have a number line here we'll draw this out.
+So starting from the center and going to the right and what I'm gonna do is I'm
+gonna draw in some numbers here. So you've got 0, 1, 2, 3,
+Well, everyone here knows how to count.
+And obviously if we were to go to the left, we'd see a similar decreasing set of numbers,
+so negative 1, negative 2, negative 3, and so on.
+Now I'm just labeling this with integer values, but we're not restricted to the set of integer
+values.
+Any value in between any of these can also exist.
+So let's say here between zero and one, that would be halfway 0.5, right?
+0.5 is halfway between zero and one.
+And really any fractional value we want exists on this line.
+So you just have to imagine that all the numbers are here.
+I'm just not going to take the time to write them all out because, well, that just isn't
+possible, but they exist.
+That's the point really.
+In the real world, we encounter practical applications of the number line concept all
+the time.
+For instance, a thermometer could be used as an example.
+At the point marks zero on the thermometer, water freezes if you're using Celsius.
+I'm not super familiar with Fahrenheit, despite having lived for a couple years in the United
+States.
+I just vaguely know that zero Fahrenheit is actually super cold.
+But that doesn't matter, we're just going to stick with Celsius.
+Anyway, let's move on.
+So let's agree on some naming here to start.
+Let's establish some common terminology.
+The middle point on the number line, where it all begins, is known as the origin.
+It serves as the starting point for our coordinate system.
+The line itself is called an axis.
+In this case, we've only got the one axis.
+And as you may have guessed at this point that we are in fact representing one-dimensional
+space. Consider selecting any point along this line. Let's say that we choose a position
+where the number on the axis is 5. In one dimensional space, the coordinate of this point
+is simply 5. Hence, our position vector is represented by the value 5. So a little tip
+before we move on, in game development, the terms point, position, and position vector
+are often used interchangeably to refer to the same concept, a position vector.
+It's really important to understand this to avoid confusion and effectively be able to
+work with other people.
+So if you're on Reddit or you're looking at a different library, they're going to refer
+to them in different ways, but they all mean the same thing.
+In general, the underlying concept remains pretty much the same.
+position vector represents a point in the game world that will eventually let us do things like
+define the location of game entities, calculate distances, or perform various operations.
+So just keep that in mind as you go forward, you'll encounter those terms frequently.
+Remember that regardless of whichever term I use, I'll try to be consistent, but point, position,
+and position vector, they all refer to the same fundamental concept, the same idea.
+the representation of a specific location
+in the sort of virtual space of the world.
+So that about wraps up this section.
+There's nothing really tricky going on here,
+and I'll pause temporarily to give you some time
+to answer the following homework questions
+to help solidify your understanding.
