@@ -11,6 +11,7 @@ Exits non-zero if verification fails.
 from __future__ import annotations
 
 import math
+import os
 import re
 import sys
 from itertools import combinations
@@ -38,11 +39,37 @@ ROOT = Path(__file__).resolve().parent
 OUTLINE = ROOT / "notes" / "slide_outline.md"
 FIG_DIR = ROOT / "figures"
 OUT = ROOT / "linear_algebra_in_gamedev.pptx"
-FONT_DIR = Path("/Applications/Microsoft PowerPoint.app/Contents/Resources/DFonts")
 FONT_FILES = {
     ("Calibri", False): "Calibri.ttf", ("Calibri", True): "Calibrib.ttf",
     ("Consolas", False): "Consola.ttf", ("Consolas", True): "Consolab.ttf",
 }
+# Where Calibri/Consolas usually live; LA_FONT_DIR overrides. Used for figure text and for
+# measuring slide text during verification.
+FONT_SEARCH_DIRS = [
+    os.environ.get("LA_FONT_DIR", ""),
+    "/Applications/Microsoft PowerPoint.app/Contents/Resources/DFonts",  # macOS + Office
+    "/Library/Fonts", "~/Library/Fonts",                                 # macOS
+    "C:/Windows/Fonts", "~/AppData/Local/Microsoft/Windows/Fonts",       # Windows
+    "~/.local/share/fonts", "~/.fonts", "/usr/share/fonts",              # Linux
+]
+
+
+def find_fonts() -> dict:
+    """Map (family, bold) -> font file path, matching file names case-insensitively."""
+    wanted = {f.lower(): key for key, f in FONT_FILES.items()}
+    found: dict = {}
+    for d in FONT_SEARCH_DIRS:
+        root = Path(d).expanduser() if d else None
+        if not root or not root.is_dir():
+            continue
+        for path in root.rglob("*"):
+            key = wanted.get(path.name.lower())
+            if key and key not in found:
+                found[key] = path
+    return found
+
+
+FONTS = find_fonts()
 
 C = dict(bg="0F172A", panel="1E293B", panel2="172036", border="334155", text="E2E8F0",
          muted="94A3B8", cyan="22D3EE", amber="FBBF24", rose="FB7185", green="34D399",
@@ -82,11 +109,10 @@ def parse_outline(path: Path) -> list[dict]:
 
 # ----------------------------------------------------------------------------- figures
 def setup_matplotlib() -> None:
-    for f in FONT_FILES.values():
-        if (FONT_DIR / f).exists():
-            font_manager.fontManager.addfont(str(FONT_DIR / f))
+    for path in FONTS.values():
+        font_manager.fontManager.addfont(str(path))
     plt.rcParams.update({
-        "font.family": BODY if (FONT_DIR / "Calibri.ttf").exists() else "DejaVu Sans",
+        "font.family": BODY if (BODY, False) in FONTS else "DejaVu Sans",
         "mathtext.fontset": "dejavusans", "text.color": hx("text"), "font.size": 12,
     })
 
@@ -750,7 +776,7 @@ _cmaps: dict = {}
 def font_for(name: str, bold: bool, size_pt: float):
     key = (name, bool(bold), size_pt)
     if key not in _font_cache:
-        path = FONT_DIR / FONT_FILES[(name, bool(bold))]
+        path = FONTS[(name, bool(bold))]
         _font_cache[key] = ImageFont.truetype(str(path), size=max(1, round(size_pt * 10)))
     return _font_cache[key]
 
@@ -758,7 +784,7 @@ def font_for(name: str, bold: bool, size_pt: float):
 def missing_glyphs(name: str, bold: bool, text: str) -> set[str]:
     key = (name, bool(bold))
     if key not in _cmaps:
-        _cmaps[key] = set(TTFont(str(FONT_DIR / FONT_FILES[key]))["cmap"].getBestCmap())
+        _cmaps[key] = set(TTFont(str(FONTS[key]))["cmap"].getBestCmap())
     return {ch for ch in text if not ch.isspace() and ord(ch) not in _cmaps[key]}
 
 
@@ -819,6 +845,11 @@ def verify(path: Path, expected: list[dict]) -> bool:
         issues.append(f"slide count {n} not in 12-14")
     if n != len(expected):
         issues.append(f"slide count {n} != outline {len(expected)}")
+    measure = all(key in FONTS for key in FONT_FILES)
+    if not measure:
+        missing = sorted(FONT_FILES[k] for k in FONT_FILES if k not in FONTS)
+        print(f"  WARNING: fonts not found ({', '.join(missing)}); skipping text-fit and glyph "
+              "checks. Set LA_FONT_DIR to a folder containing them to enable these checks.")
     margin = Inches(0.25)
     for i, slide in enumerate(prs.slides, 1):
         shapes = list(slide.shapes)
@@ -828,10 +859,10 @@ def verify(path: Path, expected: list[dict]) -> bool:
             if sh.left < margin or sh.top < margin or sh.left + sh.width > W - margin \
                     or sh.top + sh.height > H - margin:
                 issues.append(f"{where}: outside safe area")
-            if sh.has_text_frame and sh.text_frame.text.strip():
+            if measure and sh.has_text_frame and sh.text_frame.text.strip():
                 need, have = check_text_frame(sh.text_frame, sh.width, sh.height, issues, where)
                 tight = max(tight, need / have if have else 0)
-            if sh.has_table:
+            if measure and sh.has_table:
                 tbl = sh.table
                 for r, row in enumerate(tbl.rows):
                     for c, cell in enumerate(row.cells):

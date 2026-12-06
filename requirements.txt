@@ -1,0 +1,12 @@
+# Dependencies for build_presentation.py (tested with Python 3.12).
+# Install: python -m pip install -r requirements.txt
+python-pptx==1.0.2
+matplotlib==3.11.2
+numpy==2.5.5
+pillow==13.0.0
+lxml==6.2.1
+fonttools==4.69.1
+
+# Only needed to re-run extract_transcripts.py (not needed to rebuild the deck):
+#   faster-whisper==1.2.1
+#   av==15.1.0   # newer PyAV breaks faster-whisper 1.2.1's audio decoding
