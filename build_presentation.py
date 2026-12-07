@@ -4,16 +4,18 @@
 2. Render diagrams with matplotlib as transparent PNGs in figures/.
 3. Build a 16:9 dark-slate deck with python-pptx.
 4. Verify the saved file: slide count, shapes inside the slide, no overlapping
-   shapes, text fits its box (measured with the real Calibri/Consolas metrics),
+   shapes, text fits its box (measured with the selected fonts),
    every glyph exists in its font, and speaker notes are 100-130 words.
-Exits non-zero if verification fails.
+Exits non-zero if verification fails. Use --help for direction, outline, and font options.
 """
 from __future__ import annotations
 
+import argparse
 import math
 import os
 import re
 import sys
+import unicodedata
 from itertools import combinations
 from pathlib import Path
 
@@ -39,43 +41,45 @@ ROOT = Path(__file__).resolve().parent
 OUTLINE = ROOT / "notes" / "slide_outline.md"
 FIG_DIR = ROOT / "figures"
 OUT = ROOT / "linear_algebra_in_gamedev.pptx"
-FONT_FILES = {
-    ("Calibri", False): "Calibri.ttf", ("Calibri", True): "Calibrib.ttf",
-    ("Consolas", False): "Consola.ttf", ("Consolas", True): "Consolab.ttf",
-}
-# Where Calibri/Consolas usually live; LA_FONT_DIR overrides. Used for figure text and for
-# measuring slide text during verification.
-FONT_SEARCH_DIRS = [
-    os.environ.get("LA_FONT_DIR", ""),
-    "/Applications/Microsoft PowerPoint.app/Contents/Resources/DFonts",  # macOS + Office
-    "/Library/Fonts", "~/Library/Fonts",                                 # macOS
-    "C:/Windows/Fonts", "~/AppData/Local/Microsoft/Windows/Fonts",       # Windows
-    "~/.local/share/fonts", "~/.fonts", "/usr/share/fonts",              # Linux
-]
+# Defaults for English; main() selects Persian-friendly defaults for an RTL build.
+BODY, MONO = "Calibri", "Consolas"
+RTL = False
+PERSIAN = False
+FONTS: dict = {}
 
 
-def find_fonts() -> dict:
-    """Map (family, bold) -> font file path, matching file names case-insensitively."""
-    wanted = {f.lower(): key for key, f in FONT_FILES.items()}
-    found: dict = {}
-    for d in FONT_SEARCH_DIRS:
-        root = Path(d).expanduser() if d else None
-        if not root or not root.is_dir():
-            continue
-        for path in root.rglob("*"):
-            key = wanted.get(path.name.lower())
-            if key and key not in found:
-                found[key] = path
+def find_fonts(families, font_dir=None) -> dict:
+    """Resolve actual regular/bold files by family, not by a guessed filename."""
+    fm = font_manager.fontManager
+    # Office's private macOS fonts aren't necessarily visible to the system font manager.
+    dirs = [Path('/Applications/Microsoft PowerPoint.app/Contents/Resources/DFonts')]
+    if font_dir:
+        font_dir = Path(font_dir).expanduser().resolve()
+        if not font_dir.is_dir():
+            raise ValueError(f'Font directory does not exist: {font_dir}')
+        dirs.append(font_dir)
+    for folder in dirs:
+        if folder.is_dir():
+            for path in font_manager.findSystemFonts(fontpaths=[str(folder)]):
+                fm.addfont(path)
+    found = {}
+    for name in set(families):
+        for bold in (False, True):
+            prop = font_manager.FontProperties(family=[name], weight='bold' if bold else 'normal')
+            # Prefer the user's files; otherwise look among all registered/system fonts.
+            for folder in ([font_dir, None] if font_dir else [None]):
+                try:
+                    found[name, bold] = Path(fm.findfont(prop, directory=folder,
+                                                        fallback_to_default=False))
+                    break
+                except ValueError:
+                    continue
     return found
-
-
-FONTS = find_fonts()
 
 C = dict(bg="0F172A", panel="1E293B", panel2="172036", border="334155", text="E2E8F0",
          muted="94A3B8", cyan="22D3EE", amber="FBBF24", rose="FB7185", green="34D399",
          violet="A78BFA")
 SLIDE_W, SLIDE_H = 13.333, 7.5
-BODY, MONO = "Calibri", "Consolas"
 NO_STYLE_NO_GRID = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}"
 
 
@@ -109,8 +113,6 @@ def parse_outline(path: Path) -> list[dict]:
 
 # ----------------------------------------------------------------------------- figures
 def setup_matplotlib() -> None:
-    for path in FONTS.values():
-        font_manager.fontManager.addfont(str(path))
     plt.rcParams.update({
         "font.family": BODY if (BODY, False) in FONTS else "DejaVu Sans",
         "mathtext.fontset": "dejavusans", "text.color": hx("text"), "font.size": 12,
@@ -543,9 +545,65 @@ def add_text(slide, x, y, w, h, name, paras, **kw):
     return shape
 
 
+def has_rtl(text):
+    return any(unicodedata.bidirectional(ch) in ('R', 'AL') for ch in text)
+
+
+# Keep inline Latin identifiers, coordinates and equations in one logical LTR run.
+# Spaces/punctuation outside these spans belong to the surrounding Persian prose.
+_LATIN_TOKEN = r"[A-Za-z0-9\u00c0-\u02ff\u0300-\u036f\u0370-\u03ff+*/=.,()\[\]<>_⁰-⁹−–·×′‖√≥≤≈²³°½-]+"
+_INLINE_LTR = re.compile(rf"{_LATIN_TOKEN}(?: +{_LATIN_TOKEN})*")
+
+
+def bidi_spans(text, rtl):
+    if not rtl:
+        yield text, False
+        return
+    start = 0
+    for m in _INLINE_LTR.finditer(text):
+        if not any(ch.isalnum() for ch in m[0]):
+            continue
+        if start < m.start():
+            yield text[start:m.start()], True
+        yield m[0], False
+        start = m.end()
+    if start < len(text):
+        yield text[start:], True
+
+
+def paragraph_direction(p, text, align=PP_ALIGN.LEFT):
+    rtl = RTL and has_rtl(text)
+    p._p.get_or_add_pPr().set('rtl', '1' if rtl else '0')
+    # Mirror start/end alignment, not centred text or the contents of an equation.
+    p.alignment = ({PP_ALIGN.LEFT: PP_ALIGN.RIGHT, PP_ALIGN.RIGHT: PP_ALIGN.LEFT}.get(align, align)
+                   if RTL else align)
+    return rtl
+
+
+def text_runs(p, text, family, rtl):
+    for content, complex_script in bidi_spans(text, rtl):
+        run = p.add_run()
+        run.text = content  # logical Unicode order; no reversal or presentation-form glyphs
+        run.font.name = BODY if complex_script else family
+        pr = run._r.get_or_add_rPr()
+        pr.set('lang', 'fa-IR' if complex_script else 'en-US')
+        etree.SubElement(pr, qn('a:cs')).set('typeface', BODY)
+        etree.SubElement(pr, qn('a:rtl')).set('val', '1' if complex_script else '0')
+        yield run, complex_script
+
+
+def set_notes(slide, text):
+    tf = slide.notes_slide.notes_text_frame
+    tf.clear()
+    p = tf.paragraphs[0]
+    rtl = paragraph_direction(p, text)
+    for _ in text_runs(p, text, BODY, rtl):
+        pass  # retain the notes master's size and colour
+
+
 def set_bullet(paragraph, color="cyan", indent=0.32):
     pPr = paragraph._p.get_or_add_pPr()
-    pPr.set("marL", str(Inches(indent)))
+    pPr.set("marR" if pPr.get('rtl') == '1' else "marL", str(Inches(indent)))
     pPr.set("indent", str(-Inches(indent)))
     buClr = etree.SubElement(pPr, qn("a:buClr"))
     etree.SubElement(buClr, qn("a:srgbClr")).set("val", C[color])
@@ -553,31 +611,32 @@ def set_bullet(paragraph, color="cyan", indent=0.32):
     etree.SubElement(pPr, qn("a:buChar")).set("char", "▪")
 
 
-def fill_text(tf, paras, *, size=18, color="text", font=BODY, bold=False, align=PP_ALIGN.LEFT,
+def fill_text(tf, paras, *, size=18, color="text", font=None, bold=False, align=PP_ALIGN.LEFT,
               anchor=MSO_ANCHOR.TOP, inset=(0.08, 0.04, 0.08, 0.04), bullets=False,
               space_before=0, spacing=0):
     """paras: list of str, or of run lists [(text, {font/size/color/bold/spacing overrides})]."""
     tf.clear()
     tf.word_wrap = True
     tf.auto_size = MSO_AUTO_SIZE.NONE
+    if RTL:
+        inset = (inset[2], inset[1], inset[0], inset[3])
     tf.margin_left, tf.margin_top, tf.margin_right, tf.margin_bottom = (Inches(v) for v in inset)
     tf.vertical_anchor = anchor
     for i, para in enumerate(paras):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        p.alignment = align
+        runs = [(para, {})] if isinstance(para, str) else para
+        rtl = paragraph_direction(p, ''.join(text for text, _ in runs), align)
         if i and space_before:
             p.space_before = Pt(space_before)
-        runs = [(para, {})] if isinstance(para, str) else para
         for text, ov in runs:
-            r = p.add_run()
-            r.text = text
-            f = r.font
-            f.name = ov.get("font", font)
-            f.size = Pt(ov.get("size", size))
-            f.bold = ov.get("bold", bold)
-            f.color.rgb = rgb(ov.get("color", color))
-            if ov.get("spacing", spacing):
-                r._r.get_or_add_rPr().set("spc", str(int(ov.get("spacing", spacing) * 100)))
+            for r, complex_script in text_runs(p, text, ov.get('font', font or BODY), rtl):
+                f = r.font
+                f.size = Pt(ov.get("size", size))
+                f.bold = ov.get("bold", bold)
+                f.color.rgb = rgb(ov.get("color", color))
+                tracking = ov.get('spacing', spacing)
+                if tracking and not complex_script:  # never letter-space joined Persian letters
+                    r._r.get_or_add_rPr().set('spc', str(int(tracking * 100)))
         if bullets:
             set_bullet(p)
 
@@ -599,6 +658,10 @@ def formula_strip(slide, text, x=0.6, y=5.78, w=6.25, h=0.82, size=15):
     return box
 
 
+def source_line(s):
+    return ('منابع: ' if PERSIAN else 'Sources: ') + s['refs']
+
+
 def chrome(prs, s, total):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     slide.background.fill.solid()
@@ -606,20 +669,20 @@ def chrome(prs, s, total):
     add_box(slide, 0.6, 0.5, 0.07, 1.0, "deco_accent", fill="cyan")
     add_text(slide, 0.85, 0.42, 10.5, 0.36, "kicker", [s["kicker"]], size=12, color="cyan",
              bold=True, spacing=1.5)
-    add_text(slide, 0.85, 0.78, 11.9, 0.75, "title", [s["title"]], size=30, bold=True,
+    add_text(slide, 0.85, 0.78, 11.9, 0.75, "title", [s["title"]], size=25 if RTL else 30, bold=True,
              anchor=MSO_ANCHOR.MIDDLE)
     add_box(slide, 0.6, 6.83, 12.13, 0.015, "deco_rule", fill="border")
-    add_text(slide, 0.6, 6.89, 10.6, 0.33, "refs", [f"Sources: {s['refs']}"], size=11,
+    add_text(slide, 0.6, 6.89, 10.6, 0.33, "refs", [source_line(s)], size=11,
              color="muted")
     add_text(slide, 11.43, 6.89, 1.3, 0.33, "slide_no", [f"{s['num']:02d} / {total:02d}"],
              size=11, color="muted", align=PP_ALIGN.RIGHT)
-    slide.notes_slide.notes_text_frame.text = s["notes"]
+    set_notes(slide, s['notes'])
     return slide
 
 
 def two_column(slide, s, right_h=4.85):
-    add_text(slide, 0.6, 1.8, 6.25, 3.85, "bullets", s["bullets"], size=19, bullets=True,
-             space_before=11)
+    add_text(slide, 0.6, 1.8, 6.25, 3.85, "bullets", s["bullets"], size=17 if RTL else 19,
+             bullets=True, space_before=8 if RTL else 11)
     formula_strip(slide, s["formula"])
     return (7.15, 1.75, 5.6, right_h)
 
@@ -638,7 +701,7 @@ def row_list(slide, items, badge_texts, badge_color, y0=1.8, h=0.66, gap=0.14, s
             fill_text(a.text_frame, [main], size=17, bold=True, anchor=MSO_ANCHOR.MIDDLE,
                       inset=(0.18, 0.04, 0.12, 0.04))
             b = add_box(slide, 7.6, y, 5.13, h, f"row_fix_{i}", fill="panel2")
-            fill_text(b.text_frame, [[("Fix  ", {"color": "amber", "bold": True}), (fix, {})]],
+            fill_text(b.text_frame, [[('راه‌حل: ' if PERSIAN else 'Fix  ', {"color": "amber", "bold": True}), (fix, {})]],
                       size=15, color="muted", anchor=MSO_ANCHOR.MIDDLE,
                       inset=(0.18, 0.04, 0.12, 0.04))
         else:
@@ -661,10 +724,11 @@ def build_title(prs, s):
     add_text(slide, 0.8, 5.05, 6.4, 0.85, "topics", [s["formula"]], size=15, color="cyan",
              bold=True)
     add_text(slide, 0.8, 6.45, 6.4, 0.62, "refs",
-             [f"Sources: {s['refs']}", "Lnn = course lesson   ·   Q x-y = homework answer sheet"],
+             [source_line(s), 'Lnn = شمارهٔ درس   ·   Q x-y = پاسخ‌نامهٔ تمرین' if PERSIAN else
+              'Lnn = course lesson   ·   Q x-y = homework answer sheet'],
              size=11, color="muted")
     fit_picture(slide, FIG_DIR / "title_art.png", 7.4, 0.95, 5.5, 5.6, "title_art")
-    slide.notes_slide.notes_text_frame.text = s["notes"]
+    set_notes(slide, s['notes'])
 
 
 def build_pipeline(slide, s):
@@ -672,6 +736,9 @@ def build_pipeline(slide, s):
     fit_picture(slide, FIG_DIR / "homogeneous.png", x, y, w, 3.3, "fig_homogeneous")
     labels = ["Local\nspace", "World\nspace", "Camera\nspace", "Clip\nspace"]
     mats = ["× Model", "× View", "× Projection"]
+    if PERSIAN:
+        labels = ['فضای\nمحلی', 'فضای\nجهان', 'فضای\nدوربین', 'فضای\nبرش']
+        mats = ['× مدل', '× دید', '× فرافکنی']
     bw, by = 1.13, 5.2
     gap = (w - 4 * bw) / 3
     for i, lab in enumerate(labels):
@@ -682,7 +749,8 @@ def build_pipeline(slide, s):
                   anchor=MSO_ANCHOR.MIDDLE, inset=(0.03, 0.02, 0.03, 0.02))
         if i < 3:
             cx = bx + bw + gap / 2
-            arr = slide.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(cx - 0.13),
+            arrow_type = MSO_SHAPE.LEFT_ARROW if RTL else MSO_SHAPE.RIGHT_ARROW
+            arr = slide.shapes.add_shape(arrow_type, Inches(cx - 0.13),
                                          Inches(by + 0.25), Inches(0.26), Inches(0.24))
             arr.name = f"arrow_{i}"
             arr.fill.solid()
@@ -699,6 +767,9 @@ def build_quaternion(slide, s):
              ("ROTATE A VECTOR", ["v′ = q · (x, y, z, 0) · q⁻¹"]),
              ("BLEND  (SLERP)", ["slerp(q1, q2, t) = (q2·q1⁻¹)^t · q1"]),
              ("IDENTITY · INVERSE", ["(0, 0, 0, 1)    q⁻¹ = (−x, −y, −z, w)"])]
+    if PERSIAN:
+        labels = ['ترکیب دوران‌ها: q1 · q2', 'چرخاندن بردار', 'درون‌یابی (SLERP)', 'عضو همانی و وارون']
+        cards = [(label, lines) for label, (_, lines) in zip(labels, cards)]
     ch = 1.06
     gap = (h - 4 * ch) / 3
     for i, (label, lines) in enumerate(cards):
@@ -719,11 +790,14 @@ def build_workflow(slide, s):
     tbl = frame.table
     frame._element.graphic.graphicData.tbl.tblPr.find(qn("a:tableStyleId")).text = NO_STYLE_NO_GRID
     tbl.horz_banding = False
+    if RTL:
+        tbl._tbl.tblPr.set('rtl', '1')  # first logical column is rightmost; don't reverse the data
     for j, wdt in enumerate((4.0, 3.0, 5.13)):
         tbl.columns[j].width = Inches(wdt)
     for i in range(len(rows) + 1):
         tbl.rows[i].height = Inches(0.6)
-    header = ["When you need…", "Use", "Why (from the course)"]
+    header = (['کاربرد', 'نمایش مناسب', 'دلیل انتخاب'] if PERSIAN else
+              ['When you need…', 'Use', 'Why (from the course)'])
     for i, row in enumerate([header] + rows):
         for j, txt in enumerate(row):
             cell = tbl.cell(i, j)
@@ -765,6 +839,12 @@ def build_deck(slides: list[dict]) -> None:
         else:
             area = two_column(slide, s)
             fit_picture(slide, FIG_DIR / f"{v}.png", *area, f"fig_{v}")
+    if RTL:
+        prs._element.set('rtl', '1')
+        # Mirror placement, not geometry: plot axes, raster labels, and maths stay intact.
+        for slide in prs.slides:
+            for shape in slide.shapes:
+                shape.left = prs.slide_width - shape.left - shape.width
     prs.save(OUT)
 
 
@@ -785,7 +865,8 @@ def missing_glyphs(name: str, bold: bool, text: str) -> set[str]:
     key = (name, bool(bold))
     if key not in _cmaps:
         _cmaps[key] = set(TTFont(str(FONTS[key]))["cmap"].getBestCmap())
-    return {ch for ch in text if not ch.isspace() and ord(ch) not in _cmaps[key]}
+    return {ch for ch in text if not ch.isspace() and unicodedata.category(ch) != 'Cf'
+            and ord(ch) not in _cmaps[key]}
 
 
 def paragraph_height(p, width_pt: float, issues: list, where: str) -> float:
@@ -794,7 +875,8 @@ def paragraph_height(p, width_pt: float, issues: list, where: str) -> float:
         return 0.0
     size = max(r.font.size.pt for r in runs)
     pPr = p._p.pPr
-    indent = Emu(int(pPr.get("marL", 0))).pt if pPr is not None else 0.0
+    indent = (sum(Emu(int(pPr.get(side, 0))).pt for side in ('marL', 'marR'))
+              if pPr is not None else 0.0)
     if pPr is not None and pPr.find(qn("a:buChar")) is not None:
         miss = missing_glyphs(runs[0].font.name, False, pPr.find(qn("a:buChar")).get("char"))
         if miss:
@@ -845,11 +927,12 @@ def verify(path: Path, expected: list[dict]) -> bool:
         issues.append(f"slide count {n} not in 12-14")
     if n != len(expected):
         issues.append(f"slide count {n} != outline {len(expected)}")
-    measure = all(key in FONTS for key in FONT_FILES)
-    if not measure:
-        missing = sorted(FONT_FILES[k] for k in FONT_FILES if k not in FONTS)
+    missing = sorted({name for name in (BODY, MONO) for bold in (False, True)
+                      if (name, bold) not in FONTS})
+    measure = not missing
+    if missing:
         print(f"  WARNING: fonts not found ({', '.join(missing)}); skipping text-fit and glyph "
-              "checks. Set LA_FONT_DIR to a folder containing them to enable these checks.")
+              "checks. Supply --font-dir or select installed families to enable these checks.")
     margin = Inches(0.25)
     for i, slide in enumerate(prs.slides, 1):
         shapes = list(slide.shapes)
@@ -890,7 +973,32 @@ def verify(path: Path, expected: list[dict]) -> bool:
 
 
 def main() -> int:
-    slides = parse_outline(OUTLINE)
+    global RTL, PERSIAN, BODY, MONO, FONTS, OUT
+    ap = argparse.ArgumentParser(description='Build and verify the linear algebra PowerPoint deck.')
+    ap.add_argument('--outline', type=Path, default=OUTLINE, help='Markdown outline (default: notes/slide_outline.md)')
+    ap.add_argument('--output', type=Path, default=OUT, help='destination .pptx')
+    ap.add_argument('--direction', choices=('auto', 'rtl', 'ltr'), default='auto',
+                    help='layout and reading direction (default: auto, from slide titles)')
+    ap.add_argument('--body-font', help='font family for prose, titles, notes and complex script')
+    ap.add_argument('--mono-font', help='font family for equations and code')
+    ap.add_argument('--font-dir', type=Path, default=os.getenv('LA_FONT_DIR'),
+                    help='directory of additional fonts (alternatively set LA_FONT_DIR)')
+    args = ap.parse_args()
+    slides = parse_outline(args.outline)
+    PERSIAN = any(has_rtl(s['title']) for s in slides)
+    RTL = PERSIAN if args.direction == 'auto' else args.direction == 'rtl'
+    BODY = args.body_font or ('DejaVu Sans' if RTL else 'Calibri')
+    MONO = args.mono_font or ('DejaVu Sans Mono' if RTL else 'Consolas')
+    try:
+        FONTS = find_fonts((BODY, MONO), args.font_dir)
+    except ValueError as exc:
+        ap.error(str(exc))
+    for name in (args.body_font, args.mono_font):
+        if name and (name, False) not in FONTS:
+            ap.error(f'Font family {name!r} not found; install it or supply --font-dir.')
+    OUT = args.output.resolve()
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    print(f"Building {'RTL' if RTL else 'LTR'}: body={BODY}, formulas={MONO}")
     FIG_DIR.mkdir(exist_ok=True)
     setup_matplotlib()
     needed = {s["visual"] for s in slides if not s["visual"].startswith("native:")}
@@ -899,7 +1007,7 @@ def main() -> int:
         FIGURES[name]()
     print(f"rendered {len(needed)} figures -> {FIG_DIR.relative_to(ROOT)}/")
     build_deck(slides)
-    print(f"saved {OUT.relative_to(ROOT)}")
+    print(f"saved {OUT}")
     return 0 if verify(OUT, slides) else 1
 
 

@@ -1,200 +1,198 @@
-# Slide Outline — Linear Algebra in Game Development (14 slides, ~14 min)
+# طرح اسلایدها — جبر خطی در بازی‌سازی (۱۴ اسلاید، حدود ۱۴ دقیقه)
 
-Built from `notes/linear_algebra_synthesis.md`. Pacing: ~1 min per slide; speaker notes are
-100–130 words each (~130 wpm). `build_presentation.py` parses this file, so keep the field labels
-(`Kicker`, `Visual`, `Formula`, `Refs`, `Bullets`, `Notes`) and the `## Slide N — Title` headings intact.
-`Visual` names a figure (`figures/<name>.png`) or a native layout (`native:<name>`).
+برگرفته از `notes/linear_algebra_synthesis.md`. برای هر اسلاید حدود یک دقیقه در نظر گرفته شده است. یادداشت‌های سخنران برای هر اسلاید ۱۰۰ تا ۱۳۰ واژه‌اند (با سرعت بیان حدود ۱۳۰ واژه در دقیقه). اسکریپت `build_presentation.py` این فایل را می‌خواند؛ بنابراین نام فیلدها (`Kicker`، `Visual`، `Formula`، `Refs`، `Bullets`، `Notes`) و قالب عنوان‌ها (`## Slide N — Title`) را حفظ کنید.
+مقدار `Visual` نام یک شکل (`figures/<name>.png`) یا یک چیدمان داخلی (`native:<name>`) است.
 
 ---
 
-## Slide 1 — Linear Algebra in Game Development
-Kicker: MATHEMATICS FOR GAME DEVELOPERS · DISTILLED
+## Slide 1 — جبر خطی در بازی‌سازی
+Kicker: گزیدهٔ دورهٔ «ریاضیات برای بازی‌سازان»
 Visual: native:title
-Formula: Vectors · Dot & Cross · Matrices · Homogeneous Coordinates · Quaternions · Interpolation
-Refs: 38 lessons (L01–L38) + homework Q&A sheets
+Formula: بردارها · ضرب داخلی و خارجی · ماتریس‌ها · مختصات همگن · کواترنیون‌ها · درون‌یابی
+Refs: ۳۸ درس (L01–L38) و پرسش‌ها و پاسخ‌های تشریحی تمرین‌ها
 Bullets:
-- Vectors, matrices and quaternions behind every frame
+- پشت هر فریم، بردارها، ماتریس‌ها و کواترنیون‌ها در کارند
 Notes:
-Today I want to show that linear algebra is not an abstract prerequisite for game development. It is the language a game engine speaks every single frame. Everything in this talk comes from a thirty-eight lesson course called Mathematics for Game Developers, plus the worked homework answers that ship with it. I distilled roughly six hours of video into the parts that are genuinely linear algebra: vectors, dot and cross products, matrices, homogeneous coordinates, rotations, quaternions and interpolation. For each idea I will pair the operation with a concrete game mechanic shown in the course, so you see not only the formula but the moment it lands on screen. The goal is intuition you can reuse. Let's begin with the core mental model.
+امروز می‌خواهم نشان بدهم که جبر خطی فقط یک پیش‌نیاز نظری برای بازی‌سازی نیست؛ زبانی است که موتور بازی در تک‌تک فریم‌ها به آن حرف می‌زند. مبنای این ارائه دوره‌ای است با عنوان «ریاضیات برای بازی‌سازان» که سی‌وهشت درس دارد و همراه آن پاسخ تشریحی تمرین‌ها هم آمده است. از حدود شش ساعت ویدئو، بخش‌هایی را انتخاب کرده‌ام که مستقیماً به جبر خطی مربوط‌اند: بردارها، ضرب داخلی و خارجی، ماتریس‌ها، مختصات همگن، دوران، کواترنیون‌ها و درون‌یابی. برای هر مفهوم سراغ نمونه‌ای از خود دوره می‌رویم تا ببینیم آن محاسبه کجای بازی به کار می‌آید و نتیجه‌اش روی صفحه چیست. هدف این است که دفعهٔ بعد، در بازی خودتان هم کاربردش را تشخیص بدهید. از تفاوت نقطه و بردار شروع کنیم.
 
-## Slide 2 — Why Linear Algebra Powers Game Engines
-Kicker: CORE MENTAL MODEL
+## Slide 2 — چرا موتورهای بازی به جبر خطی متکی‌اند؟
+Kicker: مدل ذهنی پایه
 Visual: points_vectors
 Formula: B − A = v      A + v = B
 Refs: L05, L06, L20, L23, L24
 Bullets:
-- Points are places; vectors are direction plus magnitude
-- Same numbers, different meaning: interpretation is everything
-- Point minus point gives the vector from A to B
-- Matrices transform whole spaces, not single objects
-- The render pipeline is a chain of 4×4 matrices
+- نقطه مکان را نشان می‌دهد؛ بردار جهت و اندازه دارد
+- عددها می‌توانند یکسان باشند؛ تفاوت در معنای آن‌هاست
+- با کم کردن A از B، بردارِ A به B به دست می‌آید
+- ماتریس کل فضا را تبدیل می‌کند، نه فقط یک شیء را
+- زنجیرهٔ رندر از ماتریس‌های ۴×۴ تشکیل می‌شود
 Notes:
-The most useful idea in the whole course is the difference between a point and a vector. A point is a place: the player's position, an enemy's position. A vector is a direction with a magnitude: the player's velocity, or the direction to the nearest power-up. Numerically they are identical, just two or three numbers, and the instructor stresses that only the interpretation differs. That gives us a small algebra. A point plus a vector is a new point, and subtracting two points gives the vector between them, which is how almost every spatial query starts. Matrices take this one level up: instead of moving one point, they transform an entire space. And the rendering pipeline is literally a chain of those matrix transforms.
+شاید کاربردی‌ترین نکتهٔ دوره همین تفاوت نقطه و بردار باشد. نقطه می‌گوید چیزی کجاست؛ مثلاً بازیکن یا دشمن در کجای نقشه است. بردار جهت و اندازه دارد؛ مثل بردار سرعت بازیکن یا برداری که از او به نزدیک‌ترین آیتم تقویتی می‌رسد. هر دو را با دو یا سه عدد می‌نویسیم. همان‌طور که مدرس تأکید می‌کند، تفاوت در برداشت ما از این عددهاست. حالا می‌توانیم با آن‌ها حساب کنیم: نقطه به‌علاوهٔ بردار، نقطه‌ای تازه می‌دهد و تفاضل دو نقطه، بردار بین آن‌ها را. بیشتر پرسش‌ها دربارهٔ جای اشیای بازی با همین تفریق شروع می‌شوند. ماتریس این ایده را یک گام جلوتر می‌برد: به‌جای جابه‌جا کردن یک نقطه، کل فضا را تبدیل می‌کند. در زنجیرهٔ رندر، چند تبدیل از همین نوع پشت سر هم اعمال می‌شوند.
 
-## Slide 3 — Vectors Drive Movement and Distance
-Kicker: PILLAR 1 · VECTORS
+## Slide 3 — حرکت و فاصله به زبان بردارها
+Kicker: مفهوم ۱ · بردارها
 Visual: movement
 Formula: ‖v‖ = √(x² + y² + z²)      v̂ = v / ‖v‖
 Refs: L10, L12, L13, Q 1-8, Q 2-1, Q 2-2
 Bullets:
-- Distance is the length of B − A, via Pythagoras
-- Normalizing keeps direction and makes length exactly one
-- Each frame: position += v̂ · speed · Δt
-- Element-wise product gives squash-and-stretch and colour tints
-- Surface normals let character controllers slide along walls
+- فاصله برابر طول بردار B − A است و با قضیهٔ فیثاغورس به دست می‌آید
+- نرمال‌سازی جهت را حفظ می‌کند و طول را به یک می‌رساند
+- در هر فریم: position += v̂ · speed · Δt
+- ضرب مؤلفه‌به‌مؤلفه برای فشردن و کشیدن شکل و تغییر ته‌رنگ به کار می‌رود
+- با بردار عمود بر سطح، شخصیت بازی می‌تواند در امتداد دیوار بلغزد
 Notes:
-Vectors show up the moment anything moves. To measure how far away an enemy is, subtract the two positions and take the length of the result; that is just Pythagoras extended to three dimensions. Normalizing divides a vector by its own length, so you keep the direction but the length becomes exactly one. Why does that matter? Because movement becomes clean: every frame you add the unit direction times speed times frame time, and the ship moves at the same speed whatever its heading or frame rate. The course also shows element-wise multiplication, the Hadamard product, used for squash-and-stretch effects and colour tinting. And when the physics system hands you a surface normal, that unit vector is what lets a character slide along a wall.
+همین که چیزی در بازی حرکت کند، پای بردارها به میان می‌آید. برای سنجیدن فاصله تا دشمن، موقعیت‌ها را از هم کم می‌کنیم و طول بردار حاصل را می‌گیریم؛ این همان قضیهٔ فیثاغورس در سه بعد است. اگر بردار را بر طول خودش تقسیم کنیم، جهتش حفظ می‌شود ولی طولش یک می‌شود. فایده‌اش چیست؟ در هر فریم، بردار یکهٔ جهت را در تندی و در مدت آن فریم ضرب می‌کنیم و حاصل را به موقعیت می‌افزاییم. حالا سفینه با تغییر جهت یا نرخ فریم تندتر یا کندتر نمی‌رود. در دوره می‌بینیم که ضرب مؤلفه‌به‌مؤلفه، یا ضرب هادامارد، برای فشردن و کشیدن شکل و تغییر ته‌رنگ کاربرد دارد. بردار عمود بر سطح را هم سیستم فیزیک می‌دهد تا شخصیت بتواند در امتداد دیوار بلغزد.
 
-## Slide 4 — Dot Product: "How Aligned Are We?"
-Kicker: PILLAR 2 · DOT PRODUCT
+## Slide 4 — ضرب داخلی: دو بردار چقدر هم‌جهت‌اند؟
+Kicker: مفهوم ۲ · ضرب داخلی
 Visual: vision_cone
 Formula: a · b = ‖a‖‖b‖ cos θ      cos 30° ≈ 0.866
 Refs: L14, L19, Q 2-3
 Bullets:
-- a · b = ‖a‖‖b‖ cos θ: one alignment score
-- Unit vectors: 1 aligned, 0 perpendicular, −1 opposite
-- Vision cone: player seen when ê · p̂ ≥ cos(FOV/2)
-- Lock-on and turret targeting pick the highest score
-- Projection measures force along slopes and impact strength
+- حاصل a · b = ‖a‖‖b‖ cos θ عددی است که میزان هم‌جهتی را نشان می‌دهد
+- برای بردارهای یکه: یک یعنی هم‌جهت، صفر یعنی عمود و منفی یک یعنی خلاف‌جهت
+- شرط قرار گرفتن بازیکن در مخروط دید: ê · p̂ ≥ cos(FOV/2)
+- برای قفل روی هدف یا هدف‌گیری برجک، بیشترین امتیاز را انتخاب می‌کنیم
+- تصویر بردار، مؤلفهٔ نیرو در امتداد شیب و شدت ضربه را مشخص می‌کند
 Notes:
-If I had to pick one operation that appears everywhere, it is the dot product. Multiply matching components, add them up, and you get one number equal to the two lengths times the cosine of the angle between them. With unit vectors it becomes a pure alignment score: one means same direction, zero means perpendicular, minus one means opposite. The course's flagship example is an enemy turret with a sixty-degree field of view. Take its view direction, take the normalized direction to the player, dot them, and compare against the cosine of thirty degrees, about zero point eight six six. No trigonometry at runtime, just a comparison. The homework extends this to lock-on and tower-defense targeting, and projection handles slopes and collision impact.
+اگر بخواهم از عملی نام ببرم که همه‌جای بازی به کار می‌آید، ضرب داخلی را انتخاب می‌کنم. مؤلفه‌های متناظر را ضرب می‌کنیم و حاصل‌ها را جمع می‌زنیم. نتیجه برابر است با حاصل‌ضرب طول دو بردار در کسینوس زاویهٔ میان آن‌ها. برای بردارهای یکه، این عدد فقط هم‌جهتی را می‌سنجد: یک یعنی هم‌جهت، صفر یعنی عمود و منفی یک یعنی خلاف‌جهت. مثال اصلی دوره برجک دشمن با میدان دید شصت درجه است. ضرب داخلی جهت نگاه برجک و جهت یکهٔ رو به بازیکن را با کسینوس سی درجه، یعنی حدود ۰٫۸۶۶، مقایسه می‌کنیم. آستانه از پیش معلوم است؛ هنگام اجرای بازی محاسبهٔ مثلثاتی نداریم. در تمرین‌ها همین ایده برای قفل روی هدف و هدف‌گیری برج‌های دفاعی به کار می‌رود و تصویر بردار برای تحلیل شیب و برخورد.
 
-## Slide 5 — Cross Product: Normals, Area and Handedness
-Kicker: PILLAR 3 · CROSS PRODUCT
+## Slide 5 — ضرب خارجی: بردار عمود، مساحت و جهت‌گیری دستگاه مختصات
+Kicker: مفهوم ۳ · ضرب خارجی
 Visual: cross_product
-Formula: n = (B − A) × (C − A)      area = ½‖n‖
+Formula: n = (B − A) × (C − A)      مساحت مثلث = ½‖n‖
 Refs: L15, Q 2-4
 Bullets:
-- a × b is perpendicular to both input vectors
-- Order matters: b × a = −(a × b)
-- Its length equals the parallelogram's area
-- Triangle edges crossed give the face normal for lighting
-- Unity and Unreal are left-handed; three.js is right-handed
+- بردار a × b بر هر دو بردار ورودی عمود است
+- ترتیب مهم است: b × a = −(a × b)
+- طول بردار حاصل برابر مساحت متوازی‌الاضلاع است
+- ضرب خارجی دو ضلع مثلث، بردار عمود بر وجه را برای نورپردازی می‌دهد
+- Unity و Unreal از دستگاه مختصات چپ‌دست استفاده می‌کنند و three.js از دستگاه راست‌دست
 Notes:
-Where the dot product returns a number, the cross product returns a new vector that is perpendicular to both inputs. The two inputs don't need to be perpendicular themselves, but the order matters: swap them and the result flips. Its length is the area of the parallelogram the two vectors span, so half of it is the area of a triangle. The killer application is mesh lighting. Take two edges of a triangle, cross them, and you have the face normal the shader needs. The course adds a neat trick: average the un-normalized face cross products before normalizing, and larger faces get more weight in the vertex normal. One warning: which way the result points depends on handedness. Unity and Unreal are left-handed, three.js is right-handed.
+ضرب داخلی یک عدد می‌دهد، اما حاصل ضرب خارجی برداری است که بر هر دو ورودی عمود است. خود ورودی‌ها لازم نیست بر هم عمود باشند. ترتیبشان مهم است: اگر جایشان را عوض کنیم، جهت بردار حاصل برعکس می‌شود. طول این بردار برابر مساحت متوازی‌الاضلاعی است که دو بردار می‌سازند؛ نصفش هم مساحت مثلث است. کاربرد مهمی از آن را در نورپردازی مش می‌بینیم. شیدر برای هر وجه مثلثی به بردار عمود یا «نرمال» آن نیاز دارد. این بردار از ضرب خارجی دو ضلع به دست می‌آید. برای یافتن نرمال یک رأس، ابتدا حاصل‌ضرب‌های وجه‌های مجاور را میانگین بگیرید و بعد نرمال کنید؛ این‌طور وجه‌های بزرگ‌تر وزن بیشتری دارند. جهت نرمال را با قرارداد محورها بسنجید: دستگاه Unity و Unreal چپ‌دست است و دستگاه three.js راست‌دست.
 
-## Slide 6 — Matrices: Columns Are the New Axes
-Kicker: PILLAR 4 · MATRICES AS TRANSFORMATIONS
+## Slide 6 — ماتریس‌ها: ستون‌ها همان محورهای جدیدند
+Kicker: مفهوم ۴ · ماتریس به‌عنوان تبدیل
 Visual: basis_transforms
 Formula: R(θ) = [ cos θ  −sin θ ;  sin θ  cos θ ]
 Refs: L21, L22, L23, L25, Q 4-3
 Bullets:
-- A matrix is a linear transformation of an entire space
-- Each column shows where a basis vector lands
-- Rotate, scale, mirror or shear by choosing new axes
-- Matrix times vector is a stack of dot products
-- Games mostly use square 3×3 and 4×4 matrices
+- ماتریس یک تبدیل خطی را بر کل فضا اعمال می‌کند
+- هر ستون نشان می‌دهد یک بردار پایه به کجا می‌رود
+- با انتخاب محورهای جدید می‌توان چرخاند، تغییر مقیاس داد، بازتاب داد یا برش داد
+- حاصل ضرب ماتریس در بردار از چند ضرب داخلی به دست می‌آید
+- در بازی‌ها بیشتر از ماتریس‌های مربعی ۳×۳ و ۴×۴ استفاده می‌شود
 Notes:
-Matrices look like opaque grids of numbers, but the course gives one key that unlocks them: read the columns as basis vectors. The identity matrix is just the ordinary x and y axes. Replace the first column with zero-one and the second with minus-one-zero, and you have rotated space by ninety degrees, so the point two-one lands at minus-one-two. Stretch the columns and you scale; flip one and you mirror; tilt one and you shear. Build the columns from cosine and sine and you derive the standard rotation matrix yourself. Rotating a sprite is really rotating its space; the sprite follows. Mechanically, multiplying a matrix by a vector is just a stack of dot products, which is why matrix multiplication is almost all of real game math.
+ماتریس در نگاه اول جدولی از عددهاست. برای فهمیدنش، ستون‌ها را بردارهای پایه ببینید. ستون‌های ماتریس همانی همان بردارهای یکهٔ محورهای x و y هستند. حالا ستون اول را (0, 1) و ستون دوم را (−1, 0) بگذارید: فضا نود درجه می‌چرخد و نقطهٔ (2, 1) به (−1, 2) می‌رسد. کشیدن ستون‌ها مقیاس را تغییر می‌دهد، معکوس کردن جهت یک ستون بازتاب می‌سازد و کج کردن آن می‌تواند برش ایجاد کند. اگر ستون‌ها را با سینوس و کسینوس زاویه بنویسید، خودتان ماتریس دوران را به دست می‌آورید. وقتی تصویری دوبعدی یا «اسپرایت» را می‌چرخانید، در واقع فضای آن را می‌چرخانید. از نظر محاسباتی هم کافی است ضرب داخلی هر سطر ماتریس را با بردار ورودی بگیرید. برای همین ضرب ماتریسی در ریاضیات بازی‌ها نقشی محوری دارد.
 
-## Slide 7 — Composition and the TRS Order
-Kicker: PILLAR 5 · TRANSFORMATION PIPELINE
+## Slide 7 — ترکیب تبدیل‌ها و ترتیب TRS
+Kicker: مفهوم ۵ · زنجیرهٔ تبدیل‌ها
 Visual: trs_order
 Formula: M = T · R · S      p′ = T(R(S·p))
 Refs: L23, L24, Q 4-3, Q 4-4
 Bullets:
-- AB means apply B first, then A: right to left
-- Every object stores position, rotation and scale
-- Scale, then rotate, then translate: M = T · R · S
-- The wrong order puts the object somewhere else
-- Unity's Matrix4x4.TRS encodes this exact order
+- حاصل‌ضرب AB را از راست به چپ بخوانید: اول B، بعد A
+- برای هر شیء، موقعیت، دوران و مقیاس ذخیره می‌شود
+- اول تغییر مقیاس، بعد دوران و در پایان انتقال: M = T · R · S
+- با عوض کردن ترتیب، شیء ممکن است به جای دیگری برود
+- تابع Matrix4x4.TRS در Unity همین ترتیب را اعمال می‌کند
 Notes:
-Because matrices compose by multiplication, one matrix can bake several transformations together, but the order is read right to left: AB means apply B first, then A. Game engines exploit this for every object, each of which stores a position, a rotation and a scale. The course's boss example scales the boss to twice the size, rotates it to face the right way, and finally translates it into the level. That is T times R times S. The homework makes the danger concrete. A two-point model scaled by two, rotated ninety degrees and moved two units right should end at two-zero and two-two. Translate before rotating and it ends up at zero-two and zero-four instead. Unity even names its helper TRS to reflect this order.
+با ضرب ماتریس‌ها می‌توان چند تبدیل را در یک ماتریس جا داد، اما ترتیب اعمال آن‌ها از راست به چپ است: در حاصل‌ضرب AB اول B اثر می‌کند و بعد A. موتور بازی برای هر شیء موقعیت، دوران و مقیاس نگه می‌دارد. در مثال دوره، ابتدا دشمن اصلی بازی را دو برابر بزرگ می‌کنند، بعد او را رو به جهت دلخواه می‌چرخانند و در پایان به جای خود در صحنه انتقال می‌دهند. این همان TRS است. در تمرین، مدلی دونقطه‌ای را دو برابر می‌کنیم، نود درجه می‌چرخانیم و دو واحد به راست می‌بریم. نقاط نهایی (2, 0) و (2, 2) هستند. اگر پیش از دوران انتقال بدهیم، به (0, 2) و (0, 4) می‌رسند. نام تابع TRS در Unity هم یادآور همین ترتیب است.
 
-## Slide 8 — Homogeneous Coordinates: From Local to Clip Space
-Kicker: PILLAR 6 · COORDINATE SPACES
+## Slide 8 — مختصات همگن: از فضای محلی تا فضای برش
+Kicker: مفهوم ۶ · فضاهای مختصات
 Visual: native:pipeline
 Formula: M · (x, y, z, 1) = (R·S)·p + t
 Refs: L24, Q 4-4
 Bullets:
-- A 3×3 linear matrix cannot translate a 3D point
-- Add a w dimension: translation becomes a shear
-- w = 1 moves points; w = 0 protects directions
-- One 4×4 affine matrix holds scale, rotation and translation
-- Pipeline: local → world → camera → clip space
+- ماتریس ۳×۳ نمی‌تواند انتقال را روی نقاط سه‌بعدی اعمال کند
+- با افزودن بُعد w، می‌توان انتقال را با یک تبدیل برشی نمایش داد
+- برای نقطه w = 1 و برای جهت w = 0 است؛ انتقال روی جهت اثر ندارد
+- یک ماتریس آفین ۴×۴ مقیاس، دوران و انتقال را در خود جای می‌دهد
+- مسیر رندر: از فضای محلی به جهان، سپس به دوربین و در پایان به فضای برش
 Notes:
-There is a catch with translation: it isn't linear, so no three-by-three matrix can move a 3D point. The course's elegant explanation is to lift every point into one extra dimension, sitting on the plane w equals one, and then shear along that new axis. The shear slides every point by the same offset, which is exactly a translation. That is homogeneous coordinates, and it's why engines quietly turn 3D vectors into four-component vectors. Points get w equals one and are translated; directions get w equals zero, so the shear is multiplied away and they are only rotated and scaled. The payoff is the rendering pipeline: a model in local space is multiplied by the world matrix, then the camera matrix, then the projection matrix into clip space.
+انتقال یک مشکل دارد: خطی نیست، پس ماتریس سه‌درسه برای انتقال نقاط در فضای سه‌بعدی کافی نیست. راه‌حل دوره این است که یک بُعد اضافه کنیم و همهٔ نقطه‌ها را در لایه‌ای بگذاریم که در آن w برابر یک است. سپس تبدیلی برشی اعمال کنیم که جابه‌جایی‌اش به این مؤلفه بستگی دارد. چون همهٔ نقاط در همان لایه‌اند، به یک اندازه جابه‌جا می‌شوند؛ یعنی دقیقاً انتقال پیدا می‌کنند. این ایدهٔ مختصات همگن است. موتور برای نقطه مؤلفهٔ چهارم را یک می‌گذارد، اما برای جهت آن را صفر می‌گذارد. پس سهم انتقال برای جهت صفر می‌شود و فقط دوران و تغییر مقیاس می‌ماند. هنگام رندر، ماتریس مدل نقاط را از فضای محلی به جهان می‌برد، ماتریس دید به فضای دوربین و ماتریس فرافکنی به فضای برش.
 
-## Slide 9 — Rotations: Euler Angles and Gimbal Lock
-Kicker: PILLAR 7 · ROTATIONS
+## Slide 9 — دوران: زاویه‌های اویلر و قفل گیمبال
+Kicker: مفهوم ۷ · دوران
 Visual: gimbal
-Formula: Euler (x, y, z) → Rx, Ry, Rz: order matters
+Formula: زاویه‌های اویلر (x, y, z) و دوران‌های Rx, Ry, Rz: ترتیب مهم است
 Refs: L25, Q 4-5
 Bullets:
-- Rotation matrices compose cleanly but cannot be blended
-- Euler angles: three angles applied in a fixed order
-- three.js defaults to XYZ; Unity uses ZXY
-- Gimbal lock: two rings align, one axis disappears
-- A ship pitched 90° can no longer roll
+- ماتریس‌های دوران به‌سادگی ترکیب می‌شوند، اما برای درون‌یابی مستقیم مناسب نیستند
+- در نمایش اویلر، سه زاویه با ترتیب مشخصی اعمال می‌شوند
+- ترتیب پیش‌فرض در three.js برابر XYZ و در Unity برابر ZXY است
+- در قفل گیمبال، محور دو حلقه هم‌راستا می‌شود و یک محور مستقل از دست می‌رود
+- با ۹۰ درجه بالا رفتن دماغه، سفینه دیگر محور غلت مستقلی ندارد
 Notes:
-Rotation is where game math gets hard, and the course compares the representations honestly. Rotation matrices come straight from the basis-vector idea, compose by multiplication and slot into TRS, but you can't blend between two of them. Euler angles store just three angles, which designers love, and they're perfect for a first-person camera that only pans and tilts. But they are applied in an order, and engines disagree: three.js defaults to XYZ, Unity uses ZXY, so the same three numbers produce different orientations. Worse is gimbal lock. In the Blender demo, rotating one ring ninety degrees lines it up with another, and both now spin the model the same way. A spaceship that pitches straight up loses its roll axis. Converting to a matrix afterwards doesn't help.
+برای نمایش دوران چند انتخاب داریم. ماتریس دوران از بردارهای پایه ساخته می‌شود، با ضرب ترکیب می‌شود و در TRS جا می‌گیرد، اما درون‌یابی مستقیم دو ماتریس لزوماً دوران نمی‌دهد. زاویه‌های اویلر فقط سه عددند؛ طراح راحت آن‌ها را ویرایش می‌کند و برای دوربین اول‌شخصی که فقط به چپ و راست و بالا و پایین می‌چرخد مناسب‌اند. بااین‌حال، ترتیب چرخش‌ها مهم است: سه عدد یکسان در three.js با ترتیب XYZ و در Unity با ترتیب ZXY می‌توانند دو جهت‌گیری متفاوت بسازند. در نمایش Blender، چرخاندن یک حلقه به‌اندازهٔ نود درجه محورش را با محور حلقهٔ دیگر هم‌راستا می‌کند. حالا هر دو یک چرخش می‌دهند. سفینه‌ای که دماغه‌اش را مستقیم بالا گرفته، محور غلت مستقلش را از دست می‌دهد. تبدیل نهایی به ماتریس این مشکل را رفع نمی‌کند.
 
-## Slide 10 — Quaternions: Rotation Without Gimbal Lock
-Kicker: PILLAR 8 · QUATERNIONS
+## Slide 10 — کواترنیون‌ها: دوران بدون قفل گیمبال
+Kicker: مفهوم ۸ · کواترنیون‌ها
 Visual: native:quaternion
 Formula: q = ( sin(θ/2)·n̂ , cos(θ/2) )
 Refs: L26, L27, Q 4-6, Q 4-7
 Bullets:
-- Built from axis n̂ and angle θ; stored (x, y, z, w)
-- Compose by multiplying; inverse negates the vector part
-- Rotate with the sandwich product: hence the half angle
-- The product uses both dot and cross products inside
-- Slerp blends skeletal animations and spaceship orientation
+- کواترنیون از محور n̂ و زاویهٔ θ ساخته و به‌صورت (x, y, z, w) ذخیره می‌شود
+- دوران‌ها با ضرب ترکیب می‌شوند؛ در وارونِ کواترنیون یکه، بخش برداری قرینه می‌شود
+- بردار را از دو طرف ضرب می‌کنیم؛ به همین دلیل در فرمول نصفِ زاویه می‌آید
+- در ضرب دو کواترنیون هم ضرب داخلی به کار می‌رود و هم ضرب خارجی
+- با slerp می‌توان پویانمایی‌های اسکلتی را آمیخت و جهت‌گیری سفینه را نرم تغییر داد
 Notes:
-Quaternions fix those problems. The course builds up to them through complex numbers, where multiplying by i rotates a point ninety degrees in the plane. A quaternion extends that to three imaginary parts plus a real part, stored as x, y, z, w. You build one from an axis and an angle, using sine and cosine of half the angle. To rotate a vector you sandwich it: q times v times q-inverse. The sandwich applies the rotation twice while cancelling the unwanted fourth-dimensional part, which is why the angle is halved. Notice the quaternion product is built from our old friends, a dot product and a cross product. The results: no gimbal lock, only four numbers, easy composition, and smooth slerp blending for skeletal animation and free-flying spaceships.
+دوره برای معرفی کواترنیون از اعداد مختلط شروع می‌کند: ضرب در i نقطه را در صفحه نود درجه می‌چرخاند. کواترنیون این ایده را به سه مؤلفهٔ موهومی و یک مؤلفهٔ حقیقی گسترش می‌دهد که به‌ترتیب در x، y، z و w ذخیره می‌شوند. برای ساختن یک کواترنیون دوران، محور و زاویه را می‌گیریم و سینوس و کسینوس نصف زاویه را به کار می‌بریم. برای چرخاندن بردار، آن را از چپ در q و از راست در وارون q ضرب می‌کنیم. سهم دو ضرب در دوران جمع می‌شود، اما مؤلفهٔ اضافی باقی نمی‌ماند؛ برای همین از نصف زاویه شروع کردیم. ضرب کواترنیون از همان ضرب‌های داخلی و خارجی ساخته می‌شود. با چهار عدد، دوران‌ها را بدون قفل گیمبال ترکیب می‌کنیم و با slerp حرکت اسکلت یا چرخش سفینه را نرم درمی‌آوریم.
 
-## Slide 11 — Interpolation Is Linear Algebra Too
-Kicker: PILLAR 9 · LERP, NLERP, SLERP
+## Slide 11 — درون‌یابی هم جبر خطی است
+Kicker: مفهوم ۹ · LERP، NLERP و SLERP
 Visual: interpolation
 Formula: lerp(a, b, t) = a + t·(b − a)
 Refs: L33, L35, L36, L37, L38, Q 4-7
 Bullets:
-- Lerp is a position plus t times a direction
-- Lerped unit vectors shrink; opposite vectors hit zero
-- nlerp renormalizes: cheap, used for mesh normals
-- slerp follows the sphere at constant angular speed
-- Change space first: OKLab colours, log-scale zoom
+- در lerp از نقطهٔ شروع، به‌اندازهٔ t برابرِ بردار جابه‌جایی پیش می‌رویم
+- در lerp بین دو بردار یکهٔ متفاوت، طول کم می‌شود؛ برای دو بردار خلاف‌جهت، در میانه صفر می‌شود
+- در nlerp نتیجه دوباره نرمال می‌شود؛ روشی کم‌هزینه برای نرمال‌های مش
+- در slerp مسیر روی کره است و سرعت زاویه‌ای ثابت می‌ماند
+- گاهی اول فضا را عوض کنید: OKLab برای رنگ، مقیاس لگاریتمی برای بزرگ‌نمایی
 Notes:
-The course's interpolation chapter is linear algebra in disguise. Lerp is a position plus t times a direction vector, and it works for positions in any dimension. Apply it to unit vectors, though, and the in-between results shrink toward the centre; if the vectors point in opposite directions, the halfway point is the zero vector, which can crash your maths. Normalizing afterwards, nlerp, is cheap and is how shaders interpolate normals across a triangle, but the angular speed isn't constant. Slerp walks along the sphere itself at constant speed. The same thinking applies to colour: lerping yellow to blue in RGB goes through a muddy purple, while converting to OKLab, which is just a couple of matrix multiplies, gives a clean gradient.
+در فصل درون‌یابی هم با جبر خطی سروکار داریم. در lerp از یک نقطه شروع می‌کنیم و t برابرِ بردار جابه‌جایی را به آن می‌افزاییم؛ تعداد بُعدها فرقی ندارد. اما بین دو بردار یکه، مسیر مستقیم از داخل کره می‌گذرد و طول بردار کم می‌شود. اگر دو بردار خلاف‌جهت باشند، درست در میانه به بردار صفر می‌رسیم که دیگر نمی‌توان آن را نرمال کرد. در nlerp نتیجه را دوباره نرمال می‌کنیم. شیدرها از این روش کم‌هزینه برای نرمال‌های سطح مثلث استفاده می‌کنند، اما سرعت زاویه‌ای ثابت نیست. در slerp مسیر روی کره و سرعت زاویه‌ای ثابت است. انتخاب فضا برای رنگ هم مهم است: مسیر زرد تا آبی در RGB از بنفشی کدر می‌گذرد، اما تبدیل به OKLab با چند ضرب ماتریسی، گذار رنگی شفاف‌تری می‌دهد.
 
-## Slide 12 — Practical Workflow: Right Representation for the Job
-Kicker: PRACTICAL WORKFLOW
+## Slide 12 — در عمل، کدام نمایش را انتخاب کنیم؟
+Kicker: راهنمای انتخاب
 Visual: native:workflow
-Formula: Let the library do the arithmetic: normalize · dot · cross · TRS · slerp
+Formula: محاسبه را به کتابخانه بسپارید: normalize · dot · cross · TRS · slerp
 Refs: L12, L15, L24, L25, L27, L37
 Bullets:
-- Designer UI, FPS camera | Euler angles | Readable; only two axes
-- Rendering, look-at camera | 4×4 matrices | GPU needs them; set basis vectors
-- Free flight, animation blending | Quaternions | No gimbal lock; slerp
-- Object transforms | Separate P, R, S | Build the TRS matrix late
-- Blending directions | nlerp or slerp | Keep vectors unit length
+- ابزار طراح، دوربین اول‌شخص | زاویه‌های اویلر | خوانا برای طراح؛ دوربین فقط دو محور می‌خواهد
+- رندر، دوربین رو به هدف | ماتریس‌های ۴×۴ | مناسب GPU؛ محورهای دوربین را با بردارهای پایه تعیین کنید
+- پرواز آزاد، ترکیب پویانمایی‌ها | کواترنیون‌ها | بدون قفل گیمبال؛ درون‌یابی با slerp
+- تبدیل‌های شیء | P، R و S جداگانه | ماتریس TRS را هنگام نیاز بسازید
+- درون‌یابی جهت‌ها | nlerp یا slerp | طول بردارها یک می‌ماند
 Notes:
-So how do you actually work with all this? The course's practical advice is that you will use every representation, each where it fits. Euler angles for anything humans edit, like inspector fields, and for a first-person camera that only needs two axes. Matrices whenever you talk to the graphics system, and for a look-at camera, where you simply set the basis vectors. Quaternions for full freedom of rotation, like a spaceship, and for blending skeletal animations with slerp. Engines also store position, rotation and scale separately and only build the four-by-four matrix when needed; it's smaller, easier to edit, and it can't accidentally contain shear. And finally, don't hand-roll the maths. Every engine ships normalize, dot, cross and slerp; your job is knowing what each gives you.
+در عمل لازم نیست یکی از این نمایش‌ها را برای همه‌چیز انتخاب کنیم. برای مقادیری که طراح در پنجرهٔ مشخصات ویرایش می‌کند، زاویه‌های اویلر خواناترند. برای دوربین اول‌شخص هم که فقط دو محور می‌خواهد مناسب‌اند. برای فرستادن داده به سیستم گرافیکی، ماتریس لازم داریم؛ برای دوربینی که رو به هدف می‌چرخد هم کافی است بردارهای پایه‌اش را تعیین کنیم. برای چرخش آزاد سفینه یا آمیختن پویانمایی‌های اسکلتی با slerp، کواترنیون مناسب‌تر است. موتورها موقعیت، دوران و مقیاس را جدا نگه می‌دارند و ماتریس چهاردرچهار را هنگام نیاز می‌سازند؛ این نمایش کوچک‌تر است، راحت‌تر ویرایش می‌شود و ناخواسته برش ایجاد نمی‌کند. توابع normalize، dot، cross و slerp در موتور آماده‌اند. به‌جای نوشتن دوبارهٔ آن‌ها، باید بدانیم هرکدام چه نتیجه‌ای می‌دهد.
 
-## Slide 13 — Common Pitfalls in Engine Math
-Kicker: COMMON PITFALLS
+## Slide 13 — خطاهای رایج در محاسبات موتور بازی
+Kicker: خطاهای رایج
 Visual: native:pitfalls
-Formula: Most "math bugs" are convention bugs: check your engine's docs
+Formula: ریشهٔ بیشتر «خطاهای ریاضی» تفاوت قراردادهاست؛ مستندات موتور را بخوانید.
 Refs: L14, L15, L17, L19, L24, L25, L35
 Bullets:
-- Forgetting to normalize before dot-product checks | Thresholds like 0.866 assume unit vectors
-- Mixing handedness or Euler order between tools | Unity ZXY vs three.js XYZ: check the docs
-- Passing degrees where the API expects radians | Convert: radians = degrees × π / 180
-- Multiplying transforms in the wrong order | Compose as M = T · R · S
-- Lerping Euler angles or rotation matrices directly | Convert to quaternions, then slerp
+- نرمال نکردن بردارها پیش از آزمون ضرب داخلی | آستانه‌ای مثل ۰٫۸۶۶ برای بردارهای یکه است
+- اشتباه گرفتن جهت‌گیری محورها یا ترتیب اویلر | ترتیب Unity برابر ZXY و three.js برابر XYZ است؛ مستندات را ببینید
+- دادن درجه به تابعی که رادیان می‌خواهد | تبدیل واحد: رادیان = درجه × π / 180
+- ضرب ماتریس‌های تبدیل با ترتیب نادرست | ترکیب درست: M = T · R · S
+- درون‌یابی خطی زاویه‌های اویلر یا ماتریس‌های دوران | ابتدا به کواترنیون تبدیل کنید، سپس slerp را به کار ببرید
 Notes:
-Here are the bugs the course warns about most. First, unnormalized vectors: a dot-product threshold like zero point eight six six only means something for unit vectors. Second, conventions. Unity and three.js disagree on handedness and on Euler order, so data moving between tools can rotate the wrong way. Third, units: GLSL and three.js expect radians, Unity mixes degrees and radians, and designers type degrees. Fourth, transform order: T times R times S is not interchangeable. Fifth, interpolating rotations naively; Euler angles and matrices simply do not lerp, so convert to quaternions. A bonus one from the trigonometry lessons: to get an angle from a direction, use atan2 of y and x, because arc-cosine only covers half the circle.
+چند خطا در مثال‌های دوره تکرار می‌شوند. اول، آستانه‌ای مثل ۰٫۸۶۶ برای ضرب داخلی فقط وقتی معیار زاویه است که بردارها یکه باشند. دوم، قراردادها: Unity و three.js هم در جهت‌گیری محورها فرق دارند و هم در ترتیب زاویه‌های اویلر؛ برای همین مدل واردشده از ابزار دیگر ممکن است برعکس بچرخد. سوم، واحد زاویه: GLSL و three.js رادیان می‌خواهند، Unity بسته به تابع از درجه یا رادیان استفاده می‌کند و طراح معمولاً درجه وارد می‌کند. چهارم، ترتیب ماتریس‌هاست؛ جای عوامل TRS را نمی‌توان دلخواه عوض کرد. پنجم، برای درون‌یابی دوران، به‌جای lerp روی زاویه‌ها یا ماتریس‌ها، کواترنیون بسازید. یک نکته هم از مثلثات: برای یافتن زاویه از روی جهت، از atan2(y, x) استفاده کنید؛ آرک‌کسینوس فقط نیمی از دایره را پوشش می‌دهد.
 
-## Slide 14 — Summary and Key Takeaways
-Kicker: KEY TAKEAWAYS
+## Slide 14 — جمع‌بندی: چه چیزی را به خاطر بسپاریم؟
+Kicker: نکته‌های کلیدی
 Visual: native:summary
-Formula: Know what each operation gives you; the engine does the arithmetic.
-Refs: Synthesis of L01–L38 and Q&A sections 1–6
+Formula: بدانید هر عمل چه نتیجه‌ای می‌دهد؛ محاسبه را موتور انجام می‌دهد.
+Refs: جمع‌بندی درس‌های L01–L38 و بخش‌های ۱ تا ۶ پرسش و پاسخ
 Bullets:
-- Points versus vectors is the foundational mental model
-- Dot measures alignment; cross gives perpendiculars and area
-- Matrices are basis vectors, composed as T · R · S
-- Homogeneous w carries objects from local to clip space
-- Quaternions and slerp make rotations robust and smooth
+- نقطه مکان است و بردار جهت و اندازه دارد؛ از همین تفاوت شروع کنید
+- ضرب داخلی هم‌جهتی را می‌سنجد؛ ضرب خارجی بردار عمود و مساحت را می‌دهد
+- ستون‌های ماتریس تصویر بردارهای پایه‌اند؛ تبدیل‌های شیء به‌ترتیب T · R · S ترکیب می‌شوند
+- با مؤلفهٔ همگن w می‌توان نقاط مدل را از فضای محلی تا فضای برش برد
+- کواترنیون از قفل گیمبال جلوگیری می‌کند و slerp گذار بین دوران‌ها را نرم می‌کند
 Notes:
-To wrap up. Everything rests on one distinction: points are places, vectors are directions with magnitude. The dot product answers how aligned two things are, which powers vision cones, targeting and lighting. The cross product gives perpendiculars and areas, which gives us normals. Matrices are just basis vectors, and composing them in scale, rotate, translate order positions every object in the world. The homogeneous w coordinate lets one four-by-four matrix carry a model from local space all the way to clip space. And quaternions with slerp make rotations robust against gimbal lock and smooth to blend. As the course puts it, you rarely compute these by hand; what matters is knowing what each operation gives you. Thank you, and I'm happy to take questions.
+همه‌چیز از یک تفاوت شروع شد: نقطه می‌گوید کجا هستیم و بردار جهت و اندازه دارد. ضرب داخلی می‌گوید دو جهت تا چه اندازه هم‌سو هستند؛ مخروط دید، انتخاب هدف و نورپردازی از همین پاسخ استفاده می‌کنند. ضرب خارجی هم بردار عمود به ما می‌دهد و هم مساحت؛ نرمال وجه را از همین راه پیدا کردیم. ستون‌های ماتریس نشان می‌دهند بردارهای پایه به کجا می‌روند. با اعمال مقیاس، سپس دوران و در پایان انتقال، هر شیء در جای خود قرار می‌گیرد. مؤلفهٔ همگن w اجازه می‌دهد مسیر مدل تا فضای برش را در یک ماتریس چهاردرچهار خلاصه کنیم. کواترنیون قفل گیمبال ندارد و slerp چرخش را نرم می‌کند. این محاسبات را به‌ندرت دستی انجام می‌دهید؛ مهم شناختن نتیجهٔ هر عمل است. سپاسگزارم؛ اگر پرسشی دارید در خدمتم.
